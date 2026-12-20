@@ -1,0 +1,28 @@
+/* Pixel theme: a 16-bit game look. Pixel font (Pixelify Sans, SIL Open Font License, see pixel-font-OFL.txt),
+   a navy card with a gold double border and a star in each top corner. */
+@font-face { font-family: Pixel; src: url(pixel.ttf); }
+:root {
+  --bg: #090306;
+  --ink: #fff9e1;
+  --title: #ffda72;
+  --accent: #9ff8da;
+  --panel: #102336ed;
+  --font: 700 min(3.2vw, 5.7vh) Pixel, monospace;
+}
+#shade { background: radial-gradient(ellipse at 50% 45%, transparent 55%, #05010280 100%); }
+#slide { padding: 1.7% 0 2%; background: linear-gradient(#12394af7, #0b192ff7); border: .32vw solid #ffda79; border-radius: 0;
+  box-shadow: 0 0 0 .34vw #712136, 0 0 0 .56vw #ffe7a5, 0 .65vw 0 .58vw #190f20; text-shadow: 0 .09em #070c23; line-height: 1.12; }
+#slide h1 { font-size: 1.43em; font-weight: 700; color: #ffda72; text-shadow: 0 .08em #982e39, 0 .14em #190f20; margin: 0 0 .16em; }
+#slide p { margin: 0; }
+#slide p.hi { color: #9ff8da; font-size: 1.22em; margin: .06em; }
+#slide:before, #slide:after { content: "\2726"; position: absolute; top: .22em; color: #ffcc62; font: bold .86em Georgia, serif; }
+#slide:before { left: .42em; }
+#slide:after { right: .42em; }
+#slide.kind-qr { padding: 1.7% 3em 2%; gap: .8em; }   /* room at the sides for the corner stars and the snowball kids */
+#slide .qr canvas { border-radius: 0; box-shadow: 0 0 0 .2vw #ffda79, 0 0 0 .36vw #712136; }
+#slide.kind-image:before, #slide.kind-image:after { content: none; }
+#slide.kind-image { background: none; border: 0; box-shadow: none; }
+#slide.kind-image img { border-radius: 0; box-shadow: 0 0 0 .32vw #ffda79, 0 0 0 .56vw #712136, 0 .65vw 0 .58vw #190f20; }
+#slide.kind-image figcaption { border-radius: 0; background: #102336ed; }
+#song, #status, #soundtap { border-radius: 0; background: #102336ed; }
+@media (orientation: portrait) { #slide.kind-qr { padding: 4% 1.2em 5%; } }

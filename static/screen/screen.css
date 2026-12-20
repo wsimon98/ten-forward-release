@@ -1,0 +1,65 @@
+/* The screen page: what every theme shares. A theme is one more stylesheet in themes/ that sets the variables
+   below and, if it wants, restyles #slide. This file alone is the "clean" look. */
+:root {
+  --bg: #05070c;
+  --ink: #f4f6fa;
+  --title: #ffffff;
+  --accent: #7fd6ff;
+  --panel: rgba(12, 18, 28, .86);
+  --panel-edge: rgba(255, 255, 255, .16);
+  --font: 600 min(2.5vw, 4.4vh) system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --fade: .65s;
+}
+html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+body { color: var(--ink); font: var(--font); text-align: center; }
+body.idle { cursor: none; }
+.full { position: absolute; inset: 0; width: 100%; height: 100%; }
+video.bg { object-fit: cover; opacity: 0; transition: opacity 1.2s linear; }
+video.bg.on { opacity: 1; }
+#fallback { z-index: 0; }
+#shade { z-index: 3; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0, 0, 0, .5) 100%); pointer-events: none; }
+#fx { z-index: 5; object-fit: fill; image-rendering: pixelated; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
+
+/* ---- a slide: a card along the bottom, or a picture filling most of the screen ---- */
+#slide { position: absolute; z-index: 4; left: 50%; bottom: 10%; width: min(84vw, 149vh); box-sizing: border-box;
+  transform: translate(-50%, 15%); opacity: 0; transition: opacity var(--fade), transform var(--fade); pointer-events: none;
+  padding: 1.1em 1.4em 1.2em; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: .5em;
+  box-shadow: 0 .4em 1.6em rgba(0, 0, 0, .45); line-height: 1.22; }
+#slide.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+#slide h1 { margin: 0 0 .2em; font-size: 1.4em; line-height: 1.1; color: var(--title); }
+#slide p { margin: .1em 0; }
+#slide p.hi { color: var(--accent); font-size: 1.15em; }
+
+/* a link slide: words on the left, the code on the right. The whole code is a link, for a visitor with a mouse. */
+#slide.kind-qr { display: grid; grid-template-columns: 1fr auto; gap: 1.2em; align-items: center; text-align: center; }
+#slide .qr { display: block; color: inherit; text-decoration: none; }
+#slide .qr canvas { display: block; width: min(24vh, 17vw); height: min(24vh, 17vw); background: #fff; image-rendering: pixelated; border-radius: .15em; margin: 0 auto; }
+#slide .qr span { display: block; margin-top: .35em; font-size: .62em; color: var(--accent); }
+#slide .qr:hover span, #slide .qr:focus span { text-decoration: underline; }
+
+/* a picture slide (one picture, a menu, a slide exported from PowerPoint) */
+#slide.kind-image { left: 5vw; right: 5vw; top: 5vh; bottom: 5vh; width: auto; padding: 0; transform: scale(.985);
+  background: none; border: 0; box-shadow: none; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#slide.kind-image.on { transform: none; }
+#slide.kind-image img { max-width: 100%; max-height: 100%; min-height: 0; flex: 0 1 auto; object-fit: contain; border-radius: .3em; box-shadow: 0 .4em 2em rgba(0, 0, 0, .6); }
+#slide.kind-image.fit-cover img { width: 100%; height: 100%; object-fit: cover; }
+#slide.kind-image figcaption { flex: none; margin-top: .5em; padding: .2em .8em; background: var(--panel); border-radius: .3em; font-size: .8em; }
+
+/* ---- the small things around the edge ---- */
+#song { position: fixed; left: 2.5%; bottom: 2.5%; z-index: 6; max-width: 60%; padding: .3em .7em; background: var(--panel); border-radius: .3em;
+  font-size: .5em; opacity: 0; transition: opacity .6s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+#song.on { opacity: .9; }
+#soundtap { position: fixed; right: 2.5%; bottom: 2.5%; z-index: 7; padding: .5em 1em; font: inherit; font-size: .6em; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--accent); border-radius: .4em; cursor: pointer; }
+#status { position: fixed; top: 4%; left: 4%; z-index: 7; padding: .4em .8em; background: var(--panel); border-radius: .3em; font-size: .55em;
+  opacity: 0; transition: opacity .4s; pointer-events: none; }
+#status.on { opacity: 1; }
+
+/* a phone held upright (someone opening the screen on a website): bigger words, and on a link slide the words sit on
+   top with the code under them, large enough to tap */
+@media (orientation: portrait) {
+  #slide { width: 92vw; bottom: 13%; font-size: 1.5em; }
+  #slide.kind-qr { grid-template-columns: 1fr; gap: .5em; }
+  #slide .qr canvas { width: min(40vw, 24vh); height: min(40vw, 24vh); }
+  #slide.kind-image { font-size: 1em; }
+}

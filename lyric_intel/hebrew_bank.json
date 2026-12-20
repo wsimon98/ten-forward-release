@@ -1,0 +1,5115 @@
+{
+ "about": "Phrase bank: real Tanakh Hebrew. he = a word run of the verse (Sefaria, vowels stripped); pointed = the same with vowels; phon = the singing spelling (derived by rule from the vowelled text, reviewed by hand); en = meaning; ref = verse. Generated Hebrew on a channel is built only from these lines.",
+ "source": "Tanakh text: Miqra According to the Masorah (MAM) via the Sefaria API, fetched 2026-11-13",
+ "phrases": [
+  {
+   "id": "h001",
+   "ref": "Numbers 6:24",
+   "he": "יברכך יהוה וישמרך",
+   "pointed": "יְבָרֶכְךָ יְהֹוָה וְיִשְׁמְרֶךָ",
+   "phon": "ye-va-re-khe-kha Ah-doh-nai ve-yish-me-re-kha",
+   "en": "The LORD bless you and guard you.",
+   "tags": [
+    "bless",
+    "guard"
+   ],
+   "syl": 13,
+   "verse_he": "יברכך יהוה וישמרך",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h002",
+   "ref": "Numbers 6:25",
+   "he": "יאר יהוה פניו אליך ויחנך",
+   "pointed": "יָאֵר יְהֹוָה פָּנָיו אֵלֶיךָ וִיחֻנֶּךָּ",
+   "phon": "ya-er Ah-doh-nai pa-nav eh-ley-kha vee-khoo-ne-kha",
+   "en": "The LORD make His face shine on you and be gracious to you.",
+   "tags": [
+    "bless",
+    "light",
+    "mercy"
+   ],
+   "syl": 14,
+   "verse_he": "יאר יהוה פניו אליך ויחנך",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h003",
+   "ref": "Numbers 6:26",
+   "he": "ישא יהוה פניו אליך וישם לך שלום",
+   "pointed": "יִשָּׂא יְהֹוָה פָּנָיו אֵלֶיךָ וְיָשֵׂם לְךָ שָׁלוֹם",
+   "phon": "yee-sa Ah-doh-nai pa-nav eh-ley-kha ve-ya-sem le-kha sha-lom",
+   "en": "The LORD lift up His face to you and give you peace.",
+   "tags": [
+    "bless",
+    "peace"
+   ],
+   "syl": 17,
+   "verse_he": "ישא יהוה פניו אליך וישם לך שלום",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h004",
+   "ref": "Numbers 6:26",
+   "he": "וישם לך שלום",
+   "pointed": "וְיָשֵׂם לְךָ שָׁלוֹם",
+   "phon": "ve-ya-sem le-kha sha-lom",
+   "en": "And give you peace.",
+   "tags": [
+    "peace"
+   ],
+   "syl": 7,
+   "verse_he": "ישא יהוה פניו אליך וישם לך שלום",
+   "words": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "h005",
+   "ref": "Deuteronomy 6:4",
+   "he": "שמע ישראל יהוה אלהינו יהוה אחד",
+   "pointed": "שְׁמַע יִשְׂרָאֵל יְהֹוָה אֱלֹהֵינוּ יְהֹוָה אֶחָד",
+   "phon": "she-ma yis-ra-el Ah-doh-nai eh-lo-hey-noo Ah-doh-nai eh-khad",
+   "en": "Hear, O Israel: the LORD our God, the LORD is One.",
+   "tags": [
+    "one"
+   ],
+   "syl": 17,
+   "verse_he": "שמע ישראל יהוה אלהינו יהוה אחד",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h006",
+   "ref": "Deuteronomy 6:4",
+   "he": "יהוה אלהינו יהוה אחד",
+   "pointed": "יְהֹוָה אֱלֹהֵינוּ יְהֹוָה אֶחָד",
+   "phon": "Ah-doh-nai eh-lo-hey-noo Ah-doh-nai eh-khad",
+   "en": "The LORD our God, the LORD is One.",
+   "tags": [
+    "one"
+   ],
+   "syl": 12,
+   "verse_he": "שמע ישראל יהוה אלהינו יהוה אחד",
+   "words": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "h007",
+   "ref": "Deuteronomy 6:5",
+   "he": "ואהבת את יהוה אלהיך בכל לבבך ובכל נפשך ובכל מאדך",
+   "pointed": "וְאָהַבְתָּ אֵת יְהֹוָה אֱלֹהֶיךָ בְּכׇל לְבָבְךָ וּבְכׇל נַפְשְׁךָ וּבְכׇל מְאֹדֶךָ",
+   "phon": "ve-a-hav-ta et Ah-doh-nai eh-lo-hey-kha be-khol le-va-ve-kha oo-ve-khol naf-she-kha oo-ve-khol me-o-de-kha",
+   "en": "You shall love the LORD your God with all your heart, all your soul and all your might.",
+   "tags": [
+    "love",
+    "heart"
+   ],
+   "syl": 31,
+   "verse_he": "ואהבת את יהוה אלהיך בכל לבבך ובכל נפשך ובכל מאדך",
+   "words": [
+    0,
+    9
+   ]
+  },
+  {
+   "id": "h008",
+   "ref": "Deuteronomy 6:5",
+   "he": "בכל לבבך ובכל נפשך ובכל מאדך",
+   "pointed": "בְּכׇל לְבָבְךָ וּבְכׇל נַפְשְׁךָ וּבְכׇל מְאֹדֶךָ",
+   "phon": "be-khol le-va-ve-kha oo-ve-khol naf-she-kha oo-ve-khol me-o-de-kha",
+   "en": "With all your heart, with all your soul, with all your might.",
+   "tags": [
+    "love",
+    "heart"
+   ],
+   "syl": 19,
+   "verse_he": "ואהבת את יהוה אלהיך בכל לבבך ובכל נפשך ובכל מאדך",
+   "words": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "h009",
+   "ref": "Deuteronomy 4:39",
+   "he": "כי יהוה הוא האלהים בשמים ממעל ועל הארץ מתחת אין עוד",
+   "pointed": "כִּי יְהֹוָה הוּא הָאֱלֹהִים בַּשָּׁמַיִם מִמַּעַל וְעַל הָאָרֶץ מִתָּחַת אֵין עוֹד",
+   "phon": "kee Ah-doh-nai hoo ha-e-lo-heem ba-sha-ma-yim mee-ma-al ve-al ha-a-rets mee-ta-khat eyn od",
+   "en": "The LORD is God in heaven above and on the earth below; there is no other.",
+   "tags": [
+    "one",
+    "king"
+   ],
+   "syl": 26,
+   "verse_he": "וידעת היום והשבת אל לבבך כי יהוה הוא האלהים בשמים ממעל ועל הארץ מתחת אין עוד",
+   "words": [
+    5,
+    15
+   ]
+  },
+  {
+   "id": "h010",
+   "ref": "Exodus 20:2",
+   "he": "אנכי יהוה אלהיך אשר הוצאתיך מארץ מצרים",
+   "pointed": "אָנֹכִי יְהֹוָה אֱלֹהֶיךָ אֲשֶׁר הוֹצֵאתִיךָ מֵאֶרֶץ מִצְרַיִם",
+   "phon": "ah-no-khee Ah-doh-nai eh-lo-hey-kha ah-sher ho-tse-tee-kha me-e-rets mits-ra-yim",
+   "en": "I am the LORD your God who brought you out of the land of Egypt.",
+   "tags": [
+    "exodus"
+   ],
+   "syl": 22,
+   "verse_he": "אנכי יהוה אלהיך אשר הוצאתיך מארץ מצרים מבית עבדים",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h011",
+   "ref": "Exodus 15:1",
+   "he": "אשירה ליהוה כי גאה",
+   "pointed": "אָשִׁירָה לַיהֹוָה כִּי גָאֹה",
+   "phon": "ah-shee-ra la-doh-nai kee ga-o",
+   "en": "I will sing to the LORD, for He is highly exalted.",
+   "tags": [
+    "exodus",
+    "praise"
+   ],
+   "syl": 9,
+   "verse_he": "אז ישיר משה ובני ישראל את השירה הזאת ליהוה ויאמרו לאמר אשירה ליהוה כי גאה גאה סוס ורכבו רמה בים",
+   "words": [
+    11,
+    14
+   ]
+  },
+  {
+   "id": "h012",
+   "ref": "Exodus 15:2",
+   "he": "עזי וזמרת יה",
+   "pointed": "עׇזִּי וְזִמְרָת יָהּ",
+   "phon": "o-zee ve-zim-rat yah",
+   "en": "The LORD is my strength and my song.",
+   "tags": [
+    "strength",
+    "song"
+   ],
+   "syl": 6,
+   "verse_he": "עזי וזמרת יה ויהי לי לישועה זה אלי ואנוהו אלהי אבי וארממנהו",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h013",
+   "ref": "Exodus 15:2",
+   "he": "זה אלי ואנוהו",
+   "pointed": "זֶה אֵלִי וְאַנְוֵהוּ",
+   "phon": "zeh eh-lee ve-an-ve-hoo",
+   "en": "This is my God, and I will praise Him.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 7,
+   "verse_he": "עזי וזמרת יה ויהי לי לישועה זה אלי ואנוהו אלהי אבי וארממנהו",
+   "words": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "h014",
+   "ref": "Exodus 15:2",
+   "he": "אלהי אבי וארממנהו",
+   "pointed": "אֱלֹהֵי אָבִי וַאֲרֹמְמֶנְהוּ",
+   "phon": "eh-lo-hey ah-vee va-a-ro-me-men-hoo",
+   "en": "My father's God, and I will exalt Him.",
+   "tags": [
+    "praise",
+    "exodus"
+   ],
+   "syl": 11,
+   "verse_he": "עזי וזמרת יה ויהי לי לישועה זה אלי ואנוהו אלהי אבי וארממנהו",
+   "words": [
+    9,
+    11
+   ]
+  },
+  {
+   "id": "h015",
+   "ref": "Exodus 15:11",
+   "he": "מי כמכה באלם יהוה",
+   "pointed": "מִי כָמֹכָה בָּאֵלִם יְהֹוָה",
+   "phon": "mee ka-mo-kha ba-e-lim Ah-doh-nai",
+   "en": "Who is like You among the gods, O LORD?",
+   "tags": [
+    "none-like"
+   ],
+   "syl": 10,
+   "verse_he": "מי כמכה באלם יהוה מי כמכה נאדר בקדש נורא תהלת עשה פלא",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h016",
+   "ref": "Exodus 15:11",
+   "he": "מי כמכה נאדר בקדש",
+   "pointed": "מִי כָּמֹכָה נֶאְדָּר בַּקֹּדֶשׁ",
+   "phon": "mee ka-mo-kha ne-dar ba-ko-desh",
+   "en": "Who is like You, majestic in holiness?",
+   "tags": [
+    "none-like",
+    "holy"
+   ],
+   "syl": 9,
+   "verse_he": "מי כמכה באלם יהוה מי כמכה נאדר בקדש נורא תהלת עשה פלא",
+   "words": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "h017",
+   "ref": "Exodus 15:11",
+   "he": "נורא תהלת עשה פלא",
+   "pointed": "נוֹרָא תְהִלֹּת עֹשֵׂה פֶלֶא",
+   "phon": "no-ra te-hee-lot o-seh pe-leh",
+   "en": "Awesome in praises, doing wonders.",
+   "tags": [
+    "wonders",
+    "praise"
+   ],
+   "syl": 9,
+   "verse_he": "מי כמכה באלם יהוה מי כמכה נאדר בקדש נורא תהלת עשה פלא",
+   "words": [
+    8,
+    11
+   ]
+  },
+  {
+   "id": "h018",
+   "ref": "Exodus 15:18",
+   "he": "יהוה ימלך לעלם ועד",
+   "pointed": "יְהֹוָה יִמְלֹךְ לְעֹלָם וָעֶד",
+   "phon": "Ah-doh-nai yim-lokh le-o-lam va-ed",
+   "en": "The LORD will reign forever and ever.",
+   "tags": [
+    "king",
+    "forever"
+   ],
+   "syl": 10,
+   "verse_he": "יהוה ימלך לעלם ועד",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h019",
+   "ref": "Exodus 3:4",
+   "he": "הנני",
+   "pointed": "הִנֵּנִי",
+   "phon": "hee-ne-nee",
+   "en": "Here I am.",
+   "tags": [
+    "here"
+   ],
+   "syl": 3,
+   "verse_he": "וירא יהוה כי סר לראות ויקרא אליו אלהים מתוך הסנה ויאמר משה משה ויאמר הנני",
+   "words": [
+    14,
+    14
+   ]
+  },
+  {
+   "id": "h020",
+   "ref": "Exodus 34:6",
+   "he": "אל רחום וחנון ארך אפים ורב חסד ואמת",
+   "pointed": "אֵל רַחוּם וְחַנּוּן אֶרֶךְ אַפַּיִם וְרַב חֶסֶד וֶאֱמֶת",
+   "phon": "el ra-khoom ve-kha-noon eh-rekh ah-pa-yim ve-rav khe-sed ve-e-met",
+   "en": "God, compassionate and gracious, slow to anger, abounding in kindness and truth.",
+   "tags": [
+    "mercy"
+   ],
+   "syl": 18,
+   "verse_he": "ויעבר יהוה על פניו ויקרא יהוה יהוה אל רחום וחנון ארך אפים ורב חסד ואמת",
+   "words": [
+    7,
+    14
+   ]
+  },
+  {
+   "id": "h021",
+   "ref": "Exodus 34:6",
+   "he": "רחום וחנון",
+   "pointed": "רַחוּם וְחַנּוּן",
+   "phon": "ra-khoom ve-kha-noon",
+   "en": "Compassionate and gracious.",
+   "tags": [
+    "mercy"
+   ],
+   "syl": 5,
+   "verse_he": "ויעבר יהוה על פניו ויקרא יהוה יהוה אל רחום וחנון ארך אפים ורב חסד ואמת",
+   "words": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "h022",
+   "ref": "Exodus 34:6",
+   "he": "ארך אפים ורב חסד ואמת",
+   "pointed": "אֶרֶךְ אַפַּיִם וְרַב חֶסֶד וֶאֱמֶת",
+   "phon": "eh-rekh ah-pa-yim ve-rav khe-sed ve-e-met",
+   "en": "Slow to anger, abounding in kindness and truth.",
+   "tags": [
+    "mercy"
+   ],
+   "syl": 12,
+   "verse_he": "ויעבר יהוה על פניו ויקרא יהוה יהוה אל רחום וחנון ארך אפים ורב חסד ואמת",
+   "words": [
+    10,
+    14
+   ]
+  },
+  {
+   "id": "h023",
+   "ref": "Isaiah 6:3",
+   "he": "קדוש קדוש קדוש",
+   "pointed": "קָדוֹשׁ קָדוֹשׁ קָדוֹשׁ",
+   "phon": "ka-dosh ka-dosh ka-dosh",
+   "en": "Holy, holy, holy.",
+   "tags": [
+    "holy"
+   ],
+   "syl": 6,
+   "verse_he": "וקרא זה אל זה ואמר קדוש קדוש קדוש יהוה צבאות מלא כל הארץ כבודו",
+   "words": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "h024",
+   "ref": "Isaiah 6:3",
+   "he": "קדוש קדוש קדוש יהוה צבאות",
+   "pointed": "קָדוֹשׁ קָדוֹשׁ קָדוֹשׁ יְהֹוָה צְבָאוֹת",
+   "phon": "ka-dosh ka-dosh ka-dosh Ah-doh-nai tse-va-ot",
+   "en": "Holy, holy, holy is the LORD of hosts.",
+   "tags": [
+    "holy"
+   ],
+   "syl": 12,
+   "verse_he": "וקרא זה אל זה ואמר קדוש קדוש קדוש יהוה צבאות מלא כל הארץ כבודו",
+   "words": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "h025",
+   "ref": "Isaiah 6:3",
+   "he": "מלא כל הארץ כבודו",
+   "pointed": "מְלֹא כׇל הָאָרֶץ כְּבוֹדוֹ",
+   "phon": "me-lo kol ha-a-rets ke-vo-do",
+   "en": "The whole earth is full of His glory.",
+   "tags": [
+    "glory",
+    "creation"
+   ],
+   "syl": 9,
+   "verse_he": "וקרא זה אל זה ואמר קדוש קדוש קדוש יהוה צבאות מלא כל הארץ כבודו",
+   "words": [
+    10,
+    13
+   ]
+  },
+  {
+   "id": "h026",
+   "ref": "Isaiah 6:8",
+   "he": "הנני שלחני",
+   "pointed": "הִנְנִי שְׁלָחֵנִי",
+   "phon": "hee-ne-nee she-la-khe-nee",
+   "en": "Here I am, send me.",
+   "tags": [
+    "here",
+    "send"
+   ],
+   "syl": 7,
+   "verse_he": "ואשמע את קול אדני אמר את מי אשלח ומי ילך לנו ואמר הנני שלחני",
+   "words": [
+    12,
+    13
+   ]
+  },
+  {
+   "id": "h027",
+   "ref": "Isaiah 43:3",
+   "he": "כי אני יהוה אלהיך קדוש ישראל",
+   "pointed": "כִּי אֲנִי יְהֹוָה אֱלֹהֶיךָ קְדוֹשׁ יִשְׂרָאֵל",
+   "phon": "kee ah-nee Ah-doh-nai eh-lo-hey-kha ke-dosh yis-ra-el",
+   "en": "For I am the LORD your God, the Holy One of Israel.",
+   "tags": [
+    "holy"
+   ],
+   "syl": 15,
+   "verse_he": "כי אני יהוה אלהיך קדוש ישראל מושיעך נתתי כפרך מצרים כוש וסבא תחתיך",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h028",
+   "ref": "Isaiah 12:2",
+   "he": "אבטח ולא אפחד",
+   "pointed": "אֶבְטַח וְלֹא אֶפְחָד",
+   "phon": "ev-takh ve-lo ef-khad",
+   "en": "I trust and I am not afraid.",
+   "tags": [
+    "trust"
+   ],
+   "syl": 6,
+   "verse_he": "הנה אל ישועתי אבטח ולא אפחד כי עזי וזמרת יה יהוה ויהי לי לישועה",
+   "words": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "h029",
+   "ref": "Isaiah 12:2",
+   "he": "כי עזי וזמרת יה יהוה",
+   "pointed": "כִּי עׇזִּי וְזִמְרָת יָהּ יְהֹוָה",
+   "phon": "kee o-zee ve-zim-rat yah Ah-doh-nai",
+   "en": "For the LORD is my strength and my song.",
+   "tags": [
+    "strength",
+    "song"
+   ],
+   "syl": 10,
+   "verse_he": "הנה אל ישועתי אבטח ולא אפחד כי עזי וזמרת יה יהוה ויהי לי לישועה",
+   "words": [
+    6,
+    10
+   ]
+  },
+  {
+   "id": "h030",
+   "ref": "Isaiah 40:31",
+   "he": "וקוי יהוה יחליפו כח",
+   "pointed": "וְקוֹיֵ יְהֹוָה יַחֲלִיפוּ כֹחַ",
+   "phon": "ve-ko-vey Ah-doh-nai ya-kha-lee-foo ko-akh",
+   "en": "Those who hope in the LORD renew their strength.",
+   "tags": [
+    "hope",
+    "strength"
+   ],
+   "syl": 12,
+   "verse_he": "וקוי יהוה יחליפו כח יעלו אבר כנשרים ירוצו ולא ייגעו ילכו ולא ייעפו",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h031",
+   "ref": "Isaiah 40:31",
+   "he": "יעלו אבר כנשרים ירוצו",
+   "pointed": "יַעֲלוּ אֵבֶר כַּנְּשָׁרִים יָרוּצוּ",
+   "phon": "ya-a-loo eh-ver ka-ne-sha-reem ya-roo-tsoo",
+   "en": "They rise up with wings like eagles, they run.",
+   "tags": [
+    "strength"
+   ],
+   "syl": 12,
+   "verse_he": "וקוי יהוה יחליפו כח יעלו אבר כנשרים ירוצו ולא ייגעו ילכו ולא ייעפו",
+   "words": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "h032",
+   "ref": "Isaiah 40:31",
+   "he": "ירוצו ולא ייגעו ילכו ולא ייעפו",
+   "pointed": "יָרוּצוּ וְלֹא יִיגָעוּ יֵלְכוּ וְלֹא יִיעָפוּ",
+   "phon": "ya-roo-tsoo ve-lo yee-ga-oo ye-le-khoo ve-lo yee-a-foo",
+   "en": "They run and do not grow weary, they walk and do not tire.",
+   "tags": [
+    "strength"
+   ],
+   "syl": 16,
+   "verse_he": "וקוי יהוה יחליפו כח יעלו אבר כנשרים ירוצו ולא ייגעו ילכו ולא ייעפו",
+   "words": [
+    7,
+    12
+   ]
+  },
+  {
+   "id": "h033",
+   "ref": "Isaiah 40:8",
+   "he": "ודבר אלהינו יקום לעולם",
+   "pointed": "וּדְבַר אֱלֹהֵינוּ יָקוּם לְעוֹלָם",
+   "phon": "oo-de-var eh-lo-hey-noo ya-koom le-o-lam",
+   "en": "The word of our God stands forever.",
+   "tags": [
+    "torah",
+    "forever"
+   ],
+   "syl": 12,
+   "verse_he": "יבש חציר נבל ציץ ודבר אלהינו יקום לעולם",
+   "words": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "h034",
+   "ref": "Isaiah 40:28",
+   "he": "אלהי עולם יהוה בורא קצות הארץ",
+   "pointed": "אֱלֹהֵי עוֹלָם יְהֹוָה בּוֹרֵא קְצוֹת הָאָרֶץ",
+   "phon": "eh-lo-hey o-lam Ah-doh-nai bo-reh ke-tsot ha-a-rets",
+   "en": "The LORD is the everlasting God, creator of the ends of the earth.",
+   "tags": [
+    "creation",
+    "forever"
+   ],
+   "syl": 15,
+   "verse_he": "הלוא ידעת אם לא שמעת אלהי עולם יהוה בורא קצות הארץ לא ייעף ולא ייגע אין חקר לתבונתו",
+   "words": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "h035",
+   "ref": "Isaiah 40:28",
+   "he": "לא ייעף ולא ייגע",
+   "pointed": "לֹא יִיעַף וְלֹא יִיגָע",
+   "phon": "lo yee-af ve-lo yee-ga",
+   "en": "He does not grow faint and does not grow weary.",
+   "tags": [
+    "strength"
+   ],
+   "syl": 7,
+   "verse_he": "הלוא ידעת אם לא שמעת אלהי עולם יהוה בורא קצות הארץ לא ייעף ולא ייגע אין חקר לתבונתו",
+   "words": [
+    11,
+    14
+   ]
+  },
+  {
+   "id": "h036",
+   "ref": "Isaiah 41:10",
+   "he": "אל תירא כי עמך",
+   "pointed": "אַל תִּירָא כִּי עִמְּךָ",
+   "phon": "al tee-ra kee ee-me-kha",
+   "en": "Do not fear, for I am with you.",
+   "tags": [
+    "trust"
+   ],
+   "syl": 7,
+   "verse_he": "אל תירא כי עמך אני אל תשתע כי אני אלהיך אמצתיך אף עזרתיך אף תמכתיך בימין צדקי",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h037",
+   "ref": "Isaiah 41:10",
+   "he": "אל תשתע כי אני אלהיך אמצתיך",
+   "pointed": "אַל תִּשְׁתָּע כִּי אֲנִי אֱלֹהֶיךָ אִמַּצְתִּיךָ",
+   "phon": "al tish-ta kee ah-nee eh-lo-hey-kha ee-mats-tee-kha",
+   "en": "Do not be dismayed, for I am your God; I will strengthen you.",
+   "tags": [
+    "trust",
+    "help"
+   ],
+   "syl": 14,
+   "verse_he": "אל תירא כי עמך אני אל תשתע כי אני אלהיך אמצתיך אף עזרתיך אף תמכתיך בימין צדקי",
+   "words": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "h038",
+   "ref": "Isaiah 26:3",
+   "he": "יצר סמוך תצר שלום שלום כי בך בטוח",
+   "pointed": "יֵצֶר סָמוּךְ תִּצֹּר שָׁלוֹם שָׁלוֹם כִּי בְךָ בָּטוּחַ",
+   "phon": "ye-tser sa-mookh tee-tsor sha-lom sha-lom kee be-kha ba-too-akh",
+   "en": "You keep in perfect peace the mind that is stayed on You, because it trusts in You.",
+   "tags": [
+    "peace",
+    "trust"
+   ],
+   "syl": 16,
+   "verse_he": "יצר סמוך תצר שלום שלום כי בך בטוח",
+   "words": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "h039",
+   "ref": "Isaiah 26:4",
+   "he": "בטחו ביהוה עדי עד",
+   "pointed": "בִּטְחוּ בַיהֹוָה עֲדֵי עַד",
+   "phon": "bit-khoo ba-doh-nai ah-dey ad",
+   "en": "Trust in the LORD forever.",
+   "tags": [
+    "trust",
+    "forever"
+   ],
+   "syl": 8,
+   "verse_he": "בטחו ביהוה עדי עד כי ביה יהוה צור עולמים",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h040",
+   "ref": "Isaiah 26:4",
+   "he": "כי ביה יהוה צור עולמים",
+   "pointed": "כִּי בְּיָהּ יְהֹוָה צוּר עוֹלָמִים",
+   "phon": "kee be-yah Ah-doh-nai tsoor o-la-meem",
+   "en": "For in Yah the LORD is an everlasting rock.",
+   "tags": [
+    "rock",
+    "forever",
+    "trust"
+   ],
+   "syl": 10,
+   "verse_he": "בטחו ביהוה עדי עד כי ביה יהוה צור עולמים",
+   "words": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "h041",
+   "ref": "Isaiah 55:12",
+   "he": "כי בשמחה תצאו ובשלום תובלון",
+   "pointed": "כִּי בְשִׂמְחָה תֵצֵאוּ וּבְשָׁלוֹם תּוּבָלוּן",
+   "phon": "kee be-sim-kha te-tse-oo oo-ve-sha-lom too-va-loon",
+   "en": "For you shall go out in joy and be led forth in peace.",
+   "tags": [
+    "joy",
+    "peace"
+   ],
+   "syl": 14,
+   "verse_he": "כי בשמחה תצאו ובשלום תובלון ההרים והגבעות יפצחו לפניכם רנה וכל עצי השדה ימחאו כף",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h042",
+   "ref": "Isaiah 55:12",
+   "he": "ההרים והגבעות יפצחו לפניכם רנה",
+   "pointed": "הֶהָרִים וְהַגְּבָעוֹת יִפְצְחוּ לִפְנֵיכֶם רִנָּה",
+   "phon": "he-ha-reem ve-ha-ge-va-ot yif-tse-khoo lif-ney-khem ree-na",
+   "en": "The mountains and the hills will break into song before you.",
+   "tags": [
+    "joy",
+    "creation"
+   ],
+   "syl": 16,
+   "verse_he": "כי בשמחה תצאו ובשלום תובלון ההרים והגבעות יפצחו לפניכם רנה וכל עצי השדה ימחאו כף",
+   "words": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "h043",
+   "ref": "Isaiah 55:12",
+   "he": "וכל עצי השדה ימחאו כף",
+   "pointed": "וְכׇל עֲצֵי הַשָּׂדֶה יִמְחֲאוּ כָף",
+   "phon": "ve-khol ah-tsey ha-sa-deh yim-kha-oo kaf",
+   "en": "And all the trees of the field will clap their hands.",
+   "tags": [
+    "joy",
+    "creation"
+   ],
+   "syl": 11,
+   "verse_he": "כי בשמחה תצאו ובשלום תובלון ההרים והגבעות יפצחו לפניכם רנה וכל עצי השדה ימחאו כף",
+   "words": [
+    10,
+    14
+   ]
+  },
+  {
+   "id": "h044",
+   "ref": "Jeremiah 29:13",
+   "he": "ובקשתם אתי ומצאתם כי תדרשני בכל לבבכם",
+   "pointed": "וּבִקַּשְׁתֶּם אֹתִי וּמְצָאתֶם כִּי תִדְרְשֻׁנִי בְּכׇל לְבַבְכֶם",
+   "phon": "oo-vee-kash-tem o-tee oo-me-tsa-tem kee tid-re-shoo-nee be-khol le-vav-khem",
+   "en": "You will seek Me and find Me when you search for Me with all your heart.",
+   "tags": [
+    "seek"
+   ],
+   "syl": 20,
+   "verse_he": "ובקשתם אתי ומצאתם כי תדרשני בכל לבבכם",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h045",
+   "ref": "Jeremiah 31:3",
+   "he": "ואהבת עולם אהבתיך",
+   "pointed": "וְאַהֲבַת עוֹלָם אֲהַבְתִּיךְ",
+   "phon": "ve-a-ha-vat o-lam ah-hav-teekh",
+   "en": "I have loved you with an everlasting love.",
+   "tags": [
+    "love",
+    "forever"
+   ],
+   "syl": 9,
+   "verse_he": "מרחוק יהוה נראה לי ואהבת עולם אהבתיך על כן משכתיך חסד",
+   "words": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "h046",
+   "ref": "Joel 2:13",
+   "he": "כי חנון ורחום הוא ארך אפים ורב חסד",
+   "pointed": "כִּי חַנּוּן וְרַחוּם הוּא אֶרֶךְ אַפַּיִם וְרַב חֶסֶד",
+   "phon": "kee kha-noon ve-ra-khoom hoo eh-rekh ah-pa-yim ve-rav khe-sed",
+   "en": "For He is gracious and compassionate, slow to anger and abounding in kindness.",
+   "tags": [
+    "mercy"
+   ],
+   "syl": 16,
+   "verse_he": "וקרעו לבבכם ואל בגדיכם ושובו אל יהוה אלהיכם כי חנון ורחום הוא ארך אפים ורב חסד ונחם על הרעה",
+   "words": [
+    8,
+    15
+   ]
+  },
+  {
+   "id": "h047",
+   "ref": "Micah 6:8",
+   "he": "עשות משפט ואהבת חסד והצנע לכת עם אלהיך",
+   "pointed": "עֲשׂוֹת מִשְׁפָּט וְאַהֲבַת חֶסֶד וְהַצְנֵעַ לֶכֶת עִם אֱלֹהֶיךָ",
+   "phon": "ah-sot mish-pat ve-a-ha-vat khe-sed ve-hats-ne-a le-khet im eh-lo-hey-kha",
+   "en": "To do justice, to love kindness and to walk humbly with your God.",
+   "tags": [
+    "justice",
+    "humble"
+   ],
+   "syl": 21,
+   "verse_he": "הגיד לך אדם מה טוב ומה יהוה דורש ממך כי אם עשות משפט ואהבת חסד והצנע לכת עם אלהיך",
+   "words": [
+    11,
+    18
+   ]
+  },
+  {
+   "id": "h048",
+   "ref": "Habakkuk 3:18",
+   "he": "ואני ביהוה אעלוזה אגילה",
+   "pointed": "וַאֲנִי בַּיהֹוָה אֶעְלוֹזָה אָגִילָה",
+   "phon": "va-a-nee ba-doh-nai eh-eh-lo-za ah-gee-la",
+   "en": "I will rejoice in the LORD, I will exult.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 13,
+   "verse_he": "ואני ביהוה אעלוזה אגילה באלהי ישעי",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h049",
+   "ref": "Joshua 24:15",
+   "he": "ואנכי וביתי נעבד את יהוה",
+   "pointed": "וְאָנֹכִי וּבֵיתִי נַעֲבֹד אֶת יְהֹוָה",
+   "phon": "ve-a-no-khee oo-vey-tee na-a-vod et Ah-doh-nai",
+   "en": "As for me and my house, we will serve the LORD.",
+   "tags": [
+    "serve"
+   ],
+   "syl": 14,
+   "verse_he": "ואם רע בעיניכם לעבד את יהוה בחרו לכם היום את מי תעבדון אם את אלהים אשר עבדו אבותיכם אשר בעבר מעבר הנהר ואם את אלהי האמרי אשר אתם ישבים בארצם ואנכי וביתי נעבד את יהוה",
+   "words": [
+    30,
+    34
+   ]
+  },
+  {
+   "id": "h050",
+   "ref": "Lamentations 3:22",
+   "he": "חסדי יהוה כי לא תמנו",
+   "pointed": "חַסְדֵי יְהֹוָה כִּי לֹא תָמְנוּ",
+   "phon": "khas-dey Ah-doh-nai kee lo ta-me-noo",
+   "en": "The kindnesses of the LORD never end.",
+   "tags": [
+    "mercy",
+    "forever"
+   ],
+   "syl": 10,
+   "verse_he": "חסדי יהוה כי לא תמנו כי לא כלו רחמיו",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h051",
+   "ref": "Lamentations 3:22",
+   "he": "כי לא כלו רחמיו",
+   "pointed": "כִּי לֹא כָלוּ רַחֲמָיו",
+   "phon": "kee lo ka-loo ra-kha-mav",
+   "en": "His mercies never fail.",
+   "tags": [
+    "mercy"
+   ],
+   "syl": 7,
+   "verse_he": "חסדי יהוה כי לא תמנו כי לא כלו רחמיו",
+   "words": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "h052",
+   "ref": "Lamentations 3:23",
+   "he": "חדשים לבקרים רבה אמונתך",
+   "pointed": "חֲדָשִׁים לַבְּקָרִים רַבָּה אֱמוּנָתֶךָ",
+   "phon": "kha-da-sheem la-be-ka-reem ra-ba eh-moo-na-te-kha",
+   "en": "They are new every morning; great is Your faithfulness.",
+   "tags": [
+    "mercy",
+    "morning"
+   ],
+   "syl": 14,
+   "verse_he": "חדשים לבקרים רבה אמונתך",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h053",
+   "ref": "1 Chronicles 29:11",
+   "he": "לך יהוה הגדלה והגבורה",
+   "pointed": "לְךָ יְהֹוָה הַגְּדֻלָּה וְהַגְּבוּרָה",
+   "phon": "le-kha Ah-doh-nai ha-ge-doo-la ve-ha-ge-voo-ra",
+   "en": "Yours, O LORD, is the greatness and the power.",
+   "tags": [
+    "king",
+    "glory"
+   ],
+   "syl": 14,
+   "verse_he": "לך יהוה הגדלה והגבורה והתפארת והנצח וההוד כי כל בשמים ובארץ לך יהוה הממלכה והמתנשא לכל לראש",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h054",
+   "ref": "1 Chronicles 29:11",
+   "he": "לך יהוה הגדלה והגבורה והתפארת והנצח וההוד",
+   "pointed": "לְךָ יְהֹוָה הַגְּדֻלָּה וְהַגְּבוּרָה וְהַתִּפְאֶרֶת וְהַנֵּצַח וְהַהוֹד",
+   "phon": "le-kha Ah-doh-nai ha-ge-doo-la ve-ha-ge-voo-ra ve-ha-tif-e-ret ve-ha-ne-tsakh ve-ha-hod",
+   "en": "Yours, O LORD, is the greatness, the power, the splendor, the victory and the majesty.",
+   "tags": [
+    "king",
+    "glory"
+   ],
+   "syl": 26,
+   "verse_he": "לך יהוה הגדלה והגבורה והתפארת והנצח וההוד כי כל בשמים ובארץ לך יהוה הממלכה והמתנשא לכל לראש",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h055",
+   "ref": "Nehemiah 8:10",
+   "he": "כי חדות יהוה היא מעזכם",
+   "pointed": "כִּי חֶדְוַת יְהֹוָה הִיא מָעֻזְּכֶם",
+   "phon": "kee khed-vat Ah-doh-nai hee ma-oo-ze-khem",
+   "en": "For the joy of the LORD is your strength.",
+   "tags": [
+    "joy",
+    "strength"
+   ],
+   "syl": 11,
+   "verse_he": "ויאמר להם לכו אכלו משמנים ושתו ממתקים ושלחו מנות לאין נכון לו כי קדוש היום לאדנינו ואל תעצבו כי חדות יהוה היא מעזכם",
+   "words": [
+    18,
+    22
+   ]
+  },
+  {
+   "id": "h056",
+   "ref": "Deuteronomy 32:4",
+   "he": "הצור תמים פעלו",
+   "pointed": "הַצּוּר תָּמִים פׇּעֳלוֹ",
+   "phon": "ha-tsoor ta-meem po-o-lo",
+   "en": "The Rock, His work is perfect.",
+   "tags": [
+    "rock"
+   ],
+   "syl": 7,
+   "verse_he": "הצור תמים פעלו כי כל דרכיו משפט אל אמונה ואין עול צדיק וישר הוא",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h057",
+   "ref": "Deuteronomy 32:4",
+   "he": "כל דרכיו משפט אל אמונה",
+   "pointed": "כׇל דְּרָכָיו מִשְׁפָּט אֵל אֱמוּנָה",
+   "phon": "kol de-ra-khav mish-pat el eh-moo-na",
+   "en": "All His ways are just, a God of faithfulness.",
+   "tags": [
+    "rock",
+    "justice"
+   ],
+   "syl": 10,
+   "verse_he": "הצור תמים פעלו כי כל דרכיו משפט אל אמונה ואין עול צדיק וישר הוא",
+   "words": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "h058",
+   "ref": "Genesis 1:1",
+   "he": "בראשית ברא אלהים את השמים ואת הארץ",
+   "pointed": "בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ",
+   "phon": "be-re-sheet ba-ra eh-lo-heem et ha-sha-ma-yim ve-et ha-a-rets",
+   "en": "In the beginning God created the heavens and the earth.",
+   "tags": [
+    "creation"
+   ],
+   "syl": 18,
+   "verse_he": "בראשית ברא אלהים את השמים ואת הארץ",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h059",
+   "ref": "Genesis 1:3",
+   "he": "ויאמר אלהים יהי אור ויהי אור",
+   "pointed": "וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי אוֹר",
+   "phon": "va-yo-mer eh-lo-heem ye-hee or vay-hee or",
+   "en": "God said, Let there be light, and there was light.",
+   "tags": [
+    "creation",
+    "light"
+   ],
+   "syl": 12,
+   "verse_he": "ויאמר אלהים יהי אור ויהי אור",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h060",
+   "ref": "Psalms 23:1",
+   "he": "יהוה רעי לא אחסר",
+   "pointed": "יְהֹוָה רֹעִי לֹא אֶחְסָר",
+   "phon": "Ah-doh-nai ro-ee lo ekh-sar",
+   "en": "The LORD is my shepherd, I shall not lack.",
+   "tags": [
+    "shepherd"
+   ],
+   "syl": 8,
+   "verse_he": "מזמור לדוד יהוה רעי לא אחסר",
+   "words": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "h061",
+   "ref": "Psalms 23:2",
+   "he": "בנאות דשא ירביצני",
+   "pointed": "בִּנְאוֹת דֶּשֶׁא יַרְבִּיצֵנִי",
+   "phon": "bin-ot de-sheh yar-bee-tse-nee",
+   "en": "He makes me lie down in green pastures.",
+   "tags": [
+    "shepherd",
+    "quiet"
+   ],
+   "syl": 8,
+   "verse_he": "בנאות דשא ירביצני על מי מנחות ינהלני",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h062",
+   "ref": "Psalms 23:2",
+   "he": "על מי מנחות ינהלני",
+   "pointed": "עַל מֵי מְנֻחוֹת יְנַהֲלֵנִי",
+   "phon": "al mey me-noo-khot ye-na-ha-le-nee",
+   "en": "He leads me beside still waters.",
+   "tags": [
+    "shepherd",
+    "quiet"
+   ],
+   "syl": 10,
+   "verse_he": "בנאות דשא ירביצני על מי מנחות ינהלני",
+   "words": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "h063",
+   "ref": "Psalms 23:3",
+   "he": "נפשי ישובב",
+   "pointed": "נַפְשִׁי יְשׁוֹבֵב",
+   "phon": "naf-shee ye-sho-vev",
+   "en": "He restores my soul.",
+   "tags": [
+    "shepherd",
+    "mercy"
+   ],
+   "syl": 5,
+   "verse_he": "נפשי ישובב ינחני במעגלי צדק למען שמו",
+   "words": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "h064",
+   "ref": "Psalms 23:3",
+   "he": "ינחני במעגלי צדק למען שמו",
+   "pointed": "יַנְחֵנִי בְמַעְגְּלֵי צֶדֶק לְמַעַן שְׁמוֹ",
+   "phon": "yan-khe-nee be-ma-ge-ley tse-dek le-ma-an she-mo",
+   "en": "He guides me in paths of righteousness for His name's sake.",
+   "tags": [
+    "shepherd",
+    "name"
+   ],
+   "syl": 14,
+   "verse_he": "נפשי ישובב ינחני במעגלי צדק למען שמו",
+   "words": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "h065",
+   "ref": "Psalms 23:4",
+   "he": "גם כי אלך בגיא צלמות לא אירא רע",
+   "pointed": "גַּם כִּי אֵלֵךְ בְּגֵיא צַלְמָוֶת לֹא אִירָא רָע",
+   "phon": "gam kee eh-lekh be-gey tsal-ma-vet lo ee-ra ra",
+   "en": "Even when I walk through the valley of deepest darkness, I fear no evil.",
+   "tags": [
+    "shepherd",
+    "trust"
+   ],
+   "syl": 13,
+   "verse_he": "גם כי אלך בגיא צלמות לא אירא רע כי אתה עמדי שבטך ומשענתך המה ינחמני",
+   "words": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "h066",
+   "ref": "Psalms 23:4",
+   "he": "לא אירא רע",
+   "pointed": "לֹא אִירָא רָע",
+   "phon": "lo ee-ra ra",
+   "en": "I fear no evil.",
+   "tags": [
+    "trust"
+   ],
+   "syl": 4,
+   "verse_he": "גם כי אלך בגיא צלמות לא אירא רע כי אתה עמדי שבטך ומשענתך המה ינחמני",
+   "words": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "h067",
+   "ref": "Psalms 23:4",
+   "he": "כי אתה עמדי",
+   "pointed": "כִּי אַתָּה עִמָּדִי",
+   "phon": "kee ah-ta ee-ma-dee",
+   "en": "For You are with me.",
+   "tags": [
+    "trust",
+    "near"
+   ],
+   "syl": 6,
+   "verse_he": "גם כי אלך בגיא צלמות לא אירא רע כי אתה עמדי שבטך ומשענתך המה ינחמני",
+   "words": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "h068",
+   "ref": "Psalms 23:4",
+   "he": "שבטך ומשענתך המה ינחמני",
+   "pointed": "שִׁבְטְךָ וּמִשְׁעַנְתֶּךָ הֵמָּה יְנַחֲמֻנִי",
+   "phon": "shiv-te-kha oo-mish-an-te-kha he-ma ye-na-kha-moo-nee",
+   "en": "Your rod and Your staff, they comfort me.",
+   "tags": [
+    "shepherd",
+    "comfort"
+   ],
+   "syl": 15,
+   "verse_he": "גם כי אלך בגיא צלמות לא אירא רע כי אתה עמדי שבטך ומשענתך המה ינחמני",
+   "words": [
+    11,
+    14
+   ]
+  },
+  {
+   "id": "h069",
+   "ref": "Psalms 23:5",
+   "he": "כוסי רויה",
+   "pointed": "כּוֹסִי רְוָיָה",
+   "phon": "ko-see re-va-yah",
+   "en": "My cup overflows.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 5,
+   "verse_he": "תערך לפני שלחן נגד צררי דשנת בשמן ראשי כוסי רויה",
+   "words": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "h070",
+   "ref": "Psalms 23:5",
+   "he": "דשנת בשמן ראשי כוסי רויה",
+   "pointed": "דִּשַּׁנְתָּ בַשֶּׁמֶן רֹאשִׁי כּוֹסִי רְוָיָה",
+   "phon": "dee-shan-ta ba-she-men ro-shee ko-see re-va-yah",
+   "en": "You anoint my head with oil, my cup overflows.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 13,
+   "verse_he": "תערך לפני שלחן נגד צררי דשנת בשמן ראשי כוסי רויה",
+   "words": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "h071",
+   "ref": "Psalms 23:6",
+   "he": "אך טוב וחסד ירדפוני",
+   "pointed": "אַךְ טוֹב וָחֶסֶד יִרְדְּפוּנִי",
+   "phon": "akh tov va-khe-sed yir-de-foo-nee",
+   "en": "Only goodness and kindness will follow me.",
+   "tags": [
+    "mercy"
+   ],
+   "syl": 9,
+   "verse_he": "אך טוב וחסד ירדפוני כל ימי חיי ושבתי בבית יהוה לארך ימים",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h072",
+   "ref": "Psalms 23:6",
+   "he": "כל ימי חיי",
+   "pointed": "כׇּל יְמֵי חַיָּי",
+   "phon": "kol ye-mey kha-yai",
+   "en": "All the days of my life.",
+   "tags": [
+    "forever"
+   ],
+   "syl": 5,
+   "verse_he": "אך טוב וחסד ירדפוני כל ימי חיי ושבתי בבית יהוה לארך ימים",
+   "words": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "h073",
+   "ref": "Psalms 23:6",
+   "he": "ושבתי בבית יהוה לארך ימים",
+   "pointed": "וְשַׁבְתִּי בְּבֵית יְהֹוָה לְאֹרֶךְ יָמִים",
+   "phon": "ve-shav-tee be-veyt Ah-doh-nai le-o-rekh ya-meem",
+   "en": "And I will dwell in the house of the LORD for length of days.",
+   "tags": [
+    "forever"
+   ],
+   "syl": 13,
+   "verse_he": "אך טוב וחסד ירדפוני כל ימי חיי ושבתי בבית יהוה לארך ימים",
+   "words": [
+    7,
+    11
+   ]
+  },
+  {
+   "id": "h074",
+   "ref": "Psalms 121:1",
+   "he": "אשא עיני אל ההרים",
+   "pointed": "אֶשָּׂא עֵינַי אֶל הֶהָרִים",
+   "phon": "eh-sa ey-nai el he-ha-reem",
+   "en": "I lift up my eyes to the mountains.",
+   "tags": [
+    "help"
+   ],
+   "syl": 8,
+   "verse_he": "שיר למעלות אשא עיני אל ההרים מאין יבא עזרי",
+   "words": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "h075",
+   "ref": "Psalms 121:1",
+   "he": "מאין יבא עזרי",
+   "pointed": "מֵאַיִן יָבֹא עֶזְרִי",
+   "phon": "me-a-yin ya-vo ez-ree",
+   "en": "From where will my help come?",
+   "tags": [
+    "help"
+   ],
+   "syl": 7,
+   "verse_he": "שיר למעלות אשא עיני אל ההרים מאין יבא עזרי",
+   "words": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "h076",
+   "ref": "Psalms 121:2",
+   "he": "עזרי מעם יהוה עשה שמים וארץ",
+   "pointed": "עֶזְרִי מֵעִם יְהֹוָה עֹשֵׂה שָׁמַיִם וָאָרֶץ",
+   "phon": "ez-ree me-im Ah-doh-nai o-seh sha-ma-yim va-a-rets",
+   "en": "My help comes from the LORD, maker of heaven and earth.",
+   "tags": [
+    "help",
+    "creation"
+   ],
+   "syl": 15,
+   "verse_he": "עזרי מעם יהוה עשה שמים וארץ",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h077",
+   "ref": "Psalms 121:3",
+   "he": "אל ינום שמרך",
+   "pointed": "אַל יָנוּם שֹׁמְרֶךָ",
+   "phon": "al ya-noom sho-me-re-kha",
+   "en": "Your guardian will not slumber.",
+   "tags": [
+    "guard"
+   ],
+   "syl": 7,
+   "verse_he": "אל יתן למוט רגלך אל ינום שמרך",
+   "words": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "h078",
+   "ref": "Psalms 121:4",
+   "he": "הנה לא ינום ולא יישן שומר ישראל",
+   "pointed": "הִנֵּה לֹא יָנוּם וְלֹא יִישָׁן שׁוֹמֵר יִשְׂרָאֵל",
+   "phon": "hee-neh lo ya-noom ve-lo yee-shan sho-mer yis-ra-el",
+   "en": "Behold, the guardian of Israel neither slumbers nor sleeps.",
+   "tags": [
+    "guard"
+   ],
+   "syl": 14,
+   "verse_he": "הנה לא ינום ולא יישן שומר ישראל",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h079",
+   "ref": "Psalms 121:5",
+   "he": "יהוה שמרך יהוה צלך",
+   "pointed": "יְהֹוָה שֹׁמְרֶךָ יְהֹוָה צִלְּךָ",
+   "phon": "Ah-doh-nai sho-me-re-kha Ah-doh-nai tsee-le-kha",
+   "en": "The LORD is your guardian, the LORD is your shade.",
+   "tags": [
+    "guard"
+   ],
+   "syl": 13,
+   "verse_he": "יהוה שמרך יהוה צלך על יד ימינך",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h080",
+   "ref": "Psalms 121:7",
+   "he": "יהוה ישמרך מכל רע",
+   "pointed": "יְהֹוָה יִשְׁמׇרְךָ מִכׇּל רָע",
+   "phon": "Ah-doh-nai yish-mor-kha mee-kol ra",
+   "en": "The LORD will guard you from all evil.",
+   "tags": [
+    "guard"
+   ],
+   "syl": 9,
+   "verse_he": "יהוה ישמרך מכל רע ישמר את נפשך",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h081",
+   "ref": "Psalms 121:8",
+   "he": "יהוה ישמר צאתך ובואך מעתה ועד עולם",
+   "pointed": "יְהֹוָה יִשְׁמׇר צֵאתְךָ וּבוֹאֶךָ מֵעַתָּה וְעַד עוֹלָם",
+   "phon": "Ah-doh-nai yish-mor tset-kha oo-vo-e-kha me-a-ta ve-ad o-lam",
+   "en": "The LORD will guard your going out and your coming in, now and forever.",
+   "tags": [
+    "guard",
+    "forever"
+   ],
+   "syl": 18,
+   "verse_he": "יהוה ישמר צאתך ובואך מעתה ועד עולם",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h082",
+   "ref": "Psalms 136:1",
+   "he": "הודו ליהוה כי טוב כי לעולם חסדו",
+   "pointed": "הוֹדוּ לַיהֹוָה כִּי טוֹב כִּי לְעוֹלָם חַסְדּוֹ",
+   "phon": "ho-doo la-doh-nai kee tov kee le-o-lam khas-do",
+   "en": "Give thanks to the LORD, for He is good, for His kindness is forever.",
+   "tags": [
+    "thanks",
+    "mercy"
+   ],
+   "syl": 13,
+   "verse_he": "הודו ליהוה כי טוב כי לעולם חסדו",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h083",
+   "ref": "Psalms 136:1",
+   "he": "כי לעולם חסדו",
+   "pointed": "כִּי לְעוֹלָם חַסְדּוֹ",
+   "phon": "kee le-o-lam khas-do",
+   "en": "For His kindness is forever.",
+   "tags": [
+    "mercy",
+    "forever"
+   ],
+   "syl": 6,
+   "verse_he": "הודו ליהוה כי טוב כי לעולם חסדו",
+   "words": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "h084",
+   "ref": "Psalms 136:2",
+   "he": "הודו לאלהי האלהים כי לעולם חסדו",
+   "pointed": "הוֹדוּ לֵאלֹהֵי הָאֱלֹהִים כִּי לְעוֹלָם חַסְדּוֹ",
+   "phon": "ho-doo le-lo-hey ha-e-lo-heem kee le-o-lam khas-do",
+   "en": "Give thanks to the God of gods, for His kindness is forever.",
+   "tags": [
+    "thanks",
+    "mercy"
+   ],
+   "syl": 15,
+   "verse_he": "הודו לאלהי האלהים כי לעולם חסדו",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h085",
+   "ref": "Psalms 136:26",
+   "he": "הודו לאל השמים כי לעולם חסדו",
+   "pointed": "הוֹדוּ לְאֵל הַשָּׁמָיִם כִּי לְעוֹלָם חַסְדּוֹ",
+   "phon": "ho-doo le-el ha-sha-ma-yim kee le-o-lam khas-do",
+   "en": "Give thanks to the God of heaven, for His kindness is forever.",
+   "tags": [
+    "thanks",
+    "mercy"
+   ],
+   "syl": 14,
+   "verse_he": "הודו לאל השמים כי לעולם חסדו",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h086",
+   "ref": "Psalms 118:24",
+   "he": "זה היום עשה יהוה נגילה ונשמחה בו",
+   "pointed": "זֶה הַיּוֹם עָשָׂה יְהֹוָה נָגִילָה וְנִשְׂמְחָה בוֹ",
+   "phon": "zeh ha-yom ah-sa Ah-doh-nai na-gee-la ve-nis-me-kha bo",
+   "en": "This is the day the LORD has made; let us rejoice and be glad in it.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 16,
+   "verse_he": "זה היום עשה יהוה נגילה ונשמחה בו",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h087",
+   "ref": "Psalms 118:28",
+   "he": "אלי אתה ואודך אלהי ארוממך",
+   "pointed": "אֵלִי אַתָּה וְאוֹדֶךָּ אֱלֹהַי אֲרוֹמְמֶךָּ",
+   "phon": "eh-lee ah-ta ve-o-de-kha eh-lo-hai ah-ro-me-me-kha",
+   "en": "You are my God and I will thank You; my God, I will exalt You.",
+   "tags": [
+    "thanks"
+   ],
+   "syl": 16,
+   "verse_he": "אלי אתה ואודך אלהי ארוממך",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h088",
+   "ref": "Psalms 150:1",
+   "he": "הללו יה",
+   "pointed": "הַלְלוּ יָהּ",
+   "phon": "ha-le-loo yah",
+   "en": "Hallelujah (praise Yah).",
+   "tags": [
+    "praise"
+   ],
+   "syl": 4,
+   "verse_he": "הללו יה הללו אל בקדשו הללוהו ברקיע עזו",
+   "words": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "h089",
+   "ref": "Psalms 150:1",
+   "he": "הללו אל בקדשו",
+   "pointed": "הַלְלוּ אֵל בְּקׇדְשׁוֹ",
+   "phon": "ha-le-loo el be-kod-sho",
+   "en": "Praise God in His sanctuary.",
+   "tags": [
+    "praise",
+    "holy"
+   ],
+   "syl": 7,
+   "verse_he": "הללו יה הללו אל בקדשו הללוהו ברקיע עזו",
+   "words": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "h090",
+   "ref": "Psalms 150:1",
+   "he": "הללוהו ברקיע עזו",
+   "pointed": "הַלְלוּהוּ בִּרְקִיעַ עֻזּוֹ",
+   "phon": "ha-le-loo-hoo bir-kee-a oo-zo",
+   "en": "Praise Him in the firmament of His power.",
+   "tags": [
+    "praise",
+    "creation"
+   ],
+   "syl": 9,
+   "verse_he": "הללו יה הללו אל בקדשו הללוהו ברקיע עזו",
+   "words": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "h091",
+   "ref": "Psalms 150:2",
+   "he": "הללוהו בגבורתיו",
+   "pointed": "הַלְלוּהוּ בִגְבוּרֹתָיו",
+   "phon": "ha-le-loo-hoo big-voo-ro-tav",
+   "en": "Praise Him for His mighty acts.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 8,
+   "verse_he": "הללוהו בגבורתיו הללוהו כרב גדלו",
+   "words": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "h092",
+   "ref": "Psalms 150:2",
+   "he": "הללוהו כרב גדלו",
+   "pointed": "הַלְלוּהוּ כְּרֹב גֻּדְלוֹ",
+   "phon": "ha-le-loo-hoo ke-rov good-lo",
+   "en": "Praise Him according to His abundant greatness.",
+   "tags": [
+    "praise",
+    "glory"
+   ],
+   "syl": 8,
+   "verse_he": "הללוהו בגבורתיו הללוהו כרב גדלו",
+   "words": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "h093",
+   "ref": "Psalms 150:3",
+   "he": "הללוהו בתקע שופר הללוהו בנבל וכנור",
+   "pointed": "הַלְלוּהוּ בְּתֵקַע שׁוֹפָר הַלְלוּהוּ בְּנֵבֶל וְכִנּוֹר",
+   "phon": "ha-le-loo-hoo be-te-ka sho-far ha-le-loo-hoo be-ne-vel ve-kee-nor",
+   "en": "Praise Him with the blast of the shofar, praise Him with harp and lyre.",
+   "tags": [
+    "praise",
+    "dance"
+   ],
+   "syl": 19,
+   "verse_he": "הללוהו בתקע שופר הללוהו בנבל וכנור",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h094",
+   "ref": "Psalms 150:4",
+   "he": "הללוהו בתף ומחול הללוהו במנים ועגב",
+   "pointed": "הַלְלוּהוּ בְּתֹף וּמָחוֹל הַלְלוּהוּ בְּמִנִּים וְעֻגָב",
+   "phon": "ha-le-loo-hoo be-tof oo-ma-khol ha-le-loo-hoo be-mee-neem ve-oo-gav",
+   "en": "Praise Him with timbrel and dancing, praise Him with strings and flute.",
+   "tags": [
+    "praise",
+    "dance",
+    "joy"
+   ],
+   "syl": 19,
+   "verse_he": "הללוהו בתף ומחול הללוהו במנים ועגב",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h095",
+   "ref": "Psalms 150:5",
+   "he": "הללוהו בצלצלי שמע הללוהו בצלצלי תרועה",
+   "pointed": "הַלְלוּהוּ בְצִלְצְלֵי שָׁמַע הַלְלוּהוּ בְּצִלְצְלֵי תְרוּעָה",
+   "phon": "ha-le-loo-hoo be-tsil-tse-ley sha-ma ha-le-loo-hoo be-tsil-tse-ley te-roo-ah",
+   "en": "Praise Him with sounding cymbals, praise Him with clashing cymbals.",
+   "tags": [
+    "praise",
+    "dance"
+   ],
+   "syl": 21,
+   "verse_he": "הללוהו בצלצלי שמע הללוהו בצלצלי תרועה",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h096",
+   "ref": "Psalms 150:6",
+   "he": "כל הנשמה תהלל יה",
+   "pointed": "כֹּל הַנְּשָׁמָה תְּהַלֵּל יָהּ",
+   "phon": "kol ha-ne-sha-ma te-ha-lel yah",
+   "en": "Let everything that breathes praise Yah.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 9,
+   "verse_he": "כל הנשמה תהלל יה הללו יה",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h097",
+   "ref": "Psalms 100:1",
+   "he": "הריעו ליהוה כל הארץ",
+   "pointed": "הָרִיעוּ לַיהֹוָה כׇּל הָאָרֶץ",
+   "phon": "ha-ree-oo la-doh-nai kol ha-a-rets",
+   "en": "Shout to the LORD, all the earth.",
+   "tags": [
+    "joy",
+    "praise"
+   ],
+   "syl": 10,
+   "verse_he": "מזמור לתודה הריעו ליהוה כל הארץ",
+   "words": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "h098",
+   "ref": "Psalms 100:2",
+   "he": "עבדו את יהוה בשמחה",
+   "pointed": "עִבְדוּ אֶת יְהֹוָה בְּשִׂמְחָה",
+   "phon": "iv-doo et Ah-doh-nai be-sim-kha",
+   "en": "Serve the LORD with gladness.",
+   "tags": [
+    "serve",
+    "joy"
+   ],
+   "syl": 9,
+   "verse_he": "עבדו את יהוה בשמחה באו לפניו ברננה",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h099",
+   "ref": "Psalms 100:2",
+   "he": "באו לפניו ברננה",
+   "pointed": "בֹּאוּ לְפָנָיו בִּרְנָנָה",
+   "phon": "bo-oo le-fa-nav bir-na-na",
+   "en": "Come before Him with singing.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 8,
+   "verse_he": "עבדו את יהוה בשמחה באו לפניו ברננה",
+   "words": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "h100",
+   "ref": "Psalms 100:3",
+   "he": "דעו כי יהוה הוא אלהים",
+   "pointed": "דְּעוּ כִּי יְהֹוָה הוּא אֱלֹהִים",
+   "phon": "de-oo kee Ah-doh-nai hoo eh-lo-heem",
+   "en": "Know that the LORD, He is God.",
+   "tags": [
+    "one"
+   ],
+   "syl": 10,
+   "verse_he": "דעו כי יהוה הוא אלהים הוא עשנו ולא ולו אנחנו עמו וצאן מרעיתו",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h101",
+   "ref": "Psalms 100:3",
+   "he": "אנחנו עמו וצאן מרעיתו",
+   "pointed": "אֲנַחְנוּ עַמּוֹ וְצֹאן מַרְעִיתוֹ",
+   "phon": "ah-nakh-noo ah-mo ve-tson mar-ee-to",
+   "en": "We are His people and the flock of His pasture.",
+   "tags": [
+    "shepherd"
+   ],
+   "syl": 10,
+   "verse_he": "דעו כי יהוה הוא אלהים הוא עשנו ולא ולו אנחנו עמו וצאן מרעיתו",
+   "words": [
+    9,
+    12
+   ]
+  },
+  {
+   "id": "h102",
+   "ref": "Psalms 100:4",
+   "he": "באו שעריו בתודה",
+   "pointed": "בֹּאוּ שְׁעָרָיו בְּתוֹדָה",
+   "phon": "bo-oo she-a-rav be-to-da",
+   "en": "Enter His gates with thanksgiving.",
+   "tags": [
+    "thanks"
+   ],
+   "syl": 8,
+   "verse_he": "באו שעריו בתודה חצרתיו בתהלה הודו לו ברכו שמו",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h103",
+   "ref": "Psalms 100:4",
+   "he": "חצרתיו בתהלה",
+   "pointed": "חֲצֵרֹתָיו בִּתְהִלָּה",
+   "phon": "kha-tse-ro-tav bit-hee-la",
+   "en": "His courts with praise.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 7,
+   "verse_he": "באו שעריו בתודה חצרתיו בתהלה הודו לו ברכו שמו",
+   "words": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "h104",
+   "ref": "Psalms 100:4",
+   "he": "הודו לו ברכו שמו",
+   "pointed": "הוֹדוּ לוֹ בָּרְכוּ שְׁמוֹ",
+   "phon": "ho-doo lo ba-re-khoo she-mo",
+   "en": "Give thanks to Him, bless His name.",
+   "tags": [
+    "thanks",
+    "bless",
+    "name"
+   ],
+   "syl": 8,
+   "verse_he": "באו שעריו בתודה חצרתיו בתהלה הודו לו ברכו שמו",
+   "words": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "h105",
+   "ref": "Psalms 100:5",
+   "he": "כי טוב יהוה לעולם חסדו",
+   "pointed": "כִּי טוֹב יְהֹוָה לְעוֹלָם חַסְדּוֹ",
+   "phon": "kee tov Ah-doh-nai le-o-lam khas-do",
+   "en": "For the LORD is good, His kindness is forever.",
+   "tags": [
+    "mercy",
+    "forever"
+   ],
+   "syl": 10,
+   "verse_he": "כי טוב יהוה לעולם חסדו ועד דר ודר אמונתו",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h106",
+   "ref": "Psalms 100:5",
+   "he": "ועד דר ודר אמונתו",
+   "pointed": "וְעַד דֹּר וָדֹר אֱמוּנָתוֹ",
+   "phon": "ve-ad dor va-dor eh-moo-na-to",
+   "en": "And His faithfulness to all generations.",
+   "tags": [
+    "forever"
+   ],
+   "syl": 9,
+   "verse_he": "כי טוב יהוה לעולם חסדו ועד דר ודר אמונתו",
+   "words": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "h107",
+   "ref": "Psalms 103:1",
+   "he": "ברכי נפשי את יהוה",
+   "pointed": "בָּרְכִי נַפְשִׁי אֶת יְהֹוָה",
+   "phon": "ba-re-khee naf-shee et Ah-doh-nai",
+   "en": "Bless the LORD, O my soul.",
+   "tags": [
+    "bless"
+   ],
+   "syl": 9,
+   "verse_he": "לדוד ברכי נפשי את יהוה וכל קרבי את שם קדשו",
+   "words": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "h108",
+   "ref": "Psalms 103:1",
+   "he": "וכל קרבי את שם קדשו",
+   "pointed": "וְכׇל קְרָבַי אֶת שֵׁם קׇדְשׁוֹ",
+   "phon": "ve-khol ke-ra-vai et shem kod-sho",
+   "en": "And all that is within me, bless His holy name.",
+   "tags": [
+    "bless",
+    "holy",
+    "name"
+   ],
+   "syl": 9,
+   "verse_he": "לדוד ברכי נפשי את יהוה וכל קרבי את שם קדשו",
+   "words": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "h109",
+   "ref": "Psalms 103:2",
+   "he": "ואל תשכחי כל גמוליו",
+   "pointed": "וְאַל תִּשְׁכְּחִי כׇּל גְּמוּלָיו",
+   "phon": "ve-al tish-ke-khee kol ge-moo-lav",
+   "en": "And do not forget all His kindnesses.",
+   "tags": [
+    "bless",
+    "mercy"
+   ],
+   "syl": 9,
+   "verse_he": "ברכי נפשי את יהוה ואל תשכחי כל גמוליו",
+   "words": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "h110",
+   "ref": "Psalms 103:8",
+   "he": "רחום וחנון יהוה ארך אפים ורב חסד",
+   "pointed": "רַחוּם וְחַנּוּן יְהֹוָה אֶרֶךְ אַפַּיִם וְרַב חָסֶד",
+   "phon": "ra-khoom ve-kha-noon Ah-doh-nai eh-rekh ah-pa-yim ve-rav kha-sed",
+   "en": "The LORD is compassionate and gracious, slow to anger, abounding in kindness.",
+   "tags": [
+    "mercy"
+   ],
+   "syl": 17,
+   "verse_he": "רחום וחנון יהוה ארך אפים ורב חסד",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h111",
+   "ref": "Psalms 117:1",
+   "he": "הללו את יהוה כל גוים",
+   "pointed": "הַלְלוּ אֶת יְהֹוָה כׇּל גּוֹיִם",
+   "phon": "ha-le-loo et Ah-doh-nai kol go-yim",
+   "en": "Praise the LORD, all you nations.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 10,
+   "verse_he": "הללו את יהוה כל גוים שבחוהו כל האמים",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h112",
+   "ref": "Psalms 117:1",
+   "he": "שבחוהו כל האמים",
+   "pointed": "שַׁבְּחוּהוּ כׇּל הָאֻמִּים",
+   "phon": "sha-be-khoo-hoo kol ha-oo-meem",
+   "en": "Extol Him, all you peoples.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 8,
+   "verse_he": "הללו את יהוה כל גוים שבחוהו כל האמים",
+   "words": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "h113",
+   "ref": "Psalms 117:2",
+   "he": "כי גבר עלינו חסדו",
+   "pointed": "כִּי גָבַר עָלֵינוּ חַסְדּוֹ",
+   "phon": "kee ga-var ah-ley-noo khas-do",
+   "en": "For His kindness is great over us.",
+   "tags": [
+    "mercy"
+   ],
+   "syl": 8,
+   "verse_he": "כי גבר עלינו חסדו ואמת יהוה לעולם הללו יה",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h114",
+   "ref": "Psalms 117:2",
+   "he": "ואמת יהוה לעולם",
+   "pointed": "וֶאֱמֶת יְהֹוָה לְעוֹלָם",
+   "phon": "ve-e-met Ah-doh-nai le-o-lam",
+   "en": "And the truth of the LORD is forever.",
+   "tags": [
+    "forever"
+   ],
+   "syl": 9,
+   "verse_he": "כי גבר עלינו חסדו ואמת יהוה לעולם הללו יה",
+   "words": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "h115",
+   "ref": "Psalms 146:1",
+   "he": "הללי נפשי את יהוה",
+   "pointed": "הַלְלִי נַפְשִׁי אֶת יְהֹוָה",
+   "phon": "ha-le-lee naf-shee et Ah-doh-nai",
+   "en": "Praise the LORD, O my soul.",
+   "tags": [
+    "praise",
+    "bless"
+   ],
+   "syl": 9,
+   "verse_he": "הללו יה הללי נפשי את יהוה",
+   "words": [
+    2,
+    5
+   ]
+  },
+  {
+   "id": "h116",
+   "ref": "Psalms 146:2",
+   "he": "אהללה יהוה בחיי",
+   "pointed": "אֲהַלְלָה יְהֹוָה בְּחַיָּי",
+   "phon": "ah-ha-le-la Ah-doh-nai be-kha-yai",
+   "en": "I will praise the LORD all my life.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 10,
+   "verse_he": "אהללה יהוה בחיי אזמרה לאלהי בעודי",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h117",
+   "ref": "Psalms 146:2",
+   "he": "אזמרה לאלהי בעודי",
+   "pointed": "אֲזַמְּרָה לֵאלֹהַי בְּעוֹדִי",
+   "phon": "ah-za-me-ra le-lo-hai be-o-dee",
+   "en": "I will sing to my God while I live.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 10,
+   "verse_he": "אהללה יהוה בחיי אזמרה לאלהי בעודי",
+   "words": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "h118",
+   "ref": "Psalms 148:13",
+   "he": "יהללו את שם יהוה",
+   "pointed": "יְהַלְלוּ אֶת שֵׁם יְהֹוָה",
+   "phon": "ye-ha-le-loo et shem Ah-doh-nai",
+   "en": "Let them praise the name of the LORD.",
+   "tags": [
+    "praise",
+    "name"
+   ],
+   "syl": 9,
+   "verse_he": "יהללו את שם יהוה כי נשגב שמו לבדו הודו על ארץ ושמים",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h119",
+   "ref": "Psalms 148:13",
+   "he": "כי נשגב שמו לבדו",
+   "pointed": "כִּי נִשְׂגָּב שְׁמוֹ לְבַדּוֹ",
+   "phon": "kee nis-gav she-mo le-va-do",
+   "en": "For His name alone is exalted.",
+   "tags": [
+    "name",
+    "glory"
+   ],
+   "syl": 8,
+   "verse_he": "יהללו את שם יהוה כי נשגב שמו לבדו הודו על ארץ ושמים",
+   "words": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "h120",
+   "ref": "Psalms 148:13",
+   "he": "הודו על ארץ ושמים",
+   "pointed": "הוֹדוֹ עַל אֶרֶץ וְשָׁמָיִם",
+   "phon": "ho-do al eh-rets ve-sha-ma-yim",
+   "en": "His splendor is over earth and heaven.",
+   "tags": [
+    "glory",
+    "creation"
+   ],
+   "syl": 9,
+   "verse_he": "יהללו את שם יהוה כי נשגב שמו לבדו הודו על ארץ ושמים",
+   "words": [
+    8,
+    11
+   ]
+  },
+  {
+   "id": "h121",
+   "ref": "Psalms 105:1",
+   "he": "הודו ליהוה קראו בשמו",
+   "pointed": "הוֹדוּ לַיהֹוָה קִרְאוּ בִשְׁמוֹ",
+   "phon": "ho-doo la-doh-nai kir-oo bish-mo",
+   "en": "Give thanks to the LORD, call on His name.",
+   "tags": [
+    "thanks",
+    "name"
+   ],
+   "syl": 9,
+   "verse_he": "הודו ליהוה קראו בשמו הודיעו בעמים עלילותיו",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h122",
+   "ref": "Psalms 105:1",
+   "he": "הודיעו בעמים עלילותיו",
+   "pointed": "הוֹדִיעוּ בָעַמִּים עֲלִילוֹתָיו",
+   "phon": "ho-dee-oo ba-a-meem ah-lee-lo-tav",
+   "en": "Make known His deeds among the peoples.",
+   "tags": [
+    "wonders"
+   ],
+   "syl": 10,
+   "verse_he": "הודו ליהוה קראו בשמו הודיעו בעמים עלילותיו",
+   "words": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "h123",
+   "ref": "Psalms 113:2",
+   "he": "יהי שם יהוה מברך מעתה ועד עולם",
+   "pointed": "יְהִי שֵׁם יְהֹוָה מְבֹרָךְ מֵעַתָּה וְעַד עוֹלָם",
+   "phon": "ye-hee shem Ah-doh-nai me-vo-rakh me-a-ta ve-ad o-lam",
+   "en": "Blessed be the name of the LORD from now and forever.",
+   "tags": [
+    "bless",
+    "name",
+    "forever"
+   ],
+   "syl": 16,
+   "verse_he": "יהי שם יהוה מברך מעתה ועד עולם",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h124",
+   "ref": "Psalms 113:3",
+   "he": "ממזרח שמש עד מבואו מהלל שם יהוה",
+   "pointed": "מִמִּזְרַח שֶׁמֶשׁ עַד מְבוֹאוֹ מְהֻלָּל שֵׁם יְהֹוָה",
+   "phon": "mee-miz-rakh she-mesh ad me-vo-o me-hoo-lal shem Ah-doh-nai",
+   "en": "From the rising of the sun to its setting, the name of the LORD is praised.",
+   "tags": [
+    "name",
+    "praise"
+   ],
+   "syl": 16,
+   "verse_he": "ממזרח שמש עד מבואו מהלל שם יהוה",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h125",
+   "ref": "Psalms 68:20",
+   "he": "ברוך אדני יום יום",
+   "pointed": "בָּרוּךְ אֲדֹנָי יוֹם יוֹם",
+   "phon": "ba-rookh Ah-doh-nai yom yom",
+   "en": "Blessed be the Lord, day by day.",
+   "tags": [
+    "bless"
+   ],
+   "syl": 7,
+   "verse_he": "ברוך אדני יום יום יעמס לנו האל ישועתנו סלה",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h126",
+   "ref": "Psalms 72:18",
+   "he": "ברוך יהוה אלהים אלהי ישראל עשה נפלאות לבדו",
+   "pointed": "בָּרוּךְ יְהֹוָה אֱלֹהִים אֱלֹהֵי יִשְׂרָאֵל עֹשֵׂה נִפְלָאוֹת לְבַדּוֹ",
+   "phon": "ba-rookh Ah-doh-nai eh-lo-heem eh-lo-hey yis-ra-el o-seh nif-la-ot le-va-do",
+   "en": "Blessed be the LORD God, the God of Israel, who alone does wonders.",
+   "tags": [
+    "bless",
+    "wonders"
+   ],
+   "syl": 22,
+   "verse_he": "ברוך יהוה אלהים אלהי ישראל עשה נפלאות לבדו",
+   "words": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "h127",
+   "ref": "Psalms 89:53",
+   "he": "ברוך יהוה לעולם אמן ואמן",
+   "pointed": "בָּרוּךְ יְהֹוָה לְעוֹלָם אָמֵן וְאָמֵן",
+   "phon": "ba-rookh Ah-doh-nai le-o-lam ah-men ve-a-men",
+   "en": "Blessed be the LORD forever, amen and amen.",
+   "tags": [
+    "bless",
+    "forever"
+   ],
+   "syl": 13,
+   "verse_he": "ברוך יהוה לעולם אמן ואמן",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h128",
+   "ref": "Psalms 135:21",
+   "he": "ברוך יהוה מציון שכן ירושלם הללו",
+   "pointed": "בָּרוּךְ יְהֹוָה מִצִּיּוֹן שֹׁכֵן יְרוּשָׁלִָם הַלְלוּ",
+   "phon": "ba-rookh Ah-doh-nai mee-tsee-yon sho-khen ye-roo-sha-la-yim ha-le-loo",
+   "en": "Blessed be the LORD from Zion, who dwells in Jerusalem.",
+   "tags": [
+    "bless"
+   ],
+   "syl": 18,
+   "verse_he": "ברוך יהוה מציון שכן ירושלם הללו יה",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h129",
+   "ref": "Psalms 28:6",
+   "he": "ברוך יהוה כי שמע קול תחנוני",
+   "pointed": "בָּרוּךְ יְהֹוָה כִּי שָׁמַע קוֹל תַּחֲנוּנָי",
+   "phon": "ba-rookh Ah-doh-nai kee sha-ma kol ta-kha-noo-nai",
+   "en": "Blessed be the LORD, for He heard the voice of my pleading.",
+   "tags": [
+    "bless"
+   ],
+   "syl": 13,
+   "verse_he": "ברוך יהוה כי שמע קול תחנוני",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h130",
+   "ref": "Psalms 144:1",
+   "he": "ברוך יהוה צורי",
+   "pointed": "בָּרוּךְ יְהֹוָה צוּרִי",
+   "phon": "ba-rookh Ah-doh-nai tsoo-ree",
+   "en": "Blessed be the LORD, my rock.",
+   "tags": [
+    "bless",
+    "rock"
+   ],
+   "syl": 7,
+   "verse_he": "לדוד ברוך יהוה צורי המלמד ידי לקרב אצבעותי למלחמה",
+   "words": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "h131",
+   "ref": "Psalms 18:47",
+   "he": "חי יהוה וברוך צורי",
+   "pointed": "חַי יְהֹוָה וּבָרוּךְ צוּרִי",
+   "phon": "khai Ah-doh-nai oo-va-rookh tsoo-ree",
+   "en": "The LORD lives, and blessed is my rock.",
+   "tags": [
+    "bless",
+    "rock"
+   ],
+   "syl": 9,
+   "verse_he": "חי יהוה וברוך צורי וירום אלוהי ישעי",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h132",
+   "ref": "Psalms 134:2",
+   "he": "שאו ידכם קדש וברכו את יהוה",
+   "pointed": "שְׂאוּ יְדֵכֶם קֹדֶשׁ וּבָרְכוּ אֶת יְהֹוָה",
+   "phon": "se-oo ye-de-khem ko-desh oo-va-re-khoo et Ah-doh-nai",
+   "en": "Lift up your hands in holiness and bless the LORD.",
+   "tags": [
+    "bless",
+    "praise"
+   ],
+   "syl": 15,
+   "verse_he": "שאו ידכם קדש וברכו את יהוה",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h133",
+   "ref": "Psalms 134:3",
+   "he": "יברכך יהוה מציון עשה שמים וארץ",
+   "pointed": "יְבָרֶכְךָ יְהֹוָה מִצִּיּוֹן עֹשֵׂה שָׁמַיִם וָאָרֶץ",
+   "phon": "ye-va-re-khe-kha Ah-doh-nai mee-tsee-yon o-seh sha-ma-yim va-a-rets",
+   "en": "The LORD, maker of heaven and earth, bless you from Zion.",
+   "tags": [
+    "bless",
+    "creation"
+   ],
+   "syl": 19,
+   "verse_he": "יברכך יהוה מציון עשה שמים וארץ",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h134",
+   "ref": "Psalms 119:12",
+   "he": "ברוך אתה יהוה למדני",
+   "pointed": "בָּרוּךְ אַתָּה יְהֹוָה לַמְּדֵנִי",
+   "phon": "ba-rookh ah-ta Ah-doh-nai la-me-de-nee",
+   "en": "Blessed are You, O LORD, teach me Your statutes.",
+   "tags": [
+    "bless",
+    "torah"
+   ],
+   "syl": 11,
+   "verse_he": "ברוך אתה יהוה למדני חקיך",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h135",
+   "ref": "Psalms 41:14",
+   "he": "ברוך יהוה אלהי ישראל מהעולם ועד העולם אמן ואמן",
+   "pointed": "בָּרוּךְ יְהֹוָה אֱלֹהֵי יִשְׂרָאֵל מֵהָעוֹלָם וְעַד הָעוֹלָם אָמֵן וְאָמֵן",
+   "phon": "ba-rookh Ah-doh-nai eh-lo-hey yis-ra-el me-ha-o-lam ve-ad ha-o-lam ah-men ve-a-men",
+   "en": "Blessed be the LORD, the God of Israel, from everlasting to everlasting, amen and amen.",
+   "tags": [
+    "bless",
+    "forever"
+   ],
+   "syl": 25,
+   "verse_he": "ברוך יהוה אלהי ישראל מהעולם ועד העולם אמן ואמן",
+   "words": [
+    0,
+    8
+   ]
+  },
+  {
+   "id": "h136",
+   "ref": "Psalms 106:48",
+   "he": "ברוך יהוה אלהי ישראל",
+   "pointed": "בָּרוּךְ יְהֹוָה אֱלֹהֵי יִשְׂרָאֵל",
+   "phon": "ba-rookh Ah-doh-nai eh-lo-hey yis-ra-el",
+   "en": "Blessed be the LORD, the God of Israel.",
+   "tags": [
+    "bless"
+   ],
+   "syl": 11,
+   "verse_he": "ברוך יהוה אלהי ישראל מן העולם ועד העולם ואמר כל העם אמן הללו יה",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h137",
+   "ref": "Psalms 86:8",
+   "he": "אין כמוך באלהים אדני",
+   "pointed": "אֵין כָּמוֹךָ בָאֱלֹהִים אֲדֹנָי",
+   "phon": "eyn ka-mo-kha ba-e-lo-heem Ah-doh-nai",
+   "en": "There is none like You among the gods, O Lord.",
+   "tags": [
+    "none-like"
+   ],
+   "syl": 11,
+   "verse_he": "אין כמוך באלהים אדני ואין כמעשיך",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h138",
+   "ref": "Psalms 86:10",
+   "he": "כי גדול אתה ועשה",
+   "pointed": "כִּי גָדוֹל אַתָּה וְעֹשֵׂה",
+   "phon": "kee ga-dol ah-ta ve-o-seh",
+   "en": "For You are great and do wonders.",
+   "tags": [
+    "wonders"
+   ],
+   "syl": 8,
+   "verse_he": "כי גדול אתה ועשה נפלאות אתה אלהים לבדך",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h139",
+   "ref": "Psalms 86:10",
+   "he": "אתה אלהים לבדך",
+   "pointed": "אַתָּה אֱלֹהִים לְבַדֶּךָ",
+   "phon": "ah-ta eh-lo-heem le-va-de-kha",
+   "en": "You alone are God.",
+   "tags": [
+    "one",
+    "wonders"
+   ],
+   "syl": 9,
+   "verse_he": "כי גדול אתה ועשה נפלאות אתה אלהים לבדך",
+   "words": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "h140",
+   "ref": "Psalms 86:12",
+   "he": "אודך אדני אלהי בכל לבבי ואכבדה שמך לעולם",
+   "pointed": "אוֹדְךָ אֲדֹנָי אֱלֹהַי בְּכׇל לְבָבִי וַאֲכַבְּדָה שִׁמְךָ לְעוֹלָם",
+   "phon": "o-de-kha Ah-doh-nai eh-lo-hai be-khol le-va-vee va-a-kha-be-da shim-kha le-o-lam",
+   "en": "I will thank You, Lord my God, with all my heart, and glorify Your name forever.",
+   "tags": [
+    "thanks",
+    "glory"
+   ],
+   "syl": 24,
+   "verse_he": "אודך אדני אלהי בכל לבבי ואכבדה שמך לעולם",
+   "words": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "h141",
+   "ref": "Psalms 77:15",
+   "he": "אתה האל עשה פלא",
+   "pointed": "אַתָּה הָאֵל עֹשֵׂה פֶלֶא",
+   "phon": "ah-ta ha-el o-seh pe-leh",
+   "en": "You are the God who does wonders.",
+   "tags": [
+    "wonders"
+   ],
+   "syl": 8,
+   "verse_he": "אתה האל עשה פלא הודעת בעמים עזך",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h142",
+   "ref": "Psalms 96:4",
+   "he": "כי גדול יהוה ומהלל מאד",
+   "pointed": "כִּי גָדוֹל יְהֹוָה וּמְהֻלָּל מְאֹד",
+   "phon": "kee ga-dol Ah-doh-nai oo-me-hoo-lal me-od",
+   "en": "For the LORD is great and highly praised.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 12,
+   "verse_he": "כי גדול יהוה ומהלל מאד נורא הוא על כל אלהים",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h143",
+   "ref": "Psalms 145:3",
+   "he": "גדול יהוה ומהלל מאד",
+   "pointed": "גָּדוֹל יְהֹוָה וּמְהֻלָּל מְאֹד",
+   "phon": "ga-dol Ah-doh-nai oo-me-hoo-lal me-od",
+   "en": "Great is the LORD and highly praised.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 11,
+   "verse_he": "גדול יהוה ומהלל מאד ולגדלתו אין חקר",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h144",
+   "ref": "Psalms 145:1",
+   "he": "ארוממך אלוהי המלך",
+   "pointed": "אֲרוֹמִמְךָ אֱלוֹהַי הַמֶּלֶךְ",
+   "phon": "ah-ro-mim-kha eh-lo-hai ha-me-lekh",
+   "en": "I will exalt You, my God the King.",
+   "tags": [
+    "king",
+    "praise"
+   ],
+   "syl": 10,
+   "verse_he": "תהלה לדוד ארוממך אלוהי המלך ואברכה שמך לעולם ועד",
+   "words": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "h145",
+   "ref": "Psalms 145:1",
+   "he": "ואברכה שמך לעולם ועד",
+   "pointed": "וַאֲבָרְכָה שִׁמְךָ לְעוֹלָם וָעֶד",
+   "phon": "va-a-va-re-kha shim-kha le-o-lam va-ed",
+   "en": "And bless Your name forever and ever.",
+   "tags": [
+    "bless",
+    "name",
+    "forever"
+   ],
+   "syl": 12,
+   "verse_he": "תהלה לדוד ארוממך אלוהי המלך ואברכה שמך לעולם ועד",
+   "words": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "h146",
+   "ref": "Psalms 145:2",
+   "he": "בכל יום אברכך ואהללה שמך לעולם ועד",
+   "pointed": "בְּכׇל יוֹם אֲבָרְכֶךָּ וַאֲהַלְלָה שִׁמְךָ לְעוֹלָם וָעֶד",
+   "phon": "be-khol yom ah-va-re-khe-kha va-a-ha-le-la shim-kha le-o-lam va-ed",
+   "en": "Every day I will bless You and praise Your name forever and ever.",
+   "tags": [
+    "bless",
+    "name",
+    "forever"
+   ],
+   "syl": 20,
+   "verse_he": "בכל יום אברכך ואהללה שמך לעולם ועד",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h147",
+   "ref": "Psalms 145:8",
+   "he": "חנון ורחום יהוה ארך אפים וגדל חסד",
+   "pointed": "חַנּוּן וְרַחוּם יְהֹוָה אֶרֶךְ אַפַּיִם וּגְדׇל חָסֶד",
+   "phon": "kha-noon ve-ra-khoom Ah-doh-nai eh-rekh ah-pa-yim oo-ge-dol kha-sed",
+   "en": "The LORD is gracious and compassionate, slow to anger, great in kindness.",
+   "tags": [
+    "mercy"
+   ],
+   "syl": 18,
+   "verse_he": "חנון ורחום יהוה ארך אפים וגדל חסד",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h148",
+   "ref": "Psalms 145:9",
+   "he": "טוב יהוה לכל ורחמיו על כל מעשיו",
+   "pointed": "טוֹב יְהֹוָה לַכֹּל וְרַחֲמָיו עַל כׇּל מַעֲשָׂיו",
+   "phon": "tov Ah-doh-nai la-kol ve-ra-kha-mav al kol ma-a-sav",
+   "en": "The LORD is good to all, and His mercies are over all His works.",
+   "tags": [
+    "mercy"
+   ],
+   "syl": 15,
+   "verse_he": "טוב יהוה לכל ורחמיו על כל מעשיו",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h149",
+   "ref": "Psalms 145:13",
+   "he": "מלכותך מלכות כל עלמים וממשלתך בכל דור ודר",
+   "pointed": "מַלְכוּתְךָ מַלְכוּת כׇּל עֹלָמִים וּמֶמְשַׁלְתְּךָ בְּכׇל דּוֹר וָדֹר",
+   "phon": "mal-khoo-te-kha mal-khoot kol o-la-meem oo-mem-shal-te-kha be-khol dor va-dor",
+   "en": "Your kingdom is a kingdom of all ages, Your rule is in every generation.",
+   "tags": [
+    "king",
+    "forever"
+   ],
+   "syl": 20,
+   "verse_he": "מלכותך מלכות כל עלמים וממשלתך בכל דור ודר",
+   "words": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "h150",
+   "ref": "Psalms 145:17",
+   "he": "צדיק יהוה בכל דרכיו",
+   "pointed": "צַדִּיק יְהֹוָה בְּכׇל דְּרָכָיו",
+   "phon": "tsa-deek Ah-doh-nai be-khol de-ra-khav",
+   "en": "The LORD is righteous in all His ways.",
+   "tags": [
+    "justice"
+   ],
+   "syl": 10,
+   "verse_he": "צדיק יהוה בכל דרכיו וחסיד בכל מעשיו",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h151",
+   "ref": "Psalms 145:18",
+   "he": "קרוב יהוה לכל קראיו",
+   "pointed": "קָרוֹב יְהֹוָה לְכׇל קֹרְאָיו",
+   "phon": "ka-rov Ah-doh-nai le-khol ko-re-av",
+   "en": "The LORD is near to all who call Him.",
+   "tags": [
+    "near"
+   ],
+   "syl": 10,
+   "verse_he": "קרוב יהוה לכל קראיו לכל אשר יקראהו באמת",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h152",
+   "ref": "Psalms 145:18",
+   "he": "לכל אשר יקראהו באמת",
+   "pointed": "לְכֹל אֲשֶׁר יִקְרָאֻהוּ בֶאֱמֶת",
+   "phon": "le-khol ah-sher yik-ra-oo-hoo be-e-met",
+   "en": "To all who call Him in truth.",
+   "tags": [
+    "near"
+   ],
+   "syl": 11,
+   "verse_he": "קרוב יהוה לכל קראיו לכל אשר יקראהו באמת",
+   "words": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "h153",
+   "ref": "Psalms 10:16",
+   "he": "יהוה מלך עולם ועד",
+   "pointed": "יְהֹוָה מֶלֶךְ עוֹלָם וָעֶד",
+   "phon": "Ah-doh-nai me-lekh o-lam va-ed",
+   "en": "The LORD is King forever and ever.",
+   "tags": [
+    "king",
+    "forever"
+   ],
+   "syl": 9,
+   "verse_he": "יהוה מלך עולם ועד אבדו גוים מארצו",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h154",
+   "ref": "Psalms 93:1",
+   "he": "יהוה מלך גאות לבש",
+   "pointed": "יְהֹוָה מָלָךְ גֵּאוּת לָבֵשׁ",
+   "phon": "Ah-doh-nai ma-lakh ge-oot la-vesh",
+   "en": "The LORD reigns, He is robed in majesty.",
+   "tags": [
+    "king",
+    "glory"
+   ],
+   "syl": 9,
+   "verse_he": "יהוה מלך גאות לבש לבש יהוה עז התאזר אף תכון תבל בל תמוט",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h155",
+   "ref": "Psalms 93:1",
+   "he": "לבש יהוה עז התאזר",
+   "pointed": "לָבֵשׁ יְהֹוָה עֹז הִתְאַזָּר",
+   "phon": "la-vesh Ah-doh-nai oz hit-a-zar",
+   "en": "The LORD is robed, He is girded with strength.",
+   "tags": [
+    "king",
+    "strength"
+   ],
+   "syl": 9,
+   "verse_he": "יהוה מלך גאות לבש לבש יהוה עז התאזר אף תכון תבל בל תמוט",
+   "words": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "h156",
+   "ref": "Psalms 93:1",
+   "he": "אף תכון תבל בל תמוט",
+   "pointed": "אַף תִּכּוֹן תֵּבֵל בַּל תִּמּוֹט",
+   "phon": "af tee-kon te-vel bal tee-mot",
+   "en": "The world is established; it shall not be moved.",
+   "tags": [
+    "king",
+    "strength"
+   ],
+   "syl": 8,
+   "verse_he": "יהוה מלך גאות לבש לבש יהוה עז התאזר אף תכון תבל בל תמוט",
+   "words": [
+    8,
+    12
+   ]
+  },
+  {
+   "id": "h157",
+   "ref": "Psalms 24:1",
+   "he": "ליהוה הארץ ומלואה",
+   "pointed": "לַיהֹוָה הָאָרֶץ וּמְלוֹאָהּ",
+   "phon": "la-doh-nai ha-a-rets oo-me-lo-ah",
+   "en": "The earth is the LORD's and all that fills it.",
+   "tags": [
+    "creation"
+   ],
+   "syl": 10,
+   "verse_he": "לדוד מזמור ליהוה הארץ ומלואה תבל וישבי בה",
+   "words": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "h158",
+   "ref": "Psalms 24:8",
+   "he": "מי זה מלך הכבוד יהוה",
+   "pointed": "מִי זֶה מֶלֶךְ הַכָּבוֹד יְהֹוָה",
+   "phon": "mee zeh me-lekh ha-ka-vod Ah-doh-nai",
+   "en": "Who is this King of glory? The LORD.",
+   "tags": [
+    "king",
+    "glory"
+   ],
+   "syl": 10,
+   "verse_he": "מי זה מלך הכבוד יהוה עזוז וגבור יהוה גבור מלחמה",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h159",
+   "ref": "Psalms 24:10",
+   "he": "מי הוא זה מלך הכבוד יהוה צבאות",
+   "pointed": "מִי הוּא זֶה מֶלֶךְ הַכָּבוֹד יְהֹוָה צְבָאוֹת",
+   "phon": "mee hoo zeh me-lekh ha-ka-vod Ah-doh-nai tse-va-ot",
+   "en": "Who is He, this King of glory? The LORD of hosts.",
+   "tags": [
+    "king",
+    "glory"
+   ],
+   "syl": 14,
+   "verse_he": "מי הוא זה מלך הכבוד יהוה צבאות הוא מלך הכבוד סלה",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h160",
+   "ref": "Psalms 8:2",
+   "he": "יהוה אדנינו מה אדיר שמך בכל הארץ",
+   "pointed": "יְהֹוָה אֲדֹנֵינוּ מָה אַדִּיר שִׁמְךָ בְּכׇל הָאָרֶץ",
+   "phon": "Ah-doh-nai Ah-do-ney-noo ma ah-deer shim-kha be-khol ha-a-rets",
+   "en": "O LORD our Lord, how majestic is Your name in all the earth.",
+   "tags": [
+    "name",
+    "glory",
+    "creation"
+   ],
+   "syl": 17,
+   "verse_he": "יהוה אדנינו מה אדיר שמך בכל הארץ אשר תנה הודך על השמים",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h161",
+   "ref": "Psalms 8:4",
+   "he": "כי אראה שמיך מעשה אצבעתיך ירח וכוכבים",
+   "pointed": "כִּי אֶרְאֶה שָׁמֶיךָ מַעֲשֵׂה אֶצְבְּעֹתֶיךָ יָרֵחַ וְכוֹכָבִים",
+   "phon": "kee er-eh sha-mey-kha ma-a-seh ets-be-o-tey-kha ya-re-akh ve-ko-kha-veem",
+   "en": "When I see Your heavens, the work of Your fingers, the moon and the stars.",
+   "tags": [
+    "stars",
+    "creation"
+   ],
+   "syl": 21,
+   "verse_he": "כי אראה שמיך מעשה אצבעתיך ירח וכוכבים אשר כוננתה",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h162",
+   "ref": "Psalms 19:2",
+   "he": "השמים מספרים כבוד אל",
+   "pointed": "הַשָּׁמַיִם מְסַפְּרִים כְּבוֹד אֵל",
+   "phon": "ha-sha-ma-yim me-sa-pe-reem ke-vod el",
+   "en": "The heavens declare the glory of God.",
+   "tags": [
+    "creation",
+    "glory"
+   ],
+   "syl": 11,
+   "verse_he": "השמים מספרים כבוד אל ומעשה ידיו מגיד הרקיע",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h163",
+   "ref": "Psalms 19:2",
+   "he": "ומעשה ידיו מגיד הרקיע",
+   "pointed": "וּמַעֲשֵׂה יָדָיו מַגִּיד הָרָקִיעַ",
+   "phon": "oo-ma-a-seh ya-dav ma-geed ha-ra-kee-a",
+   "en": "And the sky tells of the work of His hands.",
+   "tags": [
+    "creation"
+   ],
+   "syl": 12,
+   "verse_he": "השמים מספרים כבוד אל ומעשה ידיו מגיד הרקיע",
+   "words": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "h164",
+   "ref": "Psalms 33:6",
+   "he": "בדבר יהוה שמים נעשו",
+   "pointed": "בִּדְבַר יְהֹוָה שָׁמַיִם נַעֲשׂוּ",
+   "phon": "bid-var Ah-doh-nai sha-ma-yim na-a-soo",
+   "en": "By the word of the LORD the heavens were made.",
+   "tags": [
+    "creation",
+    "torah"
+   ],
+   "syl": 11,
+   "verse_he": "בדבר יהוה שמים נעשו וברוח פיו כל צבאם",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h165",
+   "ref": "Psalms 147:4",
+   "he": "מונה מספר לכוכבים לכלם שמות יקרא",
+   "pointed": "מוֹנֶה מִסְפָּר לַכּוֹכָבִים לְכֻלָּם שֵׁמוֹת יִקְרָא",
+   "phon": "mo-neh mis-par la-ko-kha-veem le-khoo-lam she-mot yik-ra",
+   "en": "He counts the number of the stars, He calls them all by name.",
+   "tags": [
+    "stars",
+    "creation"
+   ],
+   "syl": 15,
+   "verse_he": "מונה מספר לכוכבים לכלם שמות יקרא",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h166",
+   "ref": "Psalms 99:5",
+   "he": "רוממו יהוה אלהינו והשתחוו",
+   "pointed": "רוֹמְמוּ יְהֹוָה אֱלֹהֵינוּ וְהִשְׁתַּחֲווּ",
+   "phon": "ro-me-moo Ah-doh-nai eh-lo-hey-noo ve-hish-ta-kha-voo",
+   "en": "Exalt the LORD our God and bow down.",
+   "tags": [
+    "holy"
+   ],
+   "syl": 15,
+   "verse_he": "רוממו יהוה אלהינו והשתחוו להדם רגליו קדוש הוא",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h167",
+   "ref": "Psalms 99:9",
+   "he": "להר קדשו כי קדוש יהוה אלהינו",
+   "pointed": "לְהַר קׇדְשׁוֹ כִּי קָדוֹשׁ יְהֹוָה אֱלֹהֵינוּ",
+   "phon": "le-har kod-sho kee ka-dosh Ah-doh-nai eh-lo-hey-noo",
+   "en": "At His holy mountain, for the LORD our God is holy.",
+   "tags": [
+    "holy"
+   ],
+   "syl": 14,
+   "verse_he": "רוממו יהוה אלהינו והשתחוו להר קדשו כי קדוש יהוה אלהינו",
+   "words": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "h168",
+   "ref": "Psalms 95:6",
+   "he": "באו נשתחוה ונכרעה",
+   "pointed": "בֹּאוּ נִשְׁתַּחֲוֶה וְנִכְרָעָה",
+   "phon": "bo-oo nish-ta-kha-veh ve-nikh-ra-ah",
+   "en": "Come, let us worship and bow down.",
+   "tags": [
+    "praise",
+    "humble"
+   ],
+   "syl": 10,
+   "verse_he": "באו נשתחוה ונכרעה נברכה לפני יהוה עשנו",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h169",
+   "ref": "Psalms 95:6",
+   "he": "לפני יהוה עשנו",
+   "pointed": "לִפְנֵי יְהֹוָה עֹשֵׂנוּ",
+   "phon": "lif-ney Ah-doh-nai o-se-noo",
+   "en": "Before the LORD our maker.",
+   "tags": [
+    "creation"
+   ],
+   "syl": 8,
+   "verse_he": "באו נשתחוה ונכרעה נברכה לפני יהוה עשנו",
+   "words": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "h170",
+   "ref": "Psalms 96:1",
+   "he": "שירו ליהוה שיר חדש",
+   "pointed": "שִׁירוּ לַיהֹוָה שִׁיר חָדָשׁ",
+   "phon": "shee-roo la-doh-nai sheer kha-dash",
+   "en": "Sing to the LORD a new song.",
+   "tags": [
+    "song",
+    "joy"
+   ],
+   "syl": 8,
+   "verse_he": "שירו ליהוה שיר חדש שירו ליהוה כל הארץ",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h171",
+   "ref": "Psalms 96:1",
+   "he": "שירו ליהוה כל הארץ",
+   "pointed": "שִׁירוּ לַיהֹוָה כׇּל הָאָרֶץ",
+   "phon": "shee-roo la-doh-nai kol ha-a-rets",
+   "en": "Sing to the LORD, all the earth.",
+   "tags": [
+    "song",
+    "joy"
+   ],
+   "syl": 9,
+   "verse_he": "שירו ליהוה שיר חדש שירו ליהוה כל הארץ",
+   "words": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "h172",
+   "ref": "Psalms 96:2",
+   "he": "שירו ליהוה ברכו שמו",
+   "pointed": "שִׁירוּ לַיהֹוָה בָּרְכוּ שְׁמוֹ",
+   "phon": "shee-roo la-doh-nai ba-re-khoo she-mo",
+   "en": "Sing to the LORD, bless His name.",
+   "tags": [
+    "song",
+    "bless",
+    "name"
+   ],
+   "syl": 10,
+   "verse_he": "שירו ליהוה ברכו שמו בשרו מיום ליום ישועתו",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h173",
+   "ref": "Psalms 98:1",
+   "he": "כי נפלאות עשה",
+   "pointed": "כִּי נִפְלָאוֹת עָשָׂה",
+   "phon": "kee nif-la-ot ah-sa",
+   "en": "For He has done wonders.",
+   "tags": [
+    "wonders"
+   ],
+   "syl": 6,
+   "verse_he": "מזמור שירו ליהוה שיר חדש כי נפלאות עשה הושיעה לו ימינו וזרוע קדשו",
+   "words": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "h174",
+   "ref": "Psalms 95:1",
+   "he": "לכו נרננה ליהוה נריעה",
+   "pointed": "לְכוּ נְרַנְּנָה לַיהֹוָה נָרִיעָה",
+   "phon": "le-khoo ne-ra-ne-na la-doh-nai na-ree-ah",
+   "en": "Come, let us sing to the LORD, let us shout.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 12,
+   "verse_he": "לכו נרננה ליהוה נריעה לצור ישענו",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h175",
+   "ref": "Psalms 47:2",
+   "he": "כל העמים תקעו כף",
+   "pointed": "כׇּל הָעַמִּים תִּקְעוּ כָף",
+   "phon": "kol ha-a-meem tik-oo kaf",
+   "en": "All you peoples, clap your hands.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 7,
+   "verse_he": "כל העמים תקעו כף הריעו לאלהים בקול רנה",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h176",
+   "ref": "Psalms 47:2",
+   "he": "הריעו לאלהים בקול רנה",
+   "pointed": "הָרִיעוּ לֵאלֹהִים בְּקוֹל רִנָּה",
+   "phon": "ha-ree-oo le-lo-heem be-kol ree-na",
+   "en": "Shout to God with a voice of joy.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 10,
+   "verse_he": "כל העמים תקעו כף הריעו לאלהים בקול רנה",
+   "words": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "h177",
+   "ref": "Psalms 66:1",
+   "he": "הריעו לאלהים כל הארץ",
+   "pointed": "הָרִיעוּ לֵאלֹהִים כׇּל הָאָרֶץ",
+   "phon": "ha-ree-oo le-lo-heem kol ha-a-rets",
+   "en": "Shout to God, all the earth.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 10,
+   "verse_he": "למנצח שיר מזמור הריעו לאלהים כל הארץ",
+   "words": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "h178",
+   "ref": "Psalms 81:2",
+   "he": "הרנינו לאלהים עוזנו",
+   "pointed": "הַרְנִינוּ לֵאלֹהִים עוּזֵּנוּ",
+   "phon": "har-nee-noo le-lo-heem oo-ze-noo",
+   "en": "Sing for joy to God our strength.",
+   "tags": [
+    "joy",
+    "strength"
+   ],
+   "syl": 9,
+   "verse_he": "הרנינו לאלהים עוזנו הריעו לאלהי יעקב",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h179",
+   "ref": "Psalms 81:2",
+   "he": "הריעו לאלהי יעקב",
+   "pointed": "הָרִיעוּ לֵאלֹהֵי יַעֲקֹב",
+   "phon": "ha-ree-oo le-lo-hey ya-a-kov",
+   "en": "Shout to the God of Jacob.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 9,
+   "verse_he": "הרנינו לאלהים עוזנו הריעו לאלהי יעקב",
+   "words": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "h180",
+   "ref": "Psalms 67:2",
+   "he": "אלהים יחננו ויברכנו יאר פניו אתנו",
+   "pointed": "אֱלֹהִים יְחׇנֵּנוּ וִיבָרְכֵנוּ יָאֵר פָּנָיו אִתָּנוּ",
+   "phon": "eh-lo-heem ye-kho-ne-noo vee-va-re-khe-noo ya-er pa-nav ee-ta-noo",
+   "en": "May God be gracious to us and bless us and make His face shine on us.",
+   "tags": [
+    "bless",
+    "light",
+    "mercy"
+   ],
+   "syl": 19,
+   "verse_he": "אלהים יחננו ויברכנו יאר פניו אתנו סלה",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h181",
+   "ref": "Psalms 67:4",
+   "he": "יודוך עמים אלהים יודוך עמים",
+   "pointed": "יוֹדוּךָ עַמִּים אֱלֹהִים יוֹדוּךָ עַמִּים",
+   "phon": "yo-doo-kha ah-meem eh-lo-heem yo-doo-kha ah-meem",
+   "en": "Let the peoples praise You, O God, let the peoples praise You.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 13,
+   "verse_he": "יודוך עמים אלהים יודוך עמים כלם",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h182",
+   "ref": "Psalms 29:11",
+   "he": "יהוה עז לעמו יתן",
+   "pointed": "יְהֹוָה עֹז לְעַמּוֹ יִתֵּן",
+   "phon": "Ah-doh-nai oz le-a-mo yee-ten",
+   "en": "The LORD gives strength to His people.",
+   "tags": [
+    "strength"
+   ],
+   "syl": 9,
+   "verse_he": "יהוה עז לעמו יתן יהוה יברך את עמו בשלום",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h183",
+   "ref": "Psalms 29:11",
+   "he": "יהוה יברך את עמו בשלום",
+   "pointed": "יְהֹוָה יְבָרֵךְ אֶת עַמּוֹ בַשָּׁלוֹם",
+   "phon": "Ah-doh-nai ye-va-rekh et ah-mo ba-sha-lom",
+   "en": "The LORD blesses His people with peace.",
+   "tags": [
+    "peace",
+    "bless"
+   ],
+   "syl": 12,
+   "verse_he": "יהוה עז לעמו יתן יהוה יברך את עמו בשלום",
+   "words": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "h184",
+   "ref": "Psalms 92:2",
+   "he": "טוב להדות ליהוה ולזמר",
+   "pointed": "טוֹב לְהֹדוֹת לַיהֹוָה וּלְזַמֵּר",
+   "phon": "tov le-ho-dot la-doh-nai oo-le-za-mer",
+   "en": "It is good to give thanks to the LORD and to sing.",
+   "tags": [
+    "thanks",
+    "song"
+   ],
+   "syl": 11,
+   "verse_he": "טוב להדות ליהוה ולזמר לשמך עליון",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h185",
+   "ref": "Psalms 92:2",
+   "he": "ולזמר לשמך עליון",
+   "pointed": "וּלְזַמֵּר לְשִׁמְךָ עֶלְיוֹן",
+   "phon": "oo-le-za-mer le-shim-kha el-yon",
+   "en": "To sing to Your name, Most High.",
+   "tags": [
+    "song",
+    "name"
+   ],
+   "syl": 9,
+   "verse_he": "טוב להדות ליהוה ולזמר לשמך עליון",
+   "words": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "h186",
+   "ref": "Psalms 9:2",
+   "he": "אודה יהוה בכל לבי",
+   "pointed": "אוֹדֶה יְהֹוָה בְּכׇל לִבִּי",
+   "phon": "o-deh Ah-doh-nai be-khol lee-bee",
+   "en": "I will thank the LORD with all my heart.",
+   "tags": [
+    "thanks"
+   ],
+   "syl": 9,
+   "verse_he": "אודה יהוה בכל לבי אספרה כל נפלאותיך",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h187",
+   "ref": "Psalms 9:2",
+   "he": "אספרה כל נפלאותיך",
+   "pointed": "אֲסַפְּרָה כׇּל נִפְלְאוֹתֶיךָ",
+   "phon": "ah-sa-pe-ra kol nif-le-o-tey-kha",
+   "en": "I will tell of all Your wonders.",
+   "tags": [
+    "wonders"
+   ],
+   "syl": 10,
+   "verse_he": "אודה יהוה בכל לבי אספרה כל נפלאותיך",
+   "words": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "h188",
+   "ref": "Psalms 138:1",
+   "he": "אודך בכל לבי נגד אלהים אזמרך",
+   "pointed": "אוֹדְךָ בְכׇל לִבִּי נֶגֶד אֱלֹהִים אֲזַמְּרֶךָּ",
+   "phon": "o-de-kha be-khol lee-bee ne-ged eh-lo-heem ah-za-me-re-kha",
+   "en": "I will thank You with all my heart, I will sing to You before the gods.",
+   "tags": [
+    "thanks"
+   ],
+   "syl": 17,
+   "verse_he": "לדוד אודך בכל לבי נגד אלהים אזמרך",
+   "words": [
+    1,
+    6
+   ]
+  },
+  {
+   "id": "h189",
+   "ref": "Psalms 21:14",
+   "he": "רומה יהוה בעזך נשירה ונזמרה גבורתך",
+   "pointed": "רוּמָה יְהֹוָה בְּעֻזֶּךָ נָשִׁירָה וּנְזַמְּרָה גְּבוּרָתֶךָ",
+   "phon": "roo-ma Ah-doh-nai be-oo-ze-kha na-shee-ra oo-ne-za-me-ra ge-voo-ra-te-kha",
+   "en": "Be exalted, O LORD, in Your strength; we will sing and play of Your might.",
+   "tags": [
+    "strength",
+    "song"
+   ],
+   "syl": 22,
+   "verse_he": "רומה יהוה בעזך נשירה ונזמרה גבורתך",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h190",
+   "ref": "Psalms 59:17",
+   "he": "ואני אשיר עזך וארנן לבקר חסדך",
+   "pointed": "וַאֲנִי אָשִׁיר עֻזֶּךָ וַאֲרַנֵּן לַבֹּקֶר חַסְדֶּךָ",
+   "phon": "va-a-nee ah-sheer oo-ze-kha va-a-ra-nen la-bo-ker khas-de-kha",
+   "en": "But I will sing of Your strength and sing aloud of Your kindness in the morning.",
+   "tags": [
+    "song",
+    "morning",
+    "mercy"
+   ],
+   "syl": 18,
+   "verse_he": "ואני אשיר עזך וארנן לבקר חסדך כי היית משגב לי ומנוס ביום צר לי",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h191",
+   "ref": "Psalms 104:33",
+   "he": "אשירה ליהוה בחיי",
+   "pointed": "אָשִׁירָה לַיהֹוָה בְּחַיָּי",
+   "phon": "ah-shee-ra la-doh-nai be-kha-yai",
+   "en": "I will sing to the LORD all my life.",
+   "tags": [
+    "song"
+   ],
+   "syl": 9,
+   "verse_he": "אשירה ליהוה בחיי אזמרה לאלהי בעודי",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h192",
+   "ref": "Psalms 104:1",
+   "he": "יהוה אלהי גדלת מאד",
+   "pointed": "יְהֹוָה אֱלֹהַי גָּדַלְתָּ מְּאֹד",
+   "phon": "Ah-doh-nai eh-lo-hai ga-dal-ta me-od",
+   "en": "O LORD my God, You are very great.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 11,
+   "verse_he": "ברכי נפשי את יהוה יהוה אלהי גדלת מאד הוד והדר לבשת",
+   "words": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "h193",
+   "ref": "Psalms 104:1",
+   "he": "הוד והדר לבשת",
+   "pointed": "הוֹד וְהָדָר לָבָשְׁתָּ",
+   "phon": "hod ve-ha-dar la-va-she-ta",
+   "en": "You are clothed in splendor and majesty.",
+   "tags": [
+    "glory"
+   ],
+   "syl": 8,
+   "verse_he": "ברכי נפשי את יהוה יהוה אלהי גדלת מאד הוד והדר לבשת",
+   "words": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "h194",
+   "ref": "Psalms 34:2",
+   "he": "אברכה את יהוה בכל עת",
+   "pointed": "אֲבָרְכָה אֶת יְהֹוָה בְּכׇל עֵת",
+   "phon": "ah-va-re-kha et Ah-doh-nai be-khol et",
+   "en": "I will bless the LORD at all times.",
+   "tags": [
+    "bless"
+   ],
+   "syl": 11,
+   "verse_he": "אברכה את יהוה בכל עת תמיד תהלתו בפי",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h195",
+   "ref": "Psalms 34:2",
+   "he": "תמיד תהלתו בפי",
+   "pointed": "תָּמִיד תְּהִלָּתוֹ בְּפִי",
+   "phon": "ta-meed te-hee-la-to be-fee",
+   "en": "His praise is always in my mouth.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 8,
+   "verse_he": "אברכה את יהוה בכל עת תמיד תהלתו בפי",
+   "words": [
+    5,
+    7
+   ]
+  },
+  {
+   "id": "h196",
+   "ref": "Psalms 71:8",
+   "he": "ימלא פי תהלתך",
+   "pointed": "יִמָּלֵא פִי תְּהִלָּתֶךָ",
+   "phon": "yee-ma-leh pee te-hee-la-te-kha",
+   "en": "My mouth is filled with Your praise.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 9,
+   "verse_he": "ימלא פי תהלתך כל היום תפארתך",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h197",
+   "ref": "Psalms 71:8",
+   "he": "כל היום תפארתך",
+   "pointed": "כׇּל הַיּוֹם תִּפְאַרְתֶּךָ",
+   "phon": "kol ha-yom tif-ar-te-kha",
+   "en": "All day long, with Your glory.",
+   "tags": [
+    "praise",
+    "glory"
+   ],
+   "syl": 7,
+   "verse_he": "ימלא פי תהלתך כל היום תפארתך",
+   "words": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "h198",
+   "ref": "Psalms 57:8",
+   "he": "נכון לבי אלהים",
+   "pointed": "נָכוֹן לִבִּי אֱלֹהִים",
+   "phon": "na-khon lee-bee eh-lo-heem",
+   "en": "My heart is steadfast, O God.",
+   "tags": [
+    "trust"
+   ],
+   "syl": 7,
+   "verse_he": "נכון לבי אלהים נכון לבי אשירה ואזמרה",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h199",
+   "ref": "Psalms 57:8",
+   "he": "נכון לבי אשירה ואזמרה",
+   "pointed": "נָכוֹן לִבִּי אָשִׁירָה וַאֲזַמֵּרָה",
+   "phon": "na-khon lee-bee ah-shee-ra va-a-za-me-ra",
+   "en": "My heart is steadfast, I will sing and make music.",
+   "tags": [
+    "trust",
+    "song"
+   ],
+   "syl": 12,
+   "verse_he": "נכון לבי אלהים נכון לבי אשירה ואזמרה",
+   "words": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "h200",
+   "ref": "Psalms 89:2",
+   "he": "חסדי יהוה עולם אשירה",
+   "pointed": "חַסְדֵי יְהֹוָה עוֹלָם אָשִׁירָה",
+   "phon": "khas-dey Ah-doh-nai o-lam ah-shee-ra",
+   "en": "I will sing of the kindness of the LORD forever.",
+   "tags": [
+    "mercy",
+    "forever",
+    "song"
+   ],
+   "syl": 10,
+   "verse_he": "חסדי יהוה עולם אשירה לדר ודר אודיע אמונתך בפי",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h201",
+   "ref": "Psalms 89:2",
+   "he": "לדר ודר אודיע אמונתך בפי",
+   "pointed": "לְדֹר וָדֹר אוֹדִיעַ אֱמוּנָתְךָ בְּפִי",
+   "phon": "le-dor va-dor o-dee-a eh-moo-na-te-kha be-fee",
+   "en": "To all generations I will make known Your faithfulness.",
+   "tags": [
+    "forever"
+   ],
+   "syl": 14,
+   "verse_he": "חסדי יהוה עולם אשירה לדר ודר אודיע אמונתך בפי",
+   "words": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "h202",
+   "ref": "Psalms 84:5",
+   "he": "אשרי יושבי ביתך עוד יהללוך",
+   "pointed": "אַשְׁרֵי יוֹשְׁבֵי בֵיתֶךָ עוֹד יְהַלְלוּךָ",
+   "phon": "ash-rey yo-she-vey bey-te-kha od ye-ha-le-loo-kha",
+   "en": "Happy are those who dwell in Your house; they praise You always.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 14,
+   "verse_he": "אשרי יושבי ביתך עוד יהללוך סלה",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h203",
+   "ref": "Psalms 84:3",
+   "he": "לבי ובשרי ירננו אל אל חי",
+   "pointed": "לִבִּי וּבְשָׂרִי יְרַנְּנוּ אֶל אֵל חָי",
+   "phon": "lee-bee oo-ve-sa-ree ye-ra-ne-noo el el khai",
+   "en": "My heart and my flesh sing for joy to the living God.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 13,
+   "verse_he": "נכספה וגם כלתה נפשי לחצרות יהוה לבי ובשרי ירננו אל אל חי",
+   "words": [
+    6,
+    11
+   ]
+  },
+  {
+   "id": "h204",
+   "ref": "Psalms 33:1",
+   "he": "רננו צדיקים ביהוה לישרים נאוה",
+   "pointed": "רַנְּנוּ צַדִּיקִים בַּיהֹוָה לַיְשָׁרִים נָאוָה",
+   "phon": "ra-ne-noo tsa-dee-keem ba-doh-nai la-ye-sha-reem na-vah",
+   "en": "Sing for joy in the LORD, you righteous; praise is fitting for the upright.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 15,
+   "verse_he": "רננו צדיקים ביהוה לישרים נאוה תהלה",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h205",
+   "ref": "Psalms 126:3",
+   "he": "הגדיל יהוה לעשות עמנו היינו שמחים",
+   "pointed": "הִגְדִּיל יְהֹוָה לַעֲשׂוֹת עִמָּנוּ הָיִינוּ שְׂמֵחִים",
+   "phon": "hig-deel Ah-doh-nai la-a-sot ee-ma-noo ha-yee-noo se-me-kheem",
+   "en": "The LORD has done great things for us; we are glad.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 17,
+   "verse_he": "הגדיל יהוה לעשות עמנו היינו שמחים",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h206",
+   "ref": "Psalms 126:5",
+   "he": "הזרעים בדמעה ברנה יקצרו",
+   "pointed": "הַזֹּרְעִים בְּדִמְעָה בְּרִנָּה יִקְצֹרוּ",
+   "phon": "ha-zo-re-eem be-dim-ah be-ree-na yik-tso-roo",
+   "en": "Those who sow in tears will reap with joy.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 13,
+   "verse_he": "הזרעים בדמעה ברנה יקצרו",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h207",
+   "ref": "Psalms 30:6",
+   "he": "בערב ילין בכי ולבקר רנה",
+   "pointed": "בָּעֶרֶב יָלִין בֶּכִי וְלַבֹּקֶר רִנָּה",
+   "phon": "ba-e-rev ya-leen be-khee ve-la-bo-ker ree-na",
+   "en": "Weeping may lodge for the night, but joy comes in the morning.",
+   "tags": [
+    "joy",
+    "morning"
+   ],
+   "syl": 13,
+   "verse_he": "כי רגע באפו חיים ברצונו בערב ילין בכי ולבקר רנה",
+   "words": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "h208",
+   "ref": "Psalms 30:12",
+   "he": "הפכת מספדי למחול לי",
+   "pointed": "הָפַכְתָּ מִסְפְּדִי לְמָחוֹל לִי",
+   "phon": "ha-fakh-ta mis-pe-dee le-ma-khol lee",
+   "en": "You turned my mourning into dancing.",
+   "tags": [
+    "joy",
+    "dance"
+   ],
+   "syl": 10,
+   "verse_he": "הפכת מספדי למחול לי פתחת שקי ותאזרני שמחה",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h209",
+   "ref": "Psalms 30:12",
+   "he": "פתחת שקי ותאזרני שמחה",
+   "pointed": "פִּתַּחְתָּ שַׂקִּי וַתְּאַזְּרֵנִי שִׂמְחָה",
+   "phon": "pee-takh-ta sa-kee va-te-a-ze-re-nee sim-kha",
+   "en": "You loosed my sackcloth and clothed me with gladness.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 13,
+   "verse_he": "הפכת מספדי למחול לי פתחת שקי ותאזרני שמחה",
+   "words": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "h210",
+   "ref": "Psalms 5:12",
+   "he": "וישמחו כל חוסי בך לעולם ירננו",
+   "pointed": "וְיִשְׂמְחוּ כׇל חוֹסֵי בָךְ לְעוֹלָם יְרַנֵּנוּ",
+   "phon": "ve-yis-me-khoo kol kho-sey bakh le-o-lam ye-ra-ne-noo",
+   "en": "All who take refuge in You will rejoice, they will sing for joy forever.",
+   "tags": [
+    "joy",
+    "trust"
+   ],
+   "syl": 15,
+   "verse_he": "וישמחו כל חוסי בך לעולם ירננו ותסך עלימו ויעלצו בך אהבי שמך",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h211",
+   "ref": "Psalms 65:2",
+   "he": "לך דמיה תהלה אלהים בציון",
+   "pointed": "לְךָ דֻמִיָּה תְהִלָּה אֱלֹהִים בְּצִיּוֹן",
+   "phon": "le-kha doo-mee-yah te-hee-la eh-lo-heem be-tsee-yon",
+   "en": "To You silence is praise, O God, in Zion.",
+   "tags": [
+    "praise",
+    "quiet"
+   ],
+   "syl": 14,
+   "verse_he": "לך דמיה תהלה אלהים בציון ולך ישלם נדר",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h212",
+   "ref": "Psalms 18:2",
+   "he": "ארחמך יהוה חזקי",
+   "pointed": "אֶרְחׇמְךָ יְהֹוָה חִזְקִי",
+   "phon": "er-kham-kha Ah-doh-nai khiz-kee",
+   "en": "I love You, O LORD, my strength.",
+   "tags": [
+    "strength"
+   ],
+   "syl": 8,
+   "verse_he": "ויאמר ארחמך יהוה חזקי",
+   "words": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "h213",
+   "ref": "Psalms 18:3",
+   "he": "יהוה סלעי ומצודתי",
+   "pointed": "יְהֹוָה סַלְעִי וּמְצוּדָתִי",
+   "phon": "Ah-doh-nai sal-ee oo-me-tsoo-da-tee",
+   "en": "The LORD is my rock and my fortress.",
+   "tags": [
+    "rock"
+   ],
+   "syl": 10,
+   "verse_he": "יהוה סלעי ומצודתי ומפלטי אלי צורי אחסה בו מגני וקרן ישעי משגבי",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h214",
+   "ref": "Psalms 18:3",
+   "he": "אלי צורי",
+   "pointed": "אֵלִי צוּרִי",
+   "phon": "eh-lee tsoo-ree",
+   "en": "My God, my rock.",
+   "tags": [
+    "rock"
+   ],
+   "syl": 4,
+   "verse_he": "יהוה סלעי ומצודתי ומפלטי אלי צורי אחסה בו מגני וקרן ישעי משגבי",
+   "words": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "h215",
+   "ref": "Psalms 28:7",
+   "he": "יהוה עזי ומגני",
+   "pointed": "יְהֹוָה עֻזִּי וּמָגִנִּי",
+   "phon": "Ah-doh-nai oo-zee oo-ma-gee-nee",
+   "en": "The LORD is my strength and my shield.",
+   "tags": [
+    "strength"
+   ],
+   "syl": 9,
+   "verse_he": "יהוה עזי ומגני בו בטח לבי ונעזרתי ויעלז לבי ומשירי אהודנו",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h216",
+   "ref": "Psalms 28:7",
+   "he": "בו בטח לבי",
+   "pointed": "בּוֹ בָטַח לִבִּי",
+   "phon": "bo ba-takh lee-bee",
+   "en": "In Him my heart trusts.",
+   "tags": [
+    "trust"
+   ],
+   "syl": 5,
+   "verse_he": "יהוה עזי ומגני בו בטח לבי ונעזרתי ויעלז לבי ומשירי אהודנו",
+   "words": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "h217",
+   "ref": "Psalms 28:7",
+   "he": "ויעלז לבי",
+   "pointed": "וַיַּעֲלֹז לִבִּי",
+   "phon": "va-ya-a-loz lee-bee",
+   "en": "And my heart exults.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 6,
+   "verse_he": "יהוה עזי ומגני בו בטח לבי ונעזרתי ויעלז לבי ומשירי אהודנו",
+   "words": [
+    7,
+    8
+   ]
+  },
+  {
+   "id": "h218",
+   "ref": "Psalms 3:4",
+   "he": "ואתה יהוה מגן בעדי",
+   "pointed": "וְאַתָּה יְהֹוָה מָגֵן בַּעֲדִי",
+   "phon": "ve-a-ta Ah-doh-nai ma-gen ba-a-dee",
+   "en": "But You, O LORD, are a shield around me.",
+   "tags": [
+    "strength"
+   ],
+   "syl": 11,
+   "verse_he": "ואתה יהוה מגן בעדי כבודי ומרים ראשי",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h219",
+   "ref": "Psalms 3:4",
+   "he": "כבודי ומרים ראשי",
+   "pointed": "כְּבוֹדִי וּמֵרִים רֹאשִׁי",
+   "phon": "ke-vo-dee oo-me-reem ro-shee",
+   "en": "My glory, and the One who lifts up my head.",
+   "tags": [
+    "strength"
+   ],
+   "syl": 8,
+   "verse_he": "ואתה יהוה מגן בעדי כבודי ומרים ראשי",
+   "words": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "h220",
+   "ref": "Psalms 27:1",
+   "he": "יהוה אורי",
+   "pointed": "יְהֹוָה אוֹרִי",
+   "phon": "Ah-doh-nai o-ree",
+   "en": "The LORD is my light.",
+   "tags": [
+    "light"
+   ],
+   "syl": 5,
+   "verse_he": "לדוד יהוה אורי וישעי ממי אירא יהוה מעוז חיי ממי אפחד",
+   "words": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "h221",
+   "ref": "Psalms 27:1",
+   "he": "ממי אירא",
+   "pointed": "מִמִּי אִירָא",
+   "phon": "mee-mee ee-ra",
+   "en": "Of whom shall I be afraid?",
+   "tags": [
+    "trust"
+   ],
+   "syl": 4,
+   "verse_he": "לדוד יהוה אורי וישעי ממי אירא יהוה מעוז חיי ממי אפחד",
+   "words": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "h222",
+   "ref": "Psalms 27:1",
+   "he": "יהוה מעוז חיי",
+   "pointed": "יְהֹוָה מָעוֹז חַיַּי",
+   "phon": "Ah-doh-nai ma-oz kha-yai",
+   "en": "The LORD is the stronghold of my life.",
+   "tags": [
+    "strength"
+   ],
+   "syl": 7,
+   "verse_he": "לדוד יהוה אורי וישעי ממי אירא יהוה מעוז חיי ממי אפחד",
+   "words": [
+    6,
+    8
+   ]
+  },
+  {
+   "id": "h223",
+   "ref": "Psalms 27:14",
+   "he": "קוה אל יהוה חזק ויאמץ לבך",
+   "pointed": "קַוֵּה אֶל יְהֹוָה חֲזַק וְיַאֲמֵץ לִבֶּךָ",
+   "phon": "ka-veh el Ah-doh-nai kha-zak ve-ya-a-mets lee-be-kha",
+   "en": "Wait for the LORD; be strong and let your heart take courage.",
+   "tags": [
+    "hope",
+    "strength"
+   ],
+   "syl": 15,
+   "verse_he": "קוה אל יהוה חזק ויאמץ לבך וקוה אל יהוה",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h224",
+   "ref": "Psalms 31:25",
+   "he": "חזקו ויאמץ לבבכם כל המיחלים ליהוה",
+   "pointed": "חִזְקוּ וְיַאֲמֵץ לְבַבְכֶם כׇּל הַמְיַחֲלִים לַיהֹוָה",
+   "phon": "khiz-koo ve-ya-a-mets le-vav-khem kol ham-ya-kha-leem la-doh-nai",
+   "en": "Be strong and let your heart take courage, all who hope in the LORD.",
+   "tags": [
+    "hope",
+    "strength"
+   ],
+   "syl": 17,
+   "verse_he": "חזקו ויאמץ לבבכם כל המיחלים ליהוה",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h225",
+   "ref": "Psalms 46:2",
+   "he": "אלהים לנו מחסה ועז עזרה",
+   "pointed": "אֱלֹהִים לָנוּ מַחֲסֶה וָעֹז עֶזְרָה",
+   "phon": "eh-lo-heem la-noo ma-kha-seh va-oz ez-ra",
+   "en": "God is our refuge and strength.",
+   "tags": [
+    "strength",
+    "help"
+   ],
+   "syl": 12,
+   "verse_he": "אלהים לנו מחסה ועז עזרה בצרות נמצא מאד",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h226",
+   "ref": "Psalms 46:2",
+   "he": "עזרה בצרות נמצא מאד",
+   "pointed": "עֶזְרָה בְצָרוֹת נִמְצָא מְאֹד",
+   "phon": "ez-ra be-tsa-rot nim-tsa me-od",
+   "en": "A help in trouble, very near.",
+   "tags": [
+    "help",
+    "near"
+   ],
+   "syl": 9,
+   "verse_he": "אלהים לנו מחסה ועז עזרה בצרות נמצא מאד",
+   "words": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "h227",
+   "ref": "Psalms 46:11",
+   "he": "הרפו ודעו כי אנכי אלהים",
+   "pointed": "הַרְפּוּ וּדְעוּ כִּי אָנֹכִי אֱלֹהִים",
+   "phon": "har-poo oo-de-oo kee ah-no-khee eh-lo-heem",
+   "en": "Be still and know that I am God.",
+   "tags": [
+    "quiet",
+    "trust"
+   ],
+   "syl": 12,
+   "verse_he": "הרפו ודעו כי אנכי אלהים ארום בגוים ארום בארץ",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h228",
+   "ref": "Psalms 37:7",
+   "he": "דום ליהוה והתחולל לו",
+   "pointed": "דּוֹם לַיהֹוָה וְהִתְחוֹלֵל לוֹ",
+   "phon": "dom la-doh-nai ve-hit-kho-lel lo",
+   "en": "Be still before the LORD and wait for Him.",
+   "tags": [
+    "quiet",
+    "hope"
+   ],
+   "syl": 9,
+   "verse_he": "דום ליהוה והתחולל לו אל תתחר במצליח דרכו באיש עשה מזמות",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h229",
+   "ref": "Psalms 37:4",
+   "he": "והתענג על יהוה",
+   "pointed": "וְהִתְעַנַּג עַל יְהֹוָה",
+   "phon": "ve-hit-a-nag al Ah-doh-nai",
+   "en": "Delight yourself in the LORD.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 8,
+   "verse_he": "והתענג על יהוה ויתן לך משאלת לבך",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h230",
+   "ref": "Psalms 55:23",
+   "he": "השלך על יהוה יהבך",
+   "pointed": "הַשְׁלֵךְ עַל יְהֹוָה יְהָבְךָ",
+   "phon": "hash-lekh al Ah-doh-nai ye-ha-ve-kha",
+   "en": "Cast your burden upon the LORD.",
+   "tags": [
+    "trust"
+   ],
+   "syl": 10,
+   "verse_he": "השלך על יהוה יהבך והוא יכלכלך לא יתן לעולם מוט לצדיק",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h231",
+   "ref": "Psalms 55:23",
+   "he": "והוא יכלכלך",
+   "pointed": "וְהוּא יְכַלְכְּלֶךָ",
+   "phon": "ve-hoo ye-khal-ke-le-kha",
+   "en": "And He will sustain you.",
+   "tags": [
+    "trust"
+   ],
+   "syl": 7,
+   "verse_he": "השלך על יהוה יהבך והוא יכלכלך לא יתן לעולם מוט לצדיק",
+   "words": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "h232",
+   "ref": "Psalms 62:2",
+   "he": "אך אל אלהים דומיה נפשי",
+   "pointed": "אַךְ אֶל אֱלֹהִים דּוּמִיָּה נַפְשִׁי",
+   "phon": "akh el eh-lo-heem doo-mee-yah naf-shee",
+   "en": "Truly my soul waits in silence for God.",
+   "tags": [
+    "quiet",
+    "trust"
+   ],
+   "syl": 10,
+   "verse_he": "אך אל אלהים דומיה נפשי ממנו ישועתי",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h233",
+   "ref": "Psalms 62:9",
+   "he": "בטחו בו בכל עת עם שפכו לפניו לבבכם",
+   "pointed": "בִּטְחוּ בוֹ בְכׇל עֵת עָם שִׁפְכוּ לְפָנָיו לְבַבְכֶם",
+   "phon": "bit-khoo bo be-khol et am shif-khoo le-fa-nav le-vav-khem",
+   "en": "Trust in Him at all times, pour out your hearts before Him.",
+   "tags": [
+    "trust"
+   ],
+   "syl": 15,
+   "verse_he": "בטחו בו בכל עת עם שפכו לפניו לבבכם אלהים מחסה לנו סלה",
+   "words": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "h234",
+   "ref": "Psalms 62:9",
+   "he": "אלהים מחסה לנו",
+   "pointed": "אֱלֹהִים מַחֲסֶה לָּנוּ",
+   "phon": "eh-lo-heem ma-kha-seh la-noo",
+   "en": "God is a refuge for us.",
+   "tags": [
+    "trust",
+    "help"
+   ],
+   "syl": 8,
+   "verse_he": "בטחו בו בכל עת עם שפכו לפניו לבבכם אלהים מחסה לנו סלה",
+   "words": [
+    8,
+    10
+   ]
+  },
+  {
+   "id": "h235",
+   "ref": "Psalms 16:8",
+   "he": "שויתי יהוה לנגדי תמיד",
+   "pointed": "שִׁוִּיתִי יְהֹוָה לְנֶגְדִּי תָמִיד",
+   "phon": "shee-vee-tee Ah-doh-nai le-neg-dee ta-meed",
+   "en": "I have set the LORD always before me.",
+   "tags": [
+    "trust"
+   ],
+   "syl": 11,
+   "verse_he": "שויתי יהוה לנגדי תמיד כי מימיני בל אמוט",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h236",
+   "ref": "Psalms 16:8",
+   "he": "כי מימיני בל אמוט",
+   "pointed": "כִּי מִימִינִי בַּל אֶמּוֹט",
+   "phon": "kee mee-mee-nee bal eh-mot",
+   "en": "Because He is at my right hand, I shall not be moved.",
+   "tags": [
+    "trust"
+   ],
+   "syl": 7,
+   "verse_he": "שויתי יהוה לנגדי תמיד כי מימיני בל אמוט",
+   "words": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "h237",
+   "ref": "Psalms 73:26",
+   "he": "צור לבבי וחלקי אלהים לעולם",
+   "pointed": "צוּר לְבָבִי וְחֶלְקִי אֱלֹהִים לְעוֹלָם",
+   "phon": "tsoor le-va-vee ve-khel-kee eh-lo-heem le-o-lam",
+   "en": "God is the rock of my heart and my portion forever.",
+   "tags": [
+    "rock",
+    "forever"
+   ],
+   "syl": 13,
+   "verse_he": "כלה שארי ולבבי צור לבבי וחלקי אלהים לעולם",
+   "words": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "h238",
+   "ref": "Psalms 90:1",
+   "he": "אדני מעון אתה היית לנו בדר ודר",
+   "pointed": "אֲדֹנָי מָעוֹן אַתָּה הָיִיתָ לָּנוּ בְּדֹר וָדֹר",
+   "phon": "Ah-doh-nai ma-on ah-ta ha-yee-ta la-noo be-dor va-dor",
+   "en": "Lord, You have been our dwelling place in all generations.",
+   "tags": [
+    "forever",
+    "help"
+   ],
+   "syl": 16,
+   "verse_he": "תפלה למשה איש האלהים אדני מעון אתה היית לנו בדר ודר",
+   "words": [
+    4,
+    10
+   ]
+  },
+  {
+   "id": "h239",
+   "ref": "Psalms 91:1",
+   "he": "ישב בסתר עליון בצל שדי יתלונן",
+   "pointed": "יֹשֵׁב בְּסֵתֶר עֶלְיוֹן בְּצֵל שַׁדַּי יִתְלוֹנָן",
+   "phon": "yo-shev be-se-ter el-yon be-tsel Sha-dai yit-lo-nan",
+   "en": "He who dwells in the shelter of the Most High abides in the shadow of Shaddai.",
+   "tags": [
+    "shelter"
+   ],
+   "syl": 14,
+   "verse_he": "ישב בסתר עליון בצל שדי יתלונן",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h240",
+   "ref": "Psalms 91:1",
+   "he": "בצל שדי יתלונן",
+   "pointed": "בְּצֵל שַׁדַּי יִתְלוֹנָן",
+   "phon": "be-tsel Sha-dai yit-lo-nan",
+   "en": "In the shadow of Shaddai he abides.",
+   "tags": [
+    "shelter"
+   ],
+   "syl": 7,
+   "verse_he": "ישב בסתר עליון בצל שדי יתלונן",
+   "words": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "h241",
+   "ref": "Psalms 91:2",
+   "he": "אמר ליהוה מחסי ומצודתי אלהי אבטח בו",
+   "pointed": "אֹמַר לַיהֹוָה מַחְסִי וּמְצוּדָתִי אֱלֹהַי אֶבְטַח בּוֹ",
+   "phon": "o-mar la-doh-nai makh-see oo-me-tsoo-da-tee eh-lo-hai ev-takh bo",
+   "en": "I say of the LORD, my refuge and my fortress, my God in whom I trust.",
+   "tags": [
+    "shelter",
+    "trust"
+   ],
+   "syl": 18,
+   "verse_he": "אמר ליהוה מחסי ומצודתי אלהי אבטח בו",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h242",
+   "ref": "Psalms 91:2",
+   "he": "אלהי אבטח בו",
+   "pointed": "אֱלֹהַי אֶבְטַח בּוֹ",
+   "phon": "eh-lo-hai ev-takh bo",
+   "en": "My God, in whom I trust.",
+   "tags": [
+    "trust"
+   ],
+   "syl": 6,
+   "verse_he": "אמר ליהוה מחסי ומצודתי אלהי אבטח בו",
+   "words": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "h243",
+   "ref": "Psalms 36:6",
+   "he": "יהוה בהשמים חסדך אמונתך עד שחקים",
+   "pointed": "יְהֹוָה בְּהַשָּׁמַיִם חַסְדֶּךָ אֱמוּנָתְךָ עַד שְׁחָקִים",
+   "phon": "Ah-doh-nai be-ha-sha-ma-yim khas-de-kha eh-moo-na-te-kha ad she-kha-keem",
+   "en": "O LORD, Your kindness reaches the heavens and Your faithfulness the skies.",
+   "tags": [
+    "mercy"
+   ],
+   "syl": 20,
+   "verse_he": "יהוה בהשמים חסדך אמונתך עד שחקים",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h244",
+   "ref": "Psalms 36:8",
+   "he": "מה יקר חסדך אלהים",
+   "pointed": "מַה יָּקָר חַסְדְּךָ אֱלֹהִים",
+   "phon": "ma ya-kar khas-de-kha eh-lo-heem",
+   "en": "How precious is Your kindness, O God.",
+   "tags": [
+    "mercy"
+   ],
+   "syl": 9,
+   "verse_he": "מה יקר חסדך אלהים ובני אדם בצל כנפיך יחסיון",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h245",
+   "ref": "Psalms 36:8",
+   "he": "ובני אדם בצל כנפיך יחסיון",
+   "pointed": "וּבְנֵי אָדָם בְּצֵל כְּנָפֶיךָ יֶחֱסָיוּן",
+   "phon": "oo-ve-ney ah-dam be-tsel ke-na-fey-kha ye-khe-sa-yoon",
+   "en": "The children of men take refuge in the shadow of Your wings.",
+   "tags": [
+    "shelter"
+   ],
+   "syl": 15,
+   "verse_he": "מה יקר חסדך אלהים ובני אדם בצל כנפיך יחסיון",
+   "words": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "h246",
+   "ref": "Psalms 61:3",
+   "he": "מקצה הארץ אליך אקרא",
+   "pointed": "מִקְצֵה הָאָרֶץ אֵלֶיךָ אֶקְרָא",
+   "phon": "mik-tseh ha-a-rets eh-ley-kha ek-ra",
+   "en": "From the end of the earth I call to You.",
+   "tags": [
+    "longing"
+   ],
+   "syl": 10,
+   "verse_he": "מקצה הארץ אליך אקרא בעטף לבי בצור ירום ממני תנחני",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h247",
+   "ref": "Psalms 61:3",
+   "he": "בצור ירום ממני תנחני",
+   "pointed": "בְּצוּר יָרוּם מִמֶּנִּי תַנְחֵנִי",
+   "phon": "be-tsoor ya-room mee-me-nee tan-khe-nee",
+   "en": "Lead me to the rock that is higher than I.",
+   "tags": [
+    "rock"
+   ],
+   "syl": 10,
+   "verse_he": "מקצה הארץ אליך אקרא בעטף לבי בצור ירום ממני תנחני",
+   "words": [
+    6,
+    9
+   ]
+  },
+  {
+   "id": "h248",
+   "ref": "Psalms 40:2",
+   "he": "קוה קויתי יהוה ויט אלי",
+   "pointed": "קַוֺּה קִוִּיתִי יְהֹוָה וַיֵּט אֵלַי",
+   "phon": "ka-vo kee-vee-tee Ah-doh-nai va-yet eh-lai",
+   "en": "I waited patiently for the LORD, and He turned to me.",
+   "tags": [
+    "hope"
+   ],
+   "syl": 12,
+   "verse_he": "קוה קויתי יהוה ויט אלי וישמע שועתי",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h249",
+   "ref": "Psalms 143:10",
+   "he": "למדני לעשות רצונך כי אתה אלוהי",
+   "pointed": "לַמְּדֵנִי לַעֲשׂוֹת רְצוֹנֶךָ כִּי אַתָּה אֱלוֹהָי",
+   "phon": "la-me-de-nee la-a-sot re-tso-ne-kha kee ah-ta eh-lo-hai",
+   "en": "Teach me to do Your will, for You are my God.",
+   "tags": [
+    "humble",
+    "torah"
+   ],
+   "syl": 17,
+   "verse_he": "למדני לעשות רצונך כי אתה אלוהי רוחך טובה תנחני בארץ מישור",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h250",
+   "ref": "Psalms 25:1",
+   "he": "אליך יהוה נפשי אשא",
+   "pointed": "אֵלֶיךָ יְהֹוָה נַפְשִׁי אֶשָּׂא",
+   "phon": "eh-ley-kha Ah-doh-nai naf-shee eh-sa",
+   "en": "To You, O LORD, I lift up my soul.",
+   "tags": [
+    "longing"
+   ],
+   "syl": 10,
+   "verse_he": "לדוד אליך יהוה נפשי אשא",
+   "words": [
+    1,
+    4
+   ]
+  },
+  {
+   "id": "h251",
+   "ref": "Psalms 63:2",
+   "he": "אלהים אלי אתה אשחרך",
+   "pointed": "אֱלֹהִים אֵלִי אַתָּה אֲשַׁחֲרֶךָּ",
+   "phon": "eh-lo-heem eh-lee ah-ta ah-sha-kha-re-kha",
+   "en": "God, You are my God; I seek You.",
+   "tags": [
+    "longing"
+   ],
+   "syl": 12,
+   "verse_he": "אלהים אלי אתה אשחרך צמאה לך נפשי כמה לך בשרי בארץ ציה ועיף בלי מים",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h252",
+   "ref": "Psalms 63:2",
+   "he": "צמאה לך נפשי",
+   "pointed": "צָמְאָה לְךָ נַפְשִׁי",
+   "phon": "tsa-me-ah le-kha naf-shee",
+   "en": "My soul thirsts for You.",
+   "tags": [
+    "longing"
+   ],
+   "syl": 7,
+   "verse_he": "אלהים אלי אתה אשחרך צמאה לך נפשי כמה לך בשרי בארץ ציה ועיף בלי מים",
+   "words": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "h253",
+   "ref": "Psalms 42:2",
+   "he": "כאיל תערג על אפיקי מים",
+   "pointed": "כְּאַיָּל תַּעֲרֹג עַל אֲפִיקֵי מָיִם",
+   "phon": "ke-a-yal ta-a-rog al ah-fee-key ma-yim",
+   "en": "As a deer longs for streams of water.",
+   "tags": [
+    "longing"
+   ],
+   "syl": 12,
+   "verse_he": "כאיל תערג על אפיקי מים כן נפשי תערג אליך אלהים",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h254",
+   "ref": "Psalms 42:2",
+   "he": "כן נפשי תערג אליך אלהים",
+   "pointed": "כֵּן נַפְשִׁי תַעֲרֹג אֵלֶיךָ אֱלֹהִים",
+   "phon": "ken naf-shee ta-a-rog eh-ley-kha eh-lo-heem",
+   "en": "So my soul longs for You, O God.",
+   "tags": [
+    "longing"
+   ],
+   "syl": 12,
+   "verse_he": "כאיל תערג על אפיקי מים כן נפשי תערג אליך אלהים",
+   "words": [
+    5,
+    9
+   ]
+  },
+  {
+   "id": "h255",
+   "ref": "Psalms 130:1",
+   "he": "ממעמקים קראתיך יהוה",
+   "pointed": "מִמַּעֲמַקִּים קְרָאתִיךָ יְהֹוָה",
+   "phon": "mee-ma-a-ma-keem ke-ra-tee-kha Ah-doh-nai",
+   "en": "From the depths I call to You, O LORD.",
+   "tags": [
+    "cry"
+   ],
+   "syl": 12,
+   "verse_he": "שיר המעלות ממעמקים קראתיך יהוה",
+   "words": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "h256",
+   "ref": "Psalms 30:3",
+   "he": "יהוה אלהי שועתי אליך ותרפאני",
+   "pointed": "יְהֹוָה אֱלֹהָי שִׁוַּעְתִּי אֵלֶיךָ וַתִּרְפָּאֵנִי",
+   "phon": "Ah-doh-nai eh-lo-hai shee-va-tee eh-ley-kha va-tir-pa-e-nee",
+   "en": "O LORD my God, I cried to You and You healed me.",
+   "tags": [
+    "healing",
+    "cry"
+   ],
+   "syl": 17,
+   "verse_he": "יהוה אלהי שועתי אליך ותרפאני",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h257",
+   "ref": "Psalms 34:9",
+   "he": "טעמו וראו כי טוב יהוה",
+   "pointed": "טַעֲמוּ וּרְאוּ כִּי טוֹב יְהֹוָה",
+   "phon": "ta-a-moo oo-re-oo kee tov Ah-doh-nai",
+   "en": "Taste and see that the LORD is good.",
+   "tags": [
+    "trust"
+   ],
+   "syl": 11,
+   "verse_he": "טעמו וראו כי טוב יהוה אשרי הגבר יחסה בו",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h258",
+   "ref": "Psalms 34:9",
+   "he": "אשרי הגבר יחסה בו",
+   "pointed": "אַשְׁרֵי הַגֶּבֶר יֶחֱסֶה בּוֹ",
+   "phon": "ash-rey ha-ge-ver ye-khe-seh bo",
+   "en": "Happy is the one who takes refuge in Him.",
+   "tags": [
+    "trust"
+   ],
+   "syl": 9,
+   "verse_he": "טעמו וראו כי טוב יהוה אשרי הגבר יחסה בו",
+   "words": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "h259",
+   "ref": "Psalms 34:19",
+   "he": "קרוב יהוה לנשברי לב",
+   "pointed": "קָרוֹב יְהֹוָה לְנִשְׁבְּרֵי לֵב",
+   "phon": "ka-rov Ah-doh-nai le-nish-be-rey lev",
+   "en": "The LORD is near to the brokenhearted.",
+   "tags": [
+    "near",
+    "healing"
+   ],
+   "syl": 10,
+   "verse_he": "קרוב יהוה לנשברי לב ואת דכאי רוח יושיע",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h260",
+   "ref": "Psalms 147:3",
+   "he": "הרפא לשבורי לב ומחבש לעצבותם",
+   "pointed": "הָרֹפֵא לִשְׁבוּרֵי לֵב וּמְחַבֵּשׁ לְעַצְּבוֹתָם",
+   "phon": "ha-ro-feh lish-voo-rey lev oo-me-kha-besh le-ats-voo-tam",
+   "en": "He heals the brokenhearted and binds up their wounds.",
+   "tags": [
+    "healing"
+   ],
+   "syl": 15,
+   "verse_he": "הרפא לשבורי לב ומחבש לעצבותם",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h261",
+   "ref": "Psalms 139:14",
+   "he": "אודך על כי נוראות נפליתי נפלאים מעשיך",
+   "pointed": "אוֹדְךָ עַל כִּי נוֹרָאוֹת נִפְלֵיתִי נִפְלָאִים מַעֲשֶׂיךָ",
+   "phon": "o-de-kha al kee no-ra-ot nif-ley-tee nif-la-eem ma-a-sey-kha",
+   "en": "I thank You, for I am awesomely and wonderfully made; wonderful are Your works.",
+   "tags": [
+    "wonders",
+    "creation"
+   ],
+   "syl": 18,
+   "verse_he": "אודך על כי נוראות נפליתי נפלאים מעשיך ונפשי ידעת מאד",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h262",
+   "ref": "Psalms 139:23",
+   "he": "חקרני אל ודע לבבי",
+   "pointed": "חׇקְרֵנִי אֵל וְדַע לְבָבִי",
+   "phon": "khok-re-nee el ve-da le-va-vee",
+   "en": "Search me, O God, and know my heart.",
+   "tags": [
+    "humble"
+   ],
+   "syl": 9,
+   "verse_he": "חקרני אל ודע לבבי בחנני ודע שרעפי",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h263",
+   "ref": "Psalms 51:12",
+   "he": "לב טהור ברא לי אלהים",
+   "pointed": "לֵב טָהוֹר בְּרָא לִי אֱלֹהִים",
+   "phon": "lev ta-hor be-ra lee eh-lo-heem",
+   "en": "Create in me a pure heart, O God.",
+   "tags": [
+    "humble"
+   ],
+   "syl": 9,
+   "verse_he": "לב טהור ברא לי אלהים ורוח נכון חדש בקרבי",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h264",
+   "ref": "Psalms 119:105",
+   "he": "נר לרגלי דברך ואור לנתיבתי",
+   "pointed": "נֵר לְרַגְלִי דְבָרֶךָ וְאוֹר לִנְתִיבָתִי",
+   "phon": "ner le-rag-lee de-va-re-kha ve-or lin-tee-va-tee",
+   "en": "Your word is a lamp to my feet and a light to my path.",
+   "tags": [
+    "torah",
+    "light"
+   ],
+   "syl": 14,
+   "verse_he": "נר לרגלי דברך ואור לנתיבתי",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h265",
+   "ref": "Psalms 119:18",
+   "he": "גל עיני ואביטה נפלאות מתורתך",
+   "pointed": "גַּל עֵינַי וְאַבִּיטָה נִפְלָאוֹת מִתּוֹרָתֶךָ",
+   "phon": "gal ey-nai ve-a-bee-ta nif-la-ot mee-to-ra-te-kha",
+   "en": "Open my eyes, that I may see wonders from Your Torah.",
+   "tags": [
+    "torah"
+   ],
+   "syl": 15,
+   "verse_he": "גל עיני ואביטה נפלאות מתורתך",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "h266",
+   "ref": "Psalms 119:1",
+   "he": "אשרי תמימי דרך ההלכים בתורת יהוה",
+   "pointed": "אַשְׁרֵי תְמִימֵי דָרֶךְ הַהֹלְכִים בְּתוֹרַת יְהֹוָה",
+   "phon": "ash-rey te-mee-mey da-rekh ha-ho-le-kheem be-to-rat Ah-doh-nai",
+   "en": "Happy are those whose way is blameless, who walk in the Torah of the LORD.",
+   "tags": [
+    "torah"
+   ],
+   "syl": 17,
+   "verse_he": "אשרי תמימי דרך ההלכים בתורת יהוה",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "h267",
+   "ref": "Psalms 86:11",
+   "he": "הורני יהוה דרכך",
+   "pointed": "הוֹרֵנִי יְהֹוָה דַּרְכֶּךָ",
+   "phon": "ho-re-nee Ah-doh-nai dar-ke-kha",
+   "en": "Teach me Your way, O LORD.",
+   "tags": [
+    "humble",
+    "torah"
+   ],
+   "syl": 9,
+   "verse_he": "הורני יהוה דרכך אהלך באמתך יחד לבבי ליראה שמך",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h268",
+   "ref": "Psalms 86:11",
+   "he": "אהלך באמתך",
+   "pointed": "אֲהַלֵּךְ בַּאֲמִתֶּךָ",
+   "phon": "ah-ha-lekh ba-a-mee-te-kha",
+   "en": "I will walk in Your truth.",
+   "tags": [
+    "humble"
+   ],
+   "syl": 8,
+   "verse_he": "הורני יהוה דרכך אהלך באמתך יחד לבבי ליראה שמך",
+   "words": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "h269",
+   "ref": "Psalms 86:11",
+   "he": "יחד לבבי ליראה שמך",
+   "pointed": "יַחֵד לְבָבִי לְיִרְאָה שְׁמֶךָ",
+   "phon": "ya-khed le-va-vee le-yir-ah she-me-kha",
+   "en": "Unite my heart to fear Your name.",
+   "tags": [
+    "humble"
+   ],
+   "syl": 11,
+   "verse_he": "הורני יהוה דרכך אהלך באמתך יחד לבבי ליראה שמך",
+   "words": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "h270",
+   "ref": "Psalms 111:10",
+   "he": "ראשית חכמה יראת יהוה",
+   "pointed": "רֵאשִׁית חׇכְמָה יִרְאַת יְהֹוָה",
+   "phon": "re-sheet khokh-ma yir-at Ah-doh-nai",
+   "en": "The beginning of wisdom is the fear of the LORD.",
+   "tags": [
+    "wisdom"
+   ],
+   "syl": 9,
+   "verse_he": "ראשית חכמה יראת יהוה שכל טוב לכל עשיהם תהלתו עמדת לעד",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h271",
+   "ref": "Psalms 122:6",
+   "he": "שאלו שלום ירושלם",
+   "pointed": "שַׁאֲלוּ שְׁלוֹם יְרוּשָׁלִָם",
+   "phon": "sha-a-loo she-lom ye-roo-sha-la-yim",
+   "en": "Pray for the peace of Jerusalem.",
+   "tags": [
+    "peace"
+   ],
+   "syl": 10,
+   "verse_he": "שאלו שלום ירושלם ישליו אהביך",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h272",
+   "ref": "Psalms 122:6",
+   "he": "ישליו אהביך",
+   "pointed": "יִשְׁלָיוּ אֹהֲבָיִךְ",
+   "phon": "yish-la-yoo o-ha-va-yikh",
+   "en": "May those who love you prosper.",
+   "tags": [
+    "peace"
+   ],
+   "syl": 7,
+   "verse_he": "שאלו שלום ירושלם ישליו אהביך",
+   "words": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "h273",
+   "ref": "Psalms 133:1",
+   "he": "הנה מה טוב ומה נעים",
+   "pointed": "הִנֵּה מַה טּוֹב וּמַה נָּעִים",
+   "phon": "hee-neh ma tov oo-ma na-eem",
+   "en": "Behold, how good and how pleasant it is.",
+   "tags": [
+    "unity",
+    "joy"
+   ],
+   "syl": 8,
+   "verse_he": "שיר המעלות לדוד הנה מה טוב ומה נעים שבת אחים גם יחד",
+   "words": [
+    3,
+    7
+   ]
+  },
+  {
+   "id": "h274",
+   "ref": "Psalms 133:1",
+   "he": "הנה מה טוב ומה נעים שבת אחים גם יחד",
+   "pointed": "הִנֵּה מַה טּוֹב וּמַה נָּעִים שֶׁבֶת אַחִים גַּם יָחַד",
+   "phon": "hee-neh ma tov oo-ma na-eem she-vet ah-kheem gam ya-khad",
+   "en": "Behold, how good and how pleasant it is for brothers to dwell together.",
+   "tags": [
+    "unity",
+    "joy"
+   ],
+   "syl": 15,
+   "verse_he": "שיר המעלות לדוד הנה מה טוב ומה נעים שבת אחים גם יחד",
+   "words": [
+    3,
+    11
+   ]
+  },
+  {
+   "id": "h275",
+   "ref": "Psalms 115:1",
+   "he": "לא לנו כי לשמך תן כבוד",
+   "pointed": "לֹא לָנוּ כִּי לְשִׁמְךָ תֵּן כָּבוֹד",
+   "phon": "lo la-noo kee le-shim-kha ten ka-vod",
+   "en": "Not to us, but to Your name give glory.",
+   "tags": [
+    "humble",
+    "glory"
+   ],
+   "syl": 10,
+   "verse_he": "לא לנו יהוה לא לנו כי לשמך תן כבוד על חסדך על אמתך",
+   "words": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "h276",
+   "ref": "Psalms 115:1",
+   "he": "לא לנו יהוה לא לנו כי לשמך",
+   "pointed": "לֹא לָנוּ יְהֹוָה לֹא לָנוּ כִּי לְשִׁמְךָ",
+   "phon": "lo la-noo Ah-doh-nai lo la-noo kee le-shim-kha",
+   "en": "Not to us, O LORD, not to us, but to Your name.",
+   "tags": [
+    "humble",
+    "glory"
+   ],
+   "syl": 13,
+   "verse_he": "לא לנו יהוה לא לנו כי לשמך תן כבוד על חסדך על אמתך",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "h277",
+   "ref": "Psalms 26:7",
+   "he": "לשמע בקול תודה",
+   "pointed": "לַשְׁמִעַ בְּקוֹל תּוֹדָה",
+   "phon": "lash-mee-ah be-kol to-da",
+   "en": "Lifting a voice of thanksgiving.",
+   "tags": [
+    "thanks"
+   ],
+   "syl": 7,
+   "verse_he": "לשמע בקול תודה ולספר כל נפלאותיך",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h278",
+   "ref": "Psalms 26:7",
+   "he": "ולספר כל נפלאותיך",
+   "pointed": "וּלְסַפֵּר כׇּל נִפְלְאוֹתֶיךָ",
+   "phon": "oo-le-sa-per kol nif-le-o-tey-kha",
+   "en": "And telling all Your wonders.",
+   "tags": [
+    "wonders"
+   ],
+   "syl": 10,
+   "verse_he": "לשמע בקול תודה ולספר כל נפלאותיך",
+   "words": [
+    3,
+    5
+   ]
+  },
+  {
+   "id": "h279",
+   "ref": "Genesis 17:1",
+   "he": "אני אל שדי",
+   "pointed": "אֲנִי אֵל שַׁדַּי",
+   "phon": "ah-nee el Sha-dai",
+   "en": "I am El Shaddai (God Almighty).",
+   "tags": [
+    "shaddai"
+   ],
+   "syl": 5,
+   "verse_he": "ויהי אברם בן תשעים שנה ותשע שנים וירא יהוה אל אברם ויאמר אליו אני אל שדי התהלך לפני והיה תמים",
+   "words": [
+    13,
+    15
+   ]
+  },
+  {
+   "id": "h280",
+   "ref": "Genesis 28:3",
+   "he": "ואל שדי יברך אתך",
+   "pointed": "וְאֵל שַׁדַּי יְבָרֵךְ אֹתְךָ",
+   "phon": "ve-el Sha-dai ye-va-rekh o-te-kha",
+   "en": "May El Shaddai bless you.",
+   "tags": [
+    "bless",
+    "shaddai"
+   ],
+   "syl": 10,
+   "verse_he": "ואל שדי יברך אתך ויפרך וירבך והיית לקהל עמים",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h281",
+   "ref": "Isaiah 12:6",
+   "he": "צהלי ורני יושבת ציון",
+   "pointed": "צַהֲלִי וָרֹנִּי יוֹשֶׁבֶת צִיּוֹן",
+   "phon": "tsa-ha-lee va-ro-nee yo-she-vet tsee-yon",
+   "en": "Shout and sing for joy, you who dwell in Zion.",
+   "tags": [
+    "joy"
+   ],
+   "syl": 11,
+   "verse_he": "צהלי ורני יושבת ציון כי גדול בקרבך קדוש ישראל",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "h282",
+   "ref": "Isaiah 12:6",
+   "he": "כי גדול בקרבך קדוש ישראל",
+   "pointed": "כִּי גָדוֹל בְּקִרְבֵּךְ קְדוֹשׁ יִשְׂרָאֵל",
+   "phon": "kee ga-dol be-kir-bekh ke-dosh yis-ra-el",
+   "en": "For great in your midst is the Holy One of Israel.",
+   "tags": [
+    "holy",
+    "glory"
+   ],
+   "syl": 11,
+   "verse_he": "צהלי ורני יושבת ציון כי גדול בקרבך קדוש ישראל",
+   "words": [
+    4,
+    8
+   ]
+  },
+  {
+   "id": "h283",
+   "ref": "Psalms 28:6",
+   "he": "ברוך יהוה",
+   "pointed": "בָּרוּךְ יְהֹוָה",
+   "phon": "ba-rookh Ah-doh-nai",
+   "en": "Blessed be the LORD.",
+   "tags": [
+    "bless"
+   ],
+   "syl": 5,
+   "verse_he": "ברוך יהוה כי שמע קול תחנוני",
+   "words": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "h284",
+   "ref": "Psalms 136:1",
+   "he": "הודו ליהוה",
+   "pointed": "הוֹדוּ לַיהֹוָה",
+   "phon": "ho-doo la-doh-nai",
+   "en": "Give thanks to the LORD.",
+   "tags": [
+    "thanks"
+   ],
+   "syl": 5,
+   "verse_he": "הודו ליהוה כי טוב כי לעולם חסדו",
+   "words": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "h285",
+   "ref": "Psalms 117:1",
+   "he": "הללו את יהוה",
+   "pointed": "הַלְלוּ אֶת יְהֹוָה",
+   "phon": "ha-le-loo et Ah-doh-nai",
+   "en": "Praise the LORD.",
+   "tags": [
+    "praise"
+   ],
+   "syl": 7,
+   "verse_he": "הללו את יהוה כל גוים שבחוהו כל האמים",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "h286",
+   "ref": "Psalms 99:9",
+   "he": "יהוה אלהינו",
+   "pointed": "יְהֹוָה אֱלֹהֵינוּ",
+   "phon": "Ah-doh-nai eh-lo-hey-noo",
+   "en": "The LORD our God.",
+   "tags": [
+    "one"
+   ],
+   "syl": 7,
+   "verse_he": "רוממו יהוה אלהינו והשתחוו להר קדשו כי קדוש יהוה אלהינו",
+   "words": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "h287",
+   "ref": "Deuteronomy 6:4",
+   "he": "יהוה אחד",
+   "pointed": "יְהֹוָה אֶחָד",
+   "phon": "Ah-doh-nai eh-khad",
+   "en": "The LORD is One.",
+   "tags": [
+    "one"
+   ],
+   "syl": 5,
+   "verse_he": "שמע ישראל יהוה אלהינו יהוה אחד",
+   "words": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "h288",
+   "ref": "Psalms 86:8",
+   "he": "אין כמוך",
+   "pointed": "אֵין כָּמוֹךָ",
+   "phon": "eyn ka-mo-kha",
+   "en": "There is none like You.",
+   "tags": [
+    "none-like"
+   ],
+   "syl": 4,
+   "verse_he": "אין כמוך באלהים אדני ואין כמעשיך",
+   "words": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "h289",
+   "ref": "Psalms 23:1",
+   "he": "יהוה רעי",
+   "pointed": "יְהֹוָה רֹעִי",
+   "phon": "Ah-doh-nai ro-ee",
+   "en": "The LORD is my shepherd.",
+   "tags": [
+    "shepherd"
+   ],
+   "syl": 5,
+   "verse_he": "מזמור לדוד יהוה רעי לא אחסר",
+   "words": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "h290",
+   "ref": "Psalms 93:1",
+   "he": "יהוה מלך",
+   "pointed": "יְהֹוָה מָלָךְ",
+   "phon": "Ah-doh-nai ma-lakh",
+   "en": "The LORD reigns.",
+   "tags": [
+    "king"
+   ],
+   "syl": 5,
+   "verse_he": "יהוה מלך גאות לבש לבש יהוה עז התאזר אף תכון תבל בל תמוט",
+   "words": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "h291",
+   "ref": "Numbers 6:26",
+   "he": "שלום",
+   "pointed": "שָׁלוֹם",
+   "phon": "sha-lom",
+   "en": "Peace.",
+   "tags": [
+    "peace"
+   ],
+   "syl": 2,
+   "verse_he": "ישא יהוה פניו אליך וישם לך שלום",
+   "words": [
+    6,
+    6
+   ]
+  },
+  {
+   "id": "h292",
+   "ref": "Psalms 89:53",
+   "he": "אמן ואמן",
+   "pointed": "אָמֵן וְאָמֵן",
+   "phon": "ah-men ve-a-men",
+   "en": "Amen and amen.",
+   "tags": [
+    "amen"
+   ],
+   "syl": 5,
+   "verse_he": "ברוך יהוה לעולם אמן ואמן",
+   "words": [
+    3,
+    4
+   ]
+  }
+ ]
+}

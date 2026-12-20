@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Screen</title>
+<!-- the settings are asked for afresh on every load, and everything else carries their version in its address: a web
+     cache in front of a site would otherwise keep serving old files after the screen is published again -->
+<script>document.write('<script src="config.js?t=' + Date.now() + '"><\/script>');</script>
+<script>window.SCREEN_V = "?v=" + ((window.SCREEN || {}).rev || ""); document.write('<link rel="stylesheet" href="app/screen.css' + SCREEN_V + '">');</script>
+<link rel="stylesheet" id="theme-css">
+</head>
+<body>
+<canvas id="fallback" class="full" width="400" height="225"></canvas>
+<video id="va" class="full bg" muted playsinline preload="auto"></video>
+<video id="vb" class="full bg" muted playsinline preload="auto"></video>
+<div id="shade" class="full"></div>
+<main id="slide"></main>
+<canvas id="fx" class="full" width="480" height="270"></canvas>
+<div id="song"></div>
+<button id="soundtap" type="button" hidden>Tap for sound</button>
+<div id="status"></div>
+<audio id="audio" preload="auto"></audio>
+<!-- every address here is relative, so the same page runs inside the app, from a folder on a USB stick, or on a web host -->
+<script>document.write('<script src="app/effects.js' + SCREEN_V + '"><\/script><script src="app/screen.js' + SCREEN_V + '"><\/script>');</script>
+</body>
+</html>
