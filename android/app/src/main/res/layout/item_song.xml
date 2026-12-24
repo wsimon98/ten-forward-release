@@ -66,5 +66,5 @@
         android:text="+"
         android:textColor="@color/teal"
         android:textSize="24sp"
-        android:textStyle="bold" />
+        android:fontFamily="@font/antonio_semi" />
 </LinearLayout>

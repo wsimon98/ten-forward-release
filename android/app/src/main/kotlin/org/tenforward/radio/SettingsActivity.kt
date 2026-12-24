@@ -1,9 +1,6 @@
 package org.tenforward.radio
 
-import android.app.Activity
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import android.widget.EditText
 import android.widget.TextView
@@ -11,7 +8,7 @@ import android.widget.Toast
 import java.util.concurrent.Executors
 
 /** The two addresses, who is listening, this app's own version, and what has gone wrong lately. */
-class SettingsActivity : Activity() {
+class SettingsActivity : BarActivity() {
 
     private lateinit var fLan: EditText
     private lateinit var fTail: EditText
@@ -21,12 +18,12 @@ class SettingsActivity : Activity() {
     private lateinit var who: TextView
     private lateinit var updateOut: TextView
     private val io = Executors.newSingleThreadExecutor()
-    private val main = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Prefs.init(this)
         ErrorLog.init(this)
+        Keep.init(this)
         setContentView(R.layout.activity_settings)
         Screen.full(this)
 
@@ -56,11 +53,6 @@ class SettingsActivity : Activity() {
 
         findViewById<TextView>(R.id.version).text =
             "10FWD app " + BuildConfig.VERSION_NAME + " (build " + BuildConfig.VERSION_CODE + ")"
-    }
-
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        Screen.keep(this, hasFocus)
     }
 
     private fun showWho() {

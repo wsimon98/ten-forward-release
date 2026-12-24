@@ -1,11 +1,8 @@
 package org.tenforward.radio
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -24,7 +21,7 @@ import java.util.concurrent.Executors
  * list, and nothing else, so one mis-hold could only be undone by clearing everything. The line
  * itself lives on the server, so this is the same list the laptop is looking at.
  */
-class QueueActivity : Activity() {
+class QueueActivity : BarActivity() {
 
     companion object {
         fun open(ctx: Context) = ctx.startActivity(Intent(ctx, QueueActivity::class.java))
@@ -36,7 +33,6 @@ class QueueActivity : Activity() {
     private lateinit var madeHead: TextView
     private lateinit var madeList: LinearLayout
     private val io = Executors.newSingleThreadExecutor()
-    private val main = Handler(Looper.getMainLooper())
     private var shown = false
     private val madeTick = object : Runnable {
         override fun run() {
@@ -50,6 +46,7 @@ class QueueActivity : Activity() {
         super.onCreate(savedInstanceState)
         Prefs.init(this)
         ErrorLog.init(this)
+        Keep.init(this)
         setContentView(R.layout.activity_queue)
         Screen.full(this)
 
@@ -64,11 +61,6 @@ class QueueActivity : Activity() {
         findViewById<View>(R.id.btn_close).setOnClickListener { finish() }
         findViewById<View>(R.id.btn_clear).setOnClickListener { clearAll() }
         load()
-    }
-
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        Screen.keep(this, hasFocus)
     }
 
     override fun onResume() {
@@ -144,7 +136,7 @@ class QueueActivity : Activity() {
                 main.post {
                     adapter.submit(q)
                     msg.visibility = if (q.isEmpty()) View.VISIBLE else View.GONE
-                    if (q.isEmpty()) msg.text = "Nothing lined up. Open SONGS on a channel and hold one."
+                    if (q.isEmpty()) msg.text = "Nothing lined up. Hold a song on a channel and pick Add to queue."
                 }
             } catch (e: Exception) {
                 main.post { msg.visibility = View.VISIBLE; msg.text = why(e) }
@@ -152,9 +144,9 @@ class QueueActivity : Activity() {
         }
     }
 
-    private fun why(e: Exception): String = when (e) {
+    override fun why(e: Exception): String = when (e) {
         is Api.Unreachable -> "Cannot reach 10FWD right now."
-        is Api.AuthNeeded -> "Sign in on the main screen first."
+        is Api.AuthNeeded -> "Sign in first: More, then Settings."
         else -> e.message ?: "Something went wrong."
     }
 

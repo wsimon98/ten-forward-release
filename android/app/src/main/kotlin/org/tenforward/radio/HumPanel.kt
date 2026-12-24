@@ -1,7 +1,6 @@
 package org.tenforward.radio
 
 import android.Manifest
-import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.MediaPlayer
@@ -22,15 +21,14 @@ import java.util.concurrent.Executors
  * writes a song from it and puts it on the request line, so nothing plays from this screen but the
  * recording itself.
  */
-class HumActivity : Activity() {
+class HumPanel(private val a: MainActivity) {
+    val view: View = a.layoutInflater.inflate(R.layout.panel_hum, null)
 
-    companion object {
-        private const val ASK_MIC = 41
-        private const val PICK_FILE = 42
+    private companion object {
         private const val MAX_MS = 60_000
         private const val MODE_CONTINUE = "continue"
         private const val MODE_HUM_ONLY = "hum_only"
-        private const val OFFLINE = "Cannot reach 10FWD, so there is nowhere to send this. Check the addresses under the gear on the first screen."
+        private const val OFFLINE = "Cannot reach 10FWD, so there is nowhere to send this. Check the addresses under More, Settings."
     }
 
     private val io = Executors.newSingleThreadExecutor()
@@ -64,28 +62,24 @@ class HumActivity : Activity() {
         }
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        Prefs.init(this)
-        ErrorLog.init(this)
-        setContentView(R.layout.activity_hum)
-        Screen.full(this)
+    init {
+        clip = File(a.cacheDir, "hum.m4a")
+        btnRec = view.findViewById(R.id.btn_rec)
+        btnPlay = view.findViewById(R.id.btn_play)
+        btnSend = view.findViewById(R.id.btn_send)
+        btnMode = view.findViewById(R.id.btn_mode)
+        elapsed = view.findViewById(R.id.elapsed)
+        msg = view.findViewById(R.id.msg)
+        modeHint = view.findViewById(R.id.mode_hint)
+        topic = view.findViewById(R.id.topic)
+        style = view.findViewById(R.id.style)
 
-        clip = File(cacheDir, "hum.m4a")
-        btnRec = findViewById(R.id.btn_rec)
-        btnPlay = findViewById(R.id.btn_play)
-        btnSend = findViewById(R.id.btn_send)
-        btnMode = findViewById(R.id.btn_mode)
-        elapsed = findViewById(R.id.elapsed)
-        msg = findViewById(R.id.msg)
-        modeHint = findViewById(R.id.mode_hint)
-        topic = findViewById(R.id.topic)
-        style = findViewById(R.id.style)
-
-        findViewById<View>(R.id.btn_close).setOnClickListener { finish() }
+        btnRec.typeface = Ui.bold(a)
+        btnRec.background = Ui.touch(Ui.block(a, a.getColor(R.color.red), 90))
+        btnRec.setTextColor(a.getColor(R.color.bg))
         btnRec.setOnClickListener { onRecordTapped() }
         btnPlay.setOnClickListener { onPlayTapped() }
-        findViewById<View>(R.id.btn_pick).setOnClickListener { pickFile() }
+        view.findViewById<View>(R.id.btn_pick).setOnClickListener { pickFile() }
         btnMode.setOnClickListener {
             mode = if (mode == MODE_CONTINUE) MODE_HUM_ONLY else MODE_CONTINUE
             showMode()
@@ -99,24 +93,19 @@ class HumActivity : Activity() {
         checkOnline()
     }
 
-    override fun onResume() {
-        super.onResume()
+    /** The page came to the front. */
+    fun shown() {
         if (!online) checkOnline()
     }
 
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        Screen.keep(this, hasFocus)
-    }
-
-    override fun onStop() {
-        super.onStop()
+    /** Another tab or another app: stop listening and stop playing. What was recorded stays. */
+    fun leave() {
         if (recorder != null) stopRecording()
         stopPlayback()
+        refresh()
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
+    fun close() {
         main.removeCallbacksAndMessages(null)
         if (recorder != null) stopRecording()
         stopPlayback()
@@ -151,9 +140,9 @@ class HumActivity : Activity() {
 
     private fun refresh() {
         val recording = recorder != null
-        btnRec.text = if (recording) "■ STOP" else "● RECORD"
+        btnRec.text = if (recording) "STOP" else "TAP TO HUM"
         btnPlay.alpha = if (haveClip && !recording) 1f else 0.4f
-        btnPlay.text = if (player != null) "■ STOP PLAYBACK" else "▶ PLAY BACK"
+        btnPlay.text = if (player != null) "STOP PLAYBACK" else "PLAY BACK"
         val canSend = haveClip && !recording && !sending && online
         btnSend.alpha = if (canSend) 1f else 0.4f
         btnSend.isEnabled = online && !sending
@@ -171,17 +160,15 @@ class HumActivity : Activity() {
             stopRecording()
             return
         }
-        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), ASK_MIC)
+        if (a.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            a.requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), MainActivity.ASK_MIC)
             return
         }
         startRecording()
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode != ASK_MIC) return
-        if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+    fun micAnswer(granted: Boolean) {
+        if (granted) {
             startRecording()
         } else {
             msg.text = "Without the microphone there is nothing to record. You can still pick a file."
@@ -193,7 +180,7 @@ class HumActivity : Activity() {
         var r: MediaRecorder? = null
         try {
             clip.delete()
-            r = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(this) else MediaRecorder()
+            r = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(a) else MediaRecorder()
             r.setAudioSource(MediaRecorder.AudioSource.MIC)
             r.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
             r.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
@@ -312,22 +299,18 @@ class HumActivity : Activity() {
             .addCategory(Intent.CATEGORY_OPENABLE)
             .setType("audio/*")
         try {
-            startActivityForResult(i, PICK_FILE)
+            @Suppress("DEPRECATION") a.startActivityForResult(i, MainActivity.PICK_FILE)
         } catch (e: Exception) {
             msg.text = "No file picker is available on this phone."
         }
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode != PICK_FILE || resultCode != RESULT_OK) return
-        val uri = data?.data ?: return
+    fun useFile(uri: android.net.Uri) {
         msg.text = "Copying the file..."
         io.execute {
             var error: String? = null
             try {
-                val input = contentResolver.openInputStream(uri) ?: throw Exception("could not open that file")
+                val input = a.contentResolver.openInputStream(uri) ?: throw Exception("could not open that file")
                 input.use { src -> clip.outputStream().use { out -> src.copyTo(out) } }
                 if (clip.length() == 0L) throw Exception("that file is empty")
             } catch (e: Exception) {
@@ -379,7 +362,7 @@ class HumActivity : Activity() {
                     sending = false
                     msg.text = ""
                     showResult(j.optString("title"), j.optString("style"), j.optString("lyrics"))
-                    Toast.makeText(this, "Queued: it will play on the request line when it is ready", Toast.LENGTH_LONG).show()
+                    Toast.makeText(a, "Queued: it will play on the request line when it is ready", Toast.LENGTH_LONG).show()
                     refresh()
                 }
             } catch (e: Exception) {
@@ -394,15 +377,15 @@ class HumActivity : Activity() {
     }
 
     private fun hideResult() {
-        findViewById<View>(R.id.res_title).visibility = View.GONE
-        findViewById<View>(R.id.res_style).visibility = View.GONE
-        findViewById<View>(R.id.res_lyrics).visibility = View.GONE
+        view.findViewById<View>(R.id.res_title).visibility = View.GONE
+        view.findViewById<View>(R.id.res_style).visibility = View.GONE
+        view.findViewById<View>(R.id.res_lyrics).visibility = View.GONE
     }
 
     private fun showResult(title: String, styleText: String, lyrics: String) {
-        val t = findViewById<TextView>(R.id.res_title)
-        val s = findViewById<TextView>(R.id.res_style)
-        val l = findViewById<TextView>(R.id.res_lyrics)
+        val t = view.findViewById<TextView>(R.id.res_title)
+        val s = view.findViewById<TextView>(R.id.res_style)
+        val l = view.findViewById<TextView>(R.id.res_lyrics)
         t.text = if (title.isEmpty()) "Untitled" else title
         t.visibility = View.VISIBLE
         s.text = styleText
@@ -412,7 +395,7 @@ class HumActivity : Activity() {
     }
 
     private fun why(e: Exception): String = when {
-        e is Api.AuthNeeded -> "Sign in first: the gear on the first screen."
+        e is Api.AuthNeeded -> "Sign in first: More, then Settings."
         e is Api.Unreachable -> OFFLINE
         (e.message ?: "").contains("newer engine", true) -> "10FWD says: " + e.message
         else -> e.message ?: "That did not work"

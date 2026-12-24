@@ -32,7 +32,7 @@
             android:text="Channel"
             android:textColor="@color/peach"
             android:textSize="17sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/antonio_semi" />
 
         <TextView
             android:id="@+id/desc"
@@ -65,7 +65,7 @@
         android:text="SONGS"
         android:textColor="@color/teal"
         android:textSize="11.5sp"
-        android:textStyle="bold" />
+        android:fontFamily="@font/antonio_semi" />
 
     <TextView
         android:id="@+id/onair"

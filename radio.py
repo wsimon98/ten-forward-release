@@ -19,6 +19,7 @@ import os
 import random
 import re
 import shutil
+import threading
 import time
 from pathlib import Path
 from typing import Any
@@ -1720,12 +1721,69 @@ def plan_song_for_station(db: DB, station: dict[str, Any], **kw) -> dict[str, An
     import llm
     if blend_of(station) and station["id"] not in kw.get("_blend_chain", ()):
         return _plan_song(db, station, **kw)      # a mash: the side that writes the song brings its own model
-    with llm.writing_for(station):
-        params = _plan_song(db, station, **kw)
-        if llm.writer_model_of(station) != "local" and params.get("theme"):
-            params["written_by"] = llm.current_model()
-            LOG.info("radio: '%s' on %s was written by %s", params.get("title"), station["id"], llm.WRITER_MODELS[llm.current_model()])
-        return params
+    offer = "offer" if claude_may_stand_in(db, station, kw.get("_blend_chain", ())) else ""
+    try:
+        with llm.writing_for(station, standin=offer):
+            return _signed(station, _plan_song(db, station, **kw), llm.current_model())
+    except llm.LocalWriterDown as e:
+        if not offer or not take_standin(db):
+            raise
+        LOG.warning("radio: the local writer could not write for %s (%s); Claude writes this one", station["id"], e)
+    # planned again from nothing: what was prepared for the local model (the owner's own places, the whole guide) stays in the house
+    with llm.writing_for(station, model="sonnet", standin="on"):
+        params = _signed(station, _plan_song(db, station, **{**kw, "write": True}), llm.current_model())
+    if params.get("written_by") == "sonnet":
+        params["written_by"] = "sonnet-standin"
+    return params
+
+
+def _signed(station: dict[str, Any], params: dict[str, Any], model: str) -> dict[str, Any]:
+    """Which brain wrote the words (songs.written_by): "local", "sonnet", or "sonnet-standin" when Claude stood in. Words that
+    were not written for this song (a lyric file, the owner's own, a whole cover, an instrumental) carry nothing."""
+    cover = (params.get("cover_of") or {}).get("kind")
+    if params.get("theme") or cover in ("interpolation", "rewrite"):
+        params["written_by"] = model
+        LOG.info("radio: '%s' on %s was written by %s", params.get("title"), station["id"], model)
+    return params
+
+
+_STANDIN_LOCK = threading.Lock()
+
+
+def standin_today(db: DB) -> int:
+    """Songs handed to Claude today because the local model could not write them."""
+    row = db.setting("claude_standin_day", None) or {}
+    return int(row.get("n") or 0) if row.get("day") == time.strftime("%Y-%m-%d") else 0
+
+
+def take_standin(db: DB) -> bool:
+    """Counts one song against today's limit; False when the limit is reached. A song that fails after this still counts, so a
+    stuck card can never spend more than the limit."""
+    import config
+    with _STANDIN_LOCK:
+        n = standin_today(db)
+        if n >= int(config.cfg("claude_standin_per_day")):
+            return False
+        db.set_setting("claude_standin_day", {"day": time.strftime("%Y-%m-%d"), "n": n + 1})
+        return True
+
+
+def claude_may_stand_in(db: DB, station: dict[str, Any], chain: tuple = ()) -> bool:
+    """May Claude write this channel's song when the local model cannot? Never for an explicit channel, one whose own rules ask
+    for slurs, or one the owner listed; on a mash the channel it plays on has to pass as well as the side that writes."""
+    import config
+    import llm
+    try:
+        if llm.writer_model_of(station) != "local" or standin_today(db) >= int(config.cfg("claude_standin_per_day")):
+            return False
+        never = {x.strip().lower() for x in str(config.cfg("claude_standin_never") or "").split(",") if x.strip()}
+        for st in [station] + [db.get("stations", sid) for sid in chain]:
+            if not st or st.get("explicit") or st["id"].lower() in never or not channel_rules.binds(st):
+                return False
+        return llm.bridge_ok()
+    except Exception:
+        LOG.warning("radio: could not tell whether Claude may write for %s; it does not", station.get("id"), exc_info=True)
+        return False
 
 
 def _plan_song(db: DB, station: dict[str, Any], *, force_theme: str | None = None, force_singer: str | None = None,
@@ -1949,11 +2007,13 @@ def _plan_song(db: DB, station: dict[str, Any], *, force_theme: str | None = Non
                         check = _channel_check(station, check, brief["channel"])
                 try:
                     if not llm.quick_ok():
-                        raise RuntimeError("LLM not answering within 15 s")
+                        raise llm.LocalWriterDown("the local model is not answering, or its cards are taken")
                     made = llm.invent_song(station, recent, brief=brief, style=style, recent_ideas=recent_ideas,
                                            idea_block=prep.get("idea_block", ""), lyric_block=prep.get("lyric_block", ""),
                                            idea_check=check, classic=classic, story_turn=turn, idea_score=scorer)
                 except Exception as e:
+                    if isinstance(e, llm.LocalWriterDown) and llm.standin() == "offer":
+                        raise                       # Claude writes this one instead (plan_song_for_station)
                     # LLM slow or down: only the station's own unused lyric files are acceptable (never another station's)
                     LOG.warning("radio: LLM unavailable for %s (%s); trying the station's own lyric files", station["id"], e)
                     fallback = picked or pick_lyrics_file(db, station)

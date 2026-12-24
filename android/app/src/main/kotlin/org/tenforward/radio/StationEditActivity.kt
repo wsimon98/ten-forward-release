@@ -1,12 +1,9 @@
 package org.tenforward.radio
 
-import android.app.Activity
 import android.app.AlertDialog
 import android.content.res.ColorStateList
 import android.graphics.Typeface
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.text.InputFilter
 import android.text.InputType
 import android.text.TextUtils
@@ -28,11 +25,13 @@ import java.util.concurrent.Executors
  * A whole channel on one screen: hold a channel in the list to get here, or use + for a new one.
  * Only an admin may save — the server says no to anybody else, and this screen says so plainly.
  */
-class StationEditActivity : Activity() {
+class StationEditActivity : BarActivity() {
 
     companion object {
         const val EXTRA_STATION = "station"
-        private val COLORS = listOf("orange", "peach", "gold", "lav", "blue", "teal", "green", "salmon", "pink", "red")
+        /** A drafted channel, as POST /api/stations/quick answers: opened filled in, not saved. */
+        const val EXTRA_DRAFT = "draft"
+        private val COLORS = listOf("red", "orange", "amber", "gold", "yellow", "green", "teal", "blue", "navy", "indigo", "purple", "lav", "pink", "salmon", "peach", "copper", "brown", "ivory", "white", "silver", "grey", "black")
         /** Where a channel's covers come from: (value sent to the server, button text, example in the box). */
         private val COVER_FROM = listOf(
             Triple("", "ITS OWN ACTS", ""),
@@ -70,8 +69,14 @@ class StationEditActivity : Activity() {
     private lateinit var fLength: EditText
     private lateinit var fAhead: EditText
     private lateinit var fMale: EditText
-    private lateinit var fCover: EditText
-    private lateinit var fInterp: EditText
+    private lateinit var fSecond: EditText
+    private lateinit var mix: MixView
+    private lateinit var fTopics: EditText
+    private lateinit var fWords: EditText
+    private lateinit var fOwnThemes: EditText
+    private lateinit var btnWriter: TextView
+    private var writers: List<Pair<String, String>> = emptyList()
+    private var writerId = ""
     private lateinit var loraRowsView: LinearLayout
     private lateinit var loraNote: TextView
     /** The LoRAs the screen started from. Until the LoRA list arrives there are no rows, and a save sends these
@@ -98,12 +103,12 @@ class StationEditActivity : Activity() {
     private lateinit var out: TextView
 
     private val io = Executors.newSingleThreadExecutor()
-    private val main = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Prefs.init(this)
         ErrorLog.init(this)
+        Keep.init(this)
         setContentView(R.layout.activity_station_edit)
         Screen.full(this)
 
@@ -116,8 +121,12 @@ class StationEditActivity : Activity() {
         fLength = findViewById(R.id.f_length)
         fAhead = findViewById(R.id.f_ahead)
         fMale = findViewById(R.id.f_male)
-        fCover = findViewById(R.id.f_cover)
-        fInterp = findViewById(R.id.f_interp)
+        fSecond = findViewById(R.id.f_second)
+        mix = findViewById(R.id.mix)
+        fTopics = findViewById(R.id.f_topics)
+        fWords = findViewById(R.id.f_words)
+        fOwnThemes = findViewById(R.id.f_kthemes)
+        btnWriter = findViewById(R.id.btn_writer)
         loraRowsView = findViewById(R.id.lora_rows)
         loraNote = findViewById(R.id.lora_note)
         swAuto = findViewById(R.id.sw_auto)
@@ -141,7 +150,9 @@ class StationEditActivity : Activity() {
         }
         favorites = station?.let { it.str("kind") == "favorites" || it.id == "favorites" } ?: false
         fill()
+        intent.getStringExtra(EXTRA_DRAFT)?.let { d -> try { useDraft(JSONObject(d)) } catch (e: Exception) { ErrorLog.note("channel", "could not open the draft", e) } }
 
+        btnWriter.setOnClickListener { pickWriter() }
         btnColor.setOnClickListener { pickColor() }
         btnCoverFrom.setOnClickListener { pickCoverFrom() }
         btnLockShape.setOnClickListener { pickLockShape() }
@@ -166,13 +177,24 @@ class StationEditActivity : Activity() {
                 emptyList()
             }
             main.post { themeCatalog = names }
+            val who = try {
+                ensureBase()
+                Api.writerModels()
+            } catch (e: Exception) {
+                emptyList()
+            }
+            val share = try {
+                if (station?.raw?.isNull("cover_chance") == true) Api.defaultCoverShare() else 0.0
+            } catch (e: Exception) {
+                0.0
+            }
+            main.post {
+                writers = who
+                if (share > 0 && !mix.touched) mix.set(Mix.of(station, share))
+                showWriter()
+            }
         }
         loadCatalog()
-    }
-
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        Screen.keep(this, hasFocus)
     }
 
     // ---------------------------------------------------------------- what is on the screen
@@ -180,6 +202,7 @@ class StationEditActivity : Activity() {
         val st = station
         head.text = if (st == null) "NEW CHANNEL" else st.name.uppercase()
         fName.setText(st?.name ?: "")
+        fSecond.setText(st?.second ?: "")
         fDesc.setText(st?.description ?: "")
         fThemes.setText(st?.list("themes", ", ") ?: "")
         fStyles.setText(st?.list("style_prompts", "\n") ?: "")
@@ -188,13 +211,14 @@ class StationEditActivity : Activity() {
         fAhead.setText((st?.int("keep_ahead", 4) ?: 4).toString())
         val male = st?.raw?.opt("male_ratio")
         fMale.setText(if (male == null || male === JSONObject.NULL) "" else Math.round((male.toString().toDoubleOrNull() ?: 0.0) * 100).toString())
-        // how often this channel sings a real song instead of writing one; blank follows the setting on the web page
-        val cover = st?.raw?.opt("cover_chance")
-        fCover.setText(if (cover == null || cover === JSONObject.NULL) "" else Math.round((cover.toString().toDoubleOrNull() ?: 0.0) * 100).toString())
+        mix.set(Mix.of(st))
+        fTopics.setText(st?.list("custom_topics", "\n") ?: "")
+        fWords.setText(st?.list("custom_words", "\n") ?: "")
+        fOwnThemes.setText(st?.list("custom_themes", "\n") ?: "")
+        writerId = st?.str("writer_model") ?: ""
+        showWriter()
         // every LoRA on the channel (this screen used to keep only the first, and saving dropped the rest)
         startLoras(planOf(st?.raw?.optJSONObject("loras")))
-        val interp = st?.raw?.opt("interp_chance")
-        fInterp.setText(if (interp == null || interp === JSONObject.NULL) "" else Math.round((interp.toString().toDoubleOrNull() ?: 0.0) * 100).toString())
         swAuto.isChecked = st?.on("auto_generate", true) ?: true
         swInst.isChecked = st?.on("instrumental", false) ?: false
         swOn.isChecked = st?.on("enabled", true) ?: true
@@ -213,12 +237,14 @@ class StationEditActivity : Activity() {
         findViewById<View>(R.id.btn_make).visibility = if (st == null || favorites) View.GONE else View.VISIBLE
         // a Favorites channel writes nothing, so everything about writing goes away (Live stays: it can be a live channel)
         for (id in intArrayOf(R.id.row_themes, R.id.f_themes, R.id.lbl_styles, R.id.f_styles, R.id.lbl_mood,
-                              R.id.f_mood, R.id.row_numbers, R.id.row_lora, R.id.row_interp, R.id.row_cover_from, R.id.sw_auto, R.id.sw_inst,
+                              R.id.f_mood, R.id.row_numbers, R.id.row_lora, R.id.row_mix, R.id.row_cover_from, R.id.sw_auto, R.id.sw_inst,
                               R.id.sw_lock)) {
             findViewById<View>(id).visibility = if (favorites) View.GONE else View.VISIBLE
         }
         showLock()
+        showWriter()
         if (favorites) {
+            findViewById<View>(R.id.f_second).isEnabled = false
             fCoverPick.visibility = View.GONE
             coverReading.visibility = View.GONE
         }
@@ -228,6 +254,28 @@ class StationEditActivity : Activity() {
             else -> "A new channel starts empty and fills itself once it is on."
         }
     }
+
+    /** Keywords and the choice of writer: only where the computer knows about them. */
+    private fun canWrite(): Boolean = !favorites && (writers.isNotEmpty() || station?.raw?.has("writer_model") == true)
+
+    private fun showWriter() {
+        findViewById<View>(R.id.row_keywords).visibility = if (canWrite()) View.VISIBLE else View.GONE
+        btnWriter.text = writers.firstOrNull { it.first == writerId.ifEmpty { "local" } }?.second
+            ?: if (writerId == "sonnet") "Claude Sonnet" else "Local uncensored"
+    }
+
+    private fun pickWriter() {
+        if (writers.isEmpty()) {
+            Toast.makeText(this, "The list of writers has not arrived yet", Toast.LENGTH_SHORT).show()
+            return
+        }
+        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle("Who writes the words")
+            .setItems(writers.map { it.second }.toTypedArray()) { _, i -> writerId = writers[i].first; showWriter() }
+            .show()
+    }
+
+    private fun lines(f: EditText) = org.json.JSONArray(f.text.toString().split('\n').map { it.trim() }.filter { it.isNotEmpty() })
 
     private fun showColor() {
         btnColor.text = color.uppercase()
@@ -869,8 +917,16 @@ class StationEditActivity : Activity() {
         fAhead.setText(st.optInt("keep_ahead", 2).toString())
         val male = st.opt("male_ratio")
         fMale.setText(if (male == null || male === JSONObject.NULL) "" else Math.round((male.toString().toDoubleOrNull() ?: 0.0) * 100).toString())
-        val cover = st.opt("cover_chance")
-        fCover.setText(if (cover == null || cover === JSONObject.NULL) "" else Math.round((cover.toString().toDoubleOrNull() ?: 0.0) * 100).toString())
+        val drafted = Station.from(st)
+        fName.setText(drafted.name)
+        draftName = drafted.name
+        fSecond.setText(drafted.second)
+        mix.set(Mix.of(drafted))
+        fTopics.setText(drafted.list("custom_topics", "\n"))
+        fWords.setText(drafted.list("custom_words", "\n"))
+        fOwnThemes.setText(drafted.list("custom_themes", "\n"))
+        writerId = drafted.str("writer_model")
+        showWriter()
         swInst.isChecked = st.optInt("instrumental", 0) != 0
         swAuto.isChecked = st.optInt("auto_generate", 1) != 0
         swOn.isChecked = st.optInt("enabled", 1) != 0
@@ -904,7 +960,14 @@ class StationEditActivity : Activity() {
         val j = draft?.let { JSONObject(it.toString()) } ?: JSONObject()
         station?.let { j.put("id", it.id) }
         if (draft != null && fName.text.toString().trim() != draftName) j.remove("id")  // a renamed channel gets its own folder
-        j.put("name", fName.text.toString().trim())
+        val main = fName.text.toString().trim()
+        val second = fSecond.text.toString().trim()
+        val st = station
+        if (st == null || main != st.name || second != st.second) {
+            // the two names go back into the fields they came from; a new channel follows the ones already there
+            val keys = if (st != null && st.second.isNotEmpty()) st.names.mainKey to st.names.secondKey else Names.convention(Keep.stations())
+            if (favorites) j.put("name", main) else Names.put(j, main, second, keys)
+        }
         j.put("description", fDesc.text.toString().trim())
         j.put("color", color)
         if (favorites) {
@@ -923,14 +986,19 @@ class StationEditActivity : Activity() {
         j.put("live", if (swLive.isChecked) 1 else 0)
         val male = fMale.text.toString().trim()
         j.put("male_ratio", if (male.isEmpty()) "" else ((male.toDoubleOrNull() ?: 50.0) / 100.0))
-        val cover = fCover.text.toString().trim()
-        j.put("cover_chance", if (cover.isEmpty()) "" else ((cover.toDoubleOrNull() ?: 0.0) / 100.0))
+        if (mix.touched) {          // a mix nobody moved is not written back
+            mix.mix.put(j)
+        }
+        if (canWrite()) {
+            j.put("custom_topics", lines(fTopics))
+            j.put("custom_words", lines(fWords))
+            j.put("custom_themes", lines(fOwnThemes))
+            j.put("writer_model", writerId)
+        }
         // the rows as {key: strength} (a two-half LoRA is one key or two); with no rows yet, what the channel had
         val loras = JSONObject()
         for ((k, v) in loraRows?.let { LoraMix.save(it) } ?: lorasIn) loras.put(k, v)
         j.put("loras", loras)
-        val interp = fInterp.text.toString().trim()
-        j.put("interp_chance", if (interp.isEmpty()) "" else ((interp.toDoubleOrNull() ?: 0.0) / 100.0))
         j.put("cover_from", coverFrom)
         j.put("cover_pick", if (coverFrom.isEmpty()) "" else fCoverPick.text.toString().trim())
         j.put("lyrics_lock", if (swLock.isChecked) 1 else 0)
@@ -1020,10 +1088,10 @@ class StationEditActivity : Activity() {
         if (Api.base == null && Api.resolve(true) == null) throw Api.Unreachable()
     }
 
-    private fun why(e: Exception): String = when {
-        e is Api.AuthNeeded -> "Sign in first: the gear on the first screen."
+    override fun why(e: Exception): String = when {
+        e is Api.AuthNeeded -> "Sign in first: More, then Settings."
         e is Api.Unreachable -> "Cannot reach 10FWD."
-        (e.message ?: "").contains("admin", true) -> "Only an admin can change channels. Sign in as one under the gear."
+        (e.message ?: "").contains("admin", true) -> "Only an admin can change channels. Sign in as one under More, Settings."
         else -> e.message ?: "That did not work"
     }
 }

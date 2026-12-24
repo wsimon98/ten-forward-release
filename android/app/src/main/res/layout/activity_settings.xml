@@ -18,7 +18,7 @@
             android:text="SETTINGS"
             android:textColor="@color/gold"
             android:textSize="20sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/antonio_semi" />
 
         <TextView
             android:layout_width="match_parent"
@@ -32,7 +32,7 @@
             android:id="@+id/f_lan"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/panel2"
+            android:background="@drawable/bg_field"
             android:hint="http://192.168.1.50:8410"
             android:inputType="textUri"
             android:padding="10dp"
@@ -51,7 +51,7 @@
             android:id="@+id/f_tail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/panel2"
+            android:background="@drawable/bg_field"
             android:hint="https://box.tailnet.ts.net:8443"
             android:inputType="textUri"
             android:padding="10dp"
@@ -82,7 +82,7 @@
                 android:text="TEST BOTH"
                 android:textColor="@color/orange"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
 
             <TextView
                 android:id="@+id/btn_save"
@@ -95,7 +95,7 @@
                 android:text="SAVE"
                 android:textColor="@color/green"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
         </LinearLayout>
 
         <TextView
@@ -121,7 +121,7 @@
             android:text="WHO IS LISTENING"
             android:textColor="@color/gold"
             android:textSize="14sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/antonio_semi" />
 
         <TextView
             android:id="@+id/who"
@@ -137,7 +137,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:background="@color/panel2"
+            android:background="@drawable/bg_field"
             android:hint="Name"
             android:inputType="text"
             android:padding="10dp"
@@ -149,7 +149,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:background="@color/panel2"
+            android:background="@drawable/bg_field"
             android:hint="Password (only if you have one)"
             android:inputType="textPassword"
             android:padding="10dp"
@@ -172,7 +172,7 @@
                 android:text="SIGN IN"
                 android:textColor="@color/orange"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
 
             <TextView
                 android:id="@+id/btn_signout"
@@ -185,7 +185,7 @@
                 android:text="SIGN OUT"
                 android:textColor="@color/salmon"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
         </LinearLayout>
 
         <View
@@ -202,7 +202,7 @@
             android:text="THIS APP"
             android:textColor="@color/gold"
             android:textSize="14sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/antonio_semi" />
 
         <TextView
             android:id="@+id/version"
@@ -229,7 +229,7 @@
                 android:text="CHECK FOR AN UPDATE"
                 android:textColor="@color/teal"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
 
             <TextView
                 android:id="@+id/btn_problems"
@@ -242,7 +242,7 @@
                 android:text="PROBLEMS"
                 android:textColor="@color/salmon"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
         </LinearLayout>
 
         <TextView

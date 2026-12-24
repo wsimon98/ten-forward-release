@@ -436,6 +436,90 @@ object Api {
         call("/api/playqueue/clear", true)
     }
 
+    // ---------------------------------------------------------------- the lists and menus of app 2.0
+    private fun songList(path: String): List<Song> {
+        val arr = JSONArray(call(path))
+        val out = ArrayList<Song>(arr.length())
+        for (i in 0 until arr.length()) Song.from(arr.optJSONObject(i))?.let { out.add(it) }
+        return out
+    }
+
+    /** Every song with these words in its title, its lyrics or its sound. */
+    fun search(q: String, limit: Int = 300): List<Song> =
+        songList("/api/songs?limit=$limit&brief=1&q=" + URLEncoder.encode(q, "UTF-8"))
+
+    fun recentlyPlayed(limit: Int = 50): List<Song> =
+        songList("/api/songs?limit=$limit&brief=1&order=played").filter { it.lastPlayed > 0 }
+
+    /** The ids of songs somebody asked for by hand, from the computer's list of finished work. A big answer:
+     *  only worth asking for on home wifi. */
+    fun askedFor(): List<String> {
+        val arr = JSONArray(call("/api/jobs?status=done&limit=300", slow = true))
+        val out = ArrayList<String>()
+        for (i in 0 until arr.length()) {
+            val o = arr.optJSONObject(i) ?: continue
+            if (o.optJSONObject("params")?.optString("requested_by") != "you" || o.isNull("song_id")) continue
+            o.optString("song_id").takeIf { it.isNotEmpty() }?.let { out.add(it) }
+        }
+        return out
+    }
+
+    fun lyrics(songId: String): String {
+        val j = JSONObject(call("/api/songs/$songId"))
+        return if (j.isNull("lyrics")) "" else j.optString("lyrics")
+    }
+
+    /** The server's heart is a switch, so ask again if it went the wrong way (hearted from another screen). */
+    fun setLiked(songId: String, want: Boolean): Boolean = if (like(songId) == want) want else like(songId)
+
+    /** Never play this again. The server's ban is a switch too. */
+    fun ban(songId: String) {
+        fun flip() = JSONObject(call("/api/songs/$songId/ban", true)).optInt("banned") == 1
+        if (!flip()) flip()
+    }
+
+    /** Another song like this one, on its channel. The writer plans it before it answers, so this can take minutes. */
+    fun moreLike(songId: String): String = JSONObject(call("/api/songs/$songId/more", true, writing = true)).optString("title")
+
+    /** Live on or off for a channel, for everybody. Only this field is sent; the rest of the channel stays. */
+    fun setLive(stationId: String, on: Boolean): Station =
+        saveStation(JSONObject().put("id", stationId).put("live", if (on) 1 else 0))
+
+    fun setMix(stationId: String, mix: Mix): Station =
+        saveStation(mix.put(JSONObject().put("id", stationId)))
+
+    /** What a channel with no covers share of its own follows. */
+    fun defaultCoverShare(): Double = try {
+        JSONObject(call("/api/lyrics/covers", quiet404 = true)).optDouble("default_chance", 0.0).let { if (it.isNaN()) 0.0 else it }
+    } catch (e: NotFound) {
+        0.0
+    }
+
+    /** Who can write a channel's words: (id, name). Empty on a server without the choice. */
+    fun writerModels(): List<Pair<String, String>> {
+        val arr = try {
+            JSONObject(call("/api/writer-models", quiet404 = true)).optJSONArray("models")
+        } catch (e: NotFound) {
+            null
+        } ?: return emptyList()
+        return (0 until arr.length()).mapNotNull { arr.optJSONObject(it) }.map { it.optString("id") to it.optString("name", it.optString("id")) }
+    }
+
+    data class RealSong(val id: Long, val track: String, val artist: String, val album: String, val seconds: Double)
+
+    /** Real songs to cover, by artist, title or both. */
+    fun findRealSongs(q: String): List<RealSong> {
+        val arr = JSONArray(call("/api/lyrics/covers/search?q=" + URLEncoder.encode(q, "UTF-8"), slow = true))
+        return (0 until arr.length()).mapNotNull { arr.optJSONObject(it) }.map {
+            RealSong(it.optLong("id"), it.optString("track"), it.optString("artist"), it.optString("album"), it.optDouble("duration", 0.0))
+        }
+    }
+
+    /** Sing a real song on this channel: whole, or its chorus with new verses. Answers {job, title}. */
+    fun coverSong(stationId: String, realId: Long, newVerses: Boolean): JSONObject =
+        JSONObject(call("/api/radio/" + URLEncoder.encode(stationId, "UTF-8") + "/cover", true,
+            JSONObject().put("id", realId).put("interpolate", newVerses).toString(), writing = true))
+
     fun generate(stationId: String) {
         call("/api/radio/" + URLEncoder.encode(stationId, "UTF-8") + "/generate", true)
     }

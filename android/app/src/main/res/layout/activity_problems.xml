@@ -14,7 +14,7 @@
         android:text="PROBLEMS"
         android:textColor="@color/gold"
         android:textSize="20sp"
-        android:textStyle="bold" />
+        android:fontFamily="@font/antonio_semi" />
 
     <TextView
         android:id="@+id/count"
@@ -50,7 +50,7 @@
             android:text="SEND"
             android:textColor="@color/green"
             android:textSize="13sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/antonio_semi" />
 
         <TextView
             android:id="@+id/btn_copy"
@@ -63,7 +63,7 @@
             android:text="COPY"
             android:textColor="@color/teal"
             android:textSize="13sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/antonio_semi" />
 
         <TextView
             android:id="@+id/btn_share"
@@ -76,7 +76,7 @@
             android:text="SHARE"
             android:textColor="@color/lav"
             android:textSize="13sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/antonio_semi" />
     </LinearLayout>
 
     <ScrollView
@@ -122,7 +122,7 @@
             android:text="CLOSE"
             android:textColor="@color/orange"
             android:textSize="13sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/antonio_semi" />
 
         <TextView
             android:id="@+id/btn_clear"
@@ -135,6 +135,6 @@
             android:text="CLEAR"
             android:textColor="@color/salmon"
             android:textSize="13sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/antonio_semi" />
     </LinearLayout>
 </LinearLayout>

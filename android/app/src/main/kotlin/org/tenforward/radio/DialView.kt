@@ -196,6 +196,9 @@ class DialView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? = nu
 
         // what the needle is sitting on
         big.textSize = min(h * 0.17f, dp(42f))
+        // a long name gets smaller letters before it gets dots
+        val fits = (w - dp(28f)) / max(1f, big.measureText(st.name.uppercase()))
+        if (fits < 1f) big.textSize *= max(0.55f, fits * 0.98f)
         big.color = colour
         val name = TextUtils.ellipsize(st.name.uppercase(), big, w - dp(28f), TextUtils.TruncateAt.END)
         canvas.drawText(name, 0, name.length, cx, h * 0.31f, big)

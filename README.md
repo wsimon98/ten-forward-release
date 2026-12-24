@@ -260,18 +260,24 @@ No videos ship with the app: upload your own. `SCREENS.md` has the details.
 the two addresses to type into it: the one on your own wifi, and your Tailscale address if you have one.
 The app asks both and uses whichever answers, so it keeps working when you leave the house.
 
-The app is the dial, with big controls for the car: channels, what is playing, pause, skip, heart, a
-sleep timer and the lock-screen controls. Each channel has a **Songs** list (tap to play now, hold to
-queue) and there is a queue screen. **♥ LIST** shows the hearted songs of the channel you are on (or of every
-channel): tap one and it plays now while the radio stays on that channel and keeps making new songs behind it.
+The app has five tabs, with a player bar under them that opens into the full player:
+
+* **Radio**: the channel you are on, and the dial.
+* **Channels**: every channel. Tap one for its songs, its mix and its Live switch. Press and hold it to edit it or to
+  hide it from this phone only (**More → Hidden channels** brings it back).
+* **Library**: all songs, hearted ones, songs you made, downloads, search. Press and hold a song for what you can do with it.
+* **Create**: a song, a channel, or **HUM**, which records a tune with the phone's microphone and has it made into a song.
+* **More**: settings, the queue, problems, and **Car mode**, a screen with big controls.
+
 It keeps the next few songs on the phone so a dead zone does not stop the music, and it keeps the channel list
-and a couple of hearted songs per channel too, so when it opens the dial is there at once and a channel with
-hearted songs starts playing one before the computer has answered (or when it cannot be reached at all).
-Channels can be made and changed in the app (hold a channel) or on the web page, LoRA included. **HUM**
-records a tune with the phone's microphone and sends it to be made into a song.
+and a couple of hearted songs per channel too, so a channel with hearted songs can start playing one before the
+computer has answered (or when it cannot be reached at all). When this computer has a newer app, the phone offers
+it when the app opens; **Settings** has a button to ask, and says which version the phone has.
+
+An app from before 2.0 offers this one the next time it opens.
 
 **In the car:** the app is an Android Auto media app. The car lists your channels, a tap tunes one in as the
-dial on the phone does, "play 10FWD" by voice carries on with the last channel, and the car's own pause and
+dial on the phone does, "play 10FWD" by voice carries on with the last channel, saying either name of a channel plays that one, and the car's own pause and
 skip work the same player. A live channel is joined where it is. Android Auto only shows an app that did not
 come from the Play Store once **Unknown sources** is on in its developer settings (Android Auto settings, tap
 Version ten times, then the menu). This part was written to Android Auto's rules and has not been driven in a

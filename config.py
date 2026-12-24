@@ -162,6 +162,12 @@ DEFAULTS: dict[str, tuple[str, Any, str, str, str, str]] = {
                          "llm"),
     "llm_fallback_model": ("TF_LLM_FALLBACK_MODEL", "", "str", "Fallback writer model",
                            "The model on that machine, as Ollama names it.", "llm"),
+    "claude_standin_per_day": ("TF_CLAUDE_STANDIN_PER_DAY", 40, "int", "Songs Claude may write when the local writer cannot (per day)",
+                               "When the local model cannot write (its graphics cards are busy, or it is not answering), Claude Sonnet writes "
+                               "the song instead of the channel going without. Never for an explicit channel. Needs the Claude bridge on this "
+                               "computer and uses your Claude allowance. 0 = never.", "llm"),
+    "claude_standin_never": ("TF_CLAUDE_STANDIN_NEVER", "", "str", "Channels Claude never stands in for",
+                             "Channel ids, comma separated. Explicit channels never use it whether they are listed or not.", "llm"),
     # ---- lyric memory (0.9.3): the radio watching its own writing habits
     "lyric_memory": ("TF_LYRIC_MEMORY", "normal", "choice", "Lyric variety memory",
                      "How hard the radio watches what it has been writing. Off writes exactly the way it did before.", "lyrics"),
@@ -355,6 +361,7 @@ CLAMPS: dict[str, tuple[float, float]] = {
     "retention_days": (0, 3650), "banned_retention_h": (0, 8760), "keep_ahead_default": (1, 30), "keep_unplayed_days": (0, 3650), "buffer_minutes": (0, 1440), "planners": (1, 8), "steps_default": (4, 64), "mood_example_share": (0, 1),
     "radio_queue_cap": (1, 20), "min_free_gb": (0, 100000), "place_chance": (0, 1), "default_duration_s": (30, 600), "skip_retire": (0, 20),
     "idle_unload_min": (0, 600), "llm_num_ctx": (1024, 32768), "llm_timeout_s": (10, 1800), "llm_vram_mb": (0, 80000),
+    "claude_standin_per_day": (0, 400),
     "lyric_window": (5, 200), "lrclib_corpus": (50, 5000), "cover_chance": (0, 1),
 }
 

@@ -1,13 +1,10 @@
 package org.tenforward.radio
 
-import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import android.widget.Switch
 import android.widget.TextView
@@ -18,18 +15,18 @@ import java.util.concurrent.Executors
  * Everything that has gone wrong in the last two days, in plain words: the app writes them down as they
  * happen, sends a copy to Ten Forward when it can, and keeps nothing older than that.
  */
-class ProblemsActivity : Activity() {
+class ProblemsActivity : BarActivity() {
 
     private lateinit var body: TextView
     private lateinit var count: TextView
     private lateinit var swReport: Switch
     private val io = Executors.newSingleThreadExecutor()
-    private val main = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Prefs.init(this)
         ErrorLog.init(this)
+        Keep.init(this)
         setContentView(R.layout.activity_problems)
         Screen.full(this)
 
@@ -45,11 +42,6 @@ class ProblemsActivity : Activity() {
         findViewById<View>(R.id.btn_clear).setOnClickListener { clear() }
         findViewById<View>(R.id.btn_close).setOnClickListener { finish() }
         show()
-    }
-
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        Screen.keep(this, hasFocus)
     }
 
     private fun show() {

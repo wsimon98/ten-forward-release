@@ -27,6 +27,7 @@ import androidx.media3.session.MediaLibraryService
 import androidx.media3.session.MediaLibraryService.LibraryParams
 import androidx.media3.session.MediaLibraryService.MediaLibrarySession
 import androidx.media3.session.MediaSession
+import androidx.media3.session.SessionError
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
@@ -47,6 +48,7 @@ import java.util.concurrent.Executors
  * started, and this plays that song at that place, so every phone and page on the channel hears the same
  * thing at the same moment. See "a live channel" below.
  */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 class PlaybackService : MediaLibraryService() {
 
     companion object {
@@ -271,10 +273,10 @@ class PlaybackService : MediaLibraryService() {
                     val fresh = try { ensureBase(); Api.stations() } catch (e: Exception) { null }
                     if (fresh != null && fresh.map { it.id to it.name } != kept.map { it.id to it.name }) {
                         Keep.rememberStations(fresh)
-                        main.post { this@PlaybackService.session?.notifyChildrenChanged(ROOT, fresh.size, null) }
+                        main.post { this@PlaybackService.session?.notifyChildrenChanged(ROOT, fresh.shown().size, null) }
                     }
                 }
-                return Futures.immediateFuture(LibraryResult.ofItemList(channelItems(kept), params))
+                return Futures.immediateFuture(LibraryResult.ofItemList(channelItems(kept.shown()), params))
             }
             val f = SettableFuture.create<LibraryResult<ImmutableList<MediaItem>>>()
             io.execute {
@@ -282,9 +284,9 @@ class PlaybackService : MediaLibraryService() {
                     ensureBase()
                     val list = Api.stations()
                     Keep.rememberStations(list)
-                    f.set(LibraryResult.ofItemList(channelItems(list), params))
+                    f.set(LibraryResult.ofItemList(channelItems(list.shown()), params))
                 } catch (e: Exception) {
-                    f.set(LibraryResult.ofError(LibraryResult.RESULT_ERROR_IO))
+                    f.set(LibraryResult.ofError(SessionError.ERROR_IO))
                 }
             }
             return f
@@ -294,7 +296,7 @@ class PlaybackService : MediaLibraryService() {
             session: MediaLibrarySession, browser: MediaSession.ControllerInfo, mediaId: String,
         ): ListenableFuture<LibraryResult<MediaItem>> {
             val st = Keep.stations().firstOrNull { CH + it.id == mediaId }
-                ?: return Futures.immediateFuture(LibraryResult.ofError(LibraryResult.RESULT_ERROR_BAD_VALUE))
+                ?: return Futures.immediateFuture(LibraryResult.ofError(SessionError.ERROR_BAD_VALUE))
             return Futures.immediateFuture(LibraryResult.ofItem(channelItem(st), null))
         }
 
@@ -311,11 +313,7 @@ class PlaybackService : MediaLibraryService() {
             if (id.startsWith(CH)) return carTune(id.removePrefix(CH))
             if (id.isEmpty()) {
                 val said = first.requestMetadata.searchQuery?.trim()?.lowercase().orEmpty()
-                val all = Keep.stations()
-                val hit = if (said.isEmpty()) null
-                    else all.firstOrNull { it.name.lowercase() == said }
-                        ?: all.firstOrNull { said.contains(it.name.lowercase()) || it.name.lowercase().contains(said) }
-                val pick = hit?.id ?: Prefs.lastStation.ifEmpty { all.firstOrNull()?.id.orEmpty() }
+                val pick = channelFor(said)
                 if (pick.isNotEmpty()) return carTune(pick)
             }
             // songs this service built itself (they carry their address): play as they are
@@ -323,11 +321,28 @@ class PlaybackService : MediaLibraryService() {
             return Futures.immediateFailedFuture(UnsupportedOperationException("not a 10FWD channel"))
         }
 
+        /** Search in the car. Either name finds a channel; the car is told how many, then asks for them. */
+        override fun onSearch(
+            session: MediaLibrarySession, browser: MediaSession.ControllerInfo, query: String, params: LibraryParams?,
+        ): ListenableFuture<LibraryResult<Void>> {
+            session.notifySearchResultChanged(browser, query, findChannels(query).size, params)
+            return Futures.immediateFuture(LibraryResult.ofVoid(params))
+        }
+
+        override fun onGetSearchResult(
+            session: MediaLibrarySession, browser: MediaSession.ControllerInfo, query: String,
+            page: Int, pageSize: Int, params: LibraryParams?,
+        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
+            val from = page.toLong() * pageSize
+            val hits = findChannels(query).drop(from.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()).take(pageSize)
+            return Futures.immediateFuture(LibraryResult.ofItemList(channelItems(hits), params))
+        }
+
         /** Play pressed in the car with nothing loaded: carry on with the last channel. */
         override fun onPlaybackResumption(
             mediaSession: MediaSession, controller: MediaSession.ControllerInfo,
         ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
-            val last = Prefs.lastStation.ifEmpty { Keep.stations().firstOrNull()?.id.orEmpty() }
+            val last = channelFor("")
             if (last.isEmpty()) return Futures.immediateFailedFuture(IllegalStateException("no channel yet"))
             return Futures.transform(
                 carTune(last),
@@ -335,6 +350,22 @@ class PlaybackService : MediaLibraryService() {
                 java.util.concurrent.Executor { it.run() },
             )
         }
+    }
+
+    /** The channel for words said out loud, by either name; the last one listened to when they name none. "" with no channels. */
+    internal fun channelFor(said: String): String {
+        val all = Keep.stations().shownFirst()
+        Names.match(said, all)?.let { return it.id }
+        val last = Prefs.lastStation
+        // one hidden on this phone does not come on by itself, unless there is nothing else
+        return if (last.isNotEmpty() && last !in Prefs.hidden) last else all.firstOrNull()?.id ?: last
+    }
+
+    internal fun findChannels(query: String): List<Station> = Names.search(query, Keep.stations().shownFirst(), Prefs.hidden)
+
+    /** A channel was hidden or brought back on this phone: the car's list follows. */
+    fun channelsChanged() {
+        main.post { session?.notifyChildrenChanged(ROOT, Keep.stations().shown().size, null) }
     }
 
     private fun channelItems(list: List<Station>): ImmutableList<MediaItem> =
@@ -346,7 +377,7 @@ class PlaybackService : MediaLibraryService() {
             .setMediaMetadata(
                 MediaMetadata.Builder()
                     .setTitle(st.name)
-                    .setSubtitle(st.description.take(80).ifEmpty { null })
+                    .setSubtitle(listOf(st.second, st.description.take(80)).filter { it.isNotEmpty() }.joinToString(" · ").ifEmpty { null })
                     .setIsBrowsable(false)
                     .setIsPlayable(true)
                     .setMediaType(MediaMetadata.MEDIA_TYPE_RADIO_STATION)
@@ -362,6 +393,7 @@ class PlaybackService : MediaLibraryService() {
     private fun carTune(stationId: String): ListenableFuture<MutableList<MediaItem>> {
         val f = SettableFuture.create<MutableList<MediaItem>>()
         cancelRetry()
+        clearLineup()
         liveStop()
         val st = Keep.stations().firstOrNull { it.id == stationId }
         val name = st?.name ?: stationId
@@ -443,6 +475,7 @@ class PlaybackService : MediaLibraryService() {
     // ---------------------------------------------------------------- the dial
     fun tune(station: Station) {
         cancelRetry()   // a dry channel's retry must not fire onto the channel you just moved to
+        clearLineup()
         if (station.live && Prefs.followLive) {
             liveDenied = null   // the list is fresh when a person taps it
             liveTune(station.id, station.name)
@@ -538,6 +571,7 @@ class PlaybackService : MediaLibraryService() {
      */
     fun playNow(song: Song, stationId: String?, stationName: String?) {
         cancelRetry()   // you have said what you want to hear; nothing pending gets to override it
+        clearLineup()
         if (!stationId.isNullOrEmpty()) {
             Radio.stationId = stationId
             Radio.stationName = stationName ?: stationId
@@ -554,6 +588,60 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
+    // ---------------------------------------------------------------- a list played through (Shuffle all)
+    // The rest of the list waits here, on the phone. Songs lined up by hand on the server still come first, and
+    // when the list runs out the radio carries on with the channel by itself.
+    private val lineup = java.util.concurrent.ConcurrentLinkedDeque<Song>()
+    private val fromLineup = ConcurrentHashMap<String, Song>()      // handed to the player from the list, maybe not heard yet
+
+    @Volatile private var listOrder: Map<String, Int> = emptyMap()
+    @Volatile private var lineTurn = 0      // goes up when the line is thrown away, so a song still being fetched knows
+
+    private fun clearLineup() {
+        lineTurn++
+        lineup.clear()
+        fromLineup.clear()
+    }
+
+    /** Songs of the list that were handed out but not heard go back to their own places in it. Main thread. */
+    private fun putBack(ids: List<String>) {
+        val back = ids.mapNotNull { fromLineup.remove(it) }
+        if (back.isEmpty()) return
+        val all = (back + lineup).sortedBy { listOrder[it.id] ?: Int.MAX_VALUE }
+        lineup.clear()
+        lineup.addAll(all)
+    }
+
+    /** Play these, in this order, starting now. */
+    fun playList(list: List<Song>, stationId: String?, stationName: String?) {
+        val first = list.firstOrNull() ?: return
+        playNow(first, stationId, stationName)
+        listOrder = list.withIndex().associate { (i, s) -> s.id to i }
+        lineup.addAll(list.drop(1))
+    }
+
+    /** The next song of the list being played, or null when the radio should choose. Background thread. */
+    private fun nextOfList(exclude: Collection<String>): Song? {
+        if (lineup.isEmpty()) return null
+        val up = Api.base != null || Api.resolve(true) != null
+        if (up) try {
+            if (Api.queueIds().isNotEmpty()) return null    // something was lined up by hand: the server hands that out first
+        } catch (e: Exception) {
+            // it cannot say; the list goes on
+        }
+        while (true) {
+            val song = lineup.poll() ?: return null
+            if (song.id in exclude) continue
+            if (Api.base == null && localUri(song) == null) continue      // no computer and not on the phone
+            fromLineup[song.id] = song
+            return song
+        }
+    }
+
+    /** The song's file on this phone, from the shelf or from a download. */
+    private fun localUri(song: Song): String? =
+        Keep.file(song)?.let { android.net.Uri.fromFile(it).toString() } ?: Downloads.uri(this, song.id)
+
     /**
      * Something new went into the line. Throw away the song the radio had loaded ahead and ask
      * again, so what was just lined up is genuinely the next thing heard rather than the one after.
@@ -561,6 +649,8 @@ class PlaybackService : MediaLibraryService() {
     fun requeue() {
         main.post {
             if (liveId != null) return@post     // a live channel keeps its own order
+            lineTurn++
+            putBack(((player.currentMediaItemIndex + 1).coerceAtLeast(0) until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId })
             dropAhead()
             prefetch()
         }
@@ -670,6 +760,21 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
+    /** Live was switched off for this channel from this phone: ask the computer now instead of at the next look. */
+    fun leftLive(stationId: String) {
+        main.post { if (liveId == stationId) liveKick() }
+    }
+
+    /** The heart was changed from a list: keep what is on the air in step. */
+    fun hearted(songId: String, liked: Boolean) {
+        songs[songId]?.let { songs[songId] = it.copy(liked = liked) }
+        Radio.song?.takeIf { it.id == songId }?.let {
+            Radio.song = it.copy(liked = liked)
+            Radio.liked = liked
+            Radio.changed()
+        }
+    }
+
     /** minutes: -1 stop after this song, 0 off, otherwise stop in that many minutes. */
     fun sleep(minutes: Int) {
         sleepRun?.let { main.removeCallbacks(it) }
@@ -741,6 +846,7 @@ class PlaybackService : MediaLibraryService() {
 
     private fun liveTune(id: String, name: String) {
         cancelRetry()
+        clearLineup()
         Radio.stationId = id
         Radio.stationName = name
         Radio.status = "Tuning to $name…"
@@ -1088,9 +1194,8 @@ class PlaybackService : MediaLibraryService() {
     private fun item(song: Song): MediaItem {
         songs[song.id] = song
         // a song on the shelf plays from the phone: no network, no data, and it works with the computer off
-        val kept = Keep.file(song)
         return MediaItem.Builder()
-            .setUri(if (kept != null) android.net.Uri.fromFile(kept).toString() else Api.mediaUrl(song))
+            .setUri(localUri(song) ?: Api.mediaUrl(song))
             .setMediaId(song.id)
             .setMediaMetadata(
                 MediaMetadata.Builder()
@@ -1172,20 +1277,29 @@ class PlaybackService : MediaLibraryService() {
         val stationId = Radio.stationId ?: return
         main.post {
             if (liveId != null) return@post     // the computer says what is next; see liveWarm
-            if (listedLive(stationId)) return@post  // a live channel with this phone's own song on (picked by hand, or it went live since): join at the end of it
+            if (lineup.isEmpty() && listedLive(stationId)) return@post  // a live channel with this phone's own song on (picked by hand, or it went live since): join at the end of it
             if (fetching) return@post
             // two ahead rather than one: each is already being pulled into the cache, so this is
             // how far out of signal the radio can go and still have something to play
             if (player.mediaItemCount - (player.currentMediaItemIndex + 1) >= 2) return@post
             fetching = true
+            val turn = lineTurn
             val exclude = lineIds()
             io.execute {
                 try {
-                    ensureBase()
-                    val song = Api.next(stationId, exclude)
+                    val song = nextOfList(exclude) ?: run {
+                        ensureBase()
+                        Api.next(stationId, exclude)
+                    }
                     if (song != null) {
                         val item = item(song)
                         main.post {
+                            if (turn != lineTurn && fromLineup.containsKey(song.id)) {
+                                // the line was thrown away while this one was on its way: back to its place, and ask again
+                                putBack(listOf(song.id))
+                                prefetch()
+                                return@post
+                            }
                             // Next may have been pressed while the server was asked; never line up a
                             // song that is already on or already waiting
                             if (song.id !in lineIds()) {
@@ -1218,7 +1332,7 @@ class PlaybackService : MediaLibraryService() {
             liveKick()
             return
         }
-        if (listedLive(stationId)) {
+        if (lineup.isEmpty() && listedLive(stationId)) {
             // back on a live channel after a song picked by hand: rejoin it where it is now
             liveTune(stationId, Radio.stationName)
             return
@@ -1227,8 +1341,10 @@ class PlaybackService : MediaLibraryService() {
         val line = lineIds()
         io.execute {
             try {
-                ensureBase()
-                val song = Api.next(stationId, line)
+                val song = nextOfList(line) ?: run {
+                    ensureBase()
+                    Api.next(stationId, line)
+                }
                 if (song == null) {
                     askForOne(stationId)
                     Radio.status = "Waiting for the next song to finish being made…"
@@ -1343,8 +1459,8 @@ class PlaybackService : MediaLibraryService() {
 
     private fun fail(e: Exception) {
         Radio.status = when (e) {
-            is Api.AuthNeeded -> "Sign in: open settings with the gear"
-            is Api.Unreachable -> "Cannot reach 10FWD — check the addresses in settings"
+            is Api.AuthNeeded -> "Sign in: More, then Settings"
+            is Api.Unreachable -> "Cannot reach 10FWD. Check the addresses in Settings"
             else -> e.message ?: "Something went wrong"
         }
         if (e !is Api.AuthNeeded) ErrorLog.note("radio", Radio.status, e)

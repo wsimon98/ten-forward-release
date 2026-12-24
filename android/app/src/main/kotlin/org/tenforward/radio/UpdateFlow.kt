@@ -26,13 +26,13 @@ object UpdateFlow {
                     onServer == null ->
                         say?.invoke("Could not ask — is 10FWD switched on?")
                             ?: Unit
-                    onServer.build > BuildConfig.VERSION_CODE -> {
-                        say?.invoke("${onServer.label()} is waiting.")
+                    Updater.standing(onServer.build) == Updater.Standing.NEWER -> {
+                        say?.invoke(Updater.verdict(onServer))
                         offer(a, onServer)
                     }
                     tellWhenCurrent ->
-                        say?.invoke("This is the newest app the computer has (${onServer.label()}).")
-                            ?: Toast.makeText(a, "Already the newest one", Toast.LENGTH_SHORT).show()
+                        say?.invoke(Updater.verdict(onServer))
+                            ?: Toast.makeText(a, Updater.verdict(onServer), Toast.LENGTH_LONG).show()
                     else -> Unit
                 }
             }
@@ -52,7 +52,7 @@ object UpdateFlow {
             .setTitle("A newer app is ready")
             .setMessage(
                 "10FWD on the computer is handing out ${info.label()}.\n" +
-                    "This one is ${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE}).\n\n" +
+                    "This one is ${Updater.mine()}.\n\n" +
                     "The app downloads it; Android asks you to confirm the install."
             )
             .setPositiveButton("Update") { _, _ -> start(a, info) }

@@ -180,6 +180,8 @@ def _channel_songs(db, station: dict[str, Any], n: int = EXAMPLES_PER_SONG) -> l
                 add(loved, s["lyrics"], s.get("style") or "")
     except Exception:
         LOG.warning("channel: could not read example songs for %s", station.get("id"), exc_info=True)
+    if llm.standin() == "on":
+        own = []                                       # Claude is only standing in here: the owner's own words stay in the house
     random.shuffle(own)
     # next to the owner's own words only a hearted song with sound verses; on a channel without any, its best few will do
     best = [v for weak, _, v in sorted(loved)[:6] if not own or weak == 0]

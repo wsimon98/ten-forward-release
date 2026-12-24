@@ -323,7 +323,7 @@ feature list when voices are off.
 `GET /app` redirects to it.
 
 `GET /api/app/version` (public) — `{available, version, build, size_mb, bytes, built, notes, url}`, read from
-`dist/app.json`, which `android\build.ps1` writes beside the APK. The app asks this when it opens and offers to update
+`dist/app.json`, which `android\build.ps1` (Linux: `android/build.sh`) writes beside the APK. The app asks this when it opens and offers to update
 itself when `build` is higher than its own `versionCode`; it downloads `url` and hands the file to Android's installer.
 `build` is 0 when there is no app.json, which the app reads as "nothing to say".
 

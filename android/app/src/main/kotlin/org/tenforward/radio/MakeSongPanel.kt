@@ -1,9 +1,6 @@
 package org.tenforward.radio
 
-import android.app.Activity
 import android.app.AlertDialog
-import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -27,28 +24,27 @@ import java.util.concurrent.Executors
  *
  * Every call runs on `io`; anything that comes back after the screen has gone is dropped (see alive()).
  */
-class MakeSongActivity : Activity() {
+class MakeSongPanel(private val a: MainActivity) {
+    val view: View = a.layoutInflater.inflate(R.layout.panel_make_song, null)
+
 
     companion object {
-        const val EXTRA_STATION = "station_id"
-        private const val OFFLINE = "Cannot reach 10FWD. Is the computer on? Check the addresses under the gear on the first screen."
-
-        fun open(ctx: Context, stationId: String? = null) {
-            val i = Intent(ctx, MakeSongActivity::class.java)
-            if (!stationId.isNullOrEmpty()) i.putExtra(EXTRA_STATION, stationId)
-            ctx.startActivity(i)
-        }
+        private const val OFFLINE = "Cannot reach 10FWD. Is the computer on? Check the addresses under More, Settings."
 
         /** Favorites only holds hearted songs: the server refuses to make one there (409). */
-        fun canMake(st: Station): Boolean = st.id != "favorites" && st.str("kind") != "favorites" && st.id != "all"
+        fun canMake(st: Station): Boolean = !st.favorites && st.id != "all"
     }
 
     private val io = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
 
     private lateinit var btnChannel: TextView
-    private lateinit var btnMine: TextView
-    private lateinit var btnWrite: TextView
+    private lateinit var btnKind: TextView
+    private lateinit var panelReal: View
+    private lateinit var panelSound: View
+    private lateinit var fReal: EditText
+    private lateinit var btnFind: TextView
+    private lateinit var realPick: TextView
     private lateinit var panelMine: View
     private lateinit var panelWrite: View
     private lateinit var fLyrics: EditText
@@ -73,7 +69,12 @@ class MakeSongActivity : Activity() {
     private var channels: List<Station> = emptyList()
     private var channel: Station? = null
     private var wantId: String = ""
-    private var mine = true                 // MY LYRICS, else WRITE THEM FOR ME
+    private enum class Kind(val label: String) {
+        ORIGINAL("Original, written new"), COVER("Full cover of a real song"), VERSES("Real chorus, new verses"), OWN("My own lyrics")
+    }
+    private var kind = Kind.ORIGINAL
+    private val mine: Boolean get() = kind == Kind.OWN
+    private var real: Api.RealSong? = null  // the song to cover, picked from a search
     private var singer: String? = null      // null = any
     private var assigned: String = ""       // the sound the channel gave, for USE AS-IS
     private var previewTitle: String = ""
@@ -81,47 +82,40 @@ class MakeSongActivity : Activity() {
     private var planTicket = 0              // only the newest sound plan may fill the box
     private var settingStyle = false
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        Prefs.init(this)
-        ErrorLog.init(this)
-        setContentView(R.layout.activity_make_song)
-        Screen.full(this)
+    init {
+        btnChannel = view.findViewById(R.id.btn_channel)
+        btnKind = view.findViewById(R.id.btn_kind)
+        panelReal = view.findViewById(R.id.panel_real)
+        panelSound = view.findViewById(R.id.panel_sound)
+        fReal = view.findViewById(R.id.f_real)
+        btnFind = view.findViewById(R.id.btn_find)
+        realPick = view.findViewById(R.id.real_pick)
+        panelMine = view.findViewById(R.id.panel_mine)
+        panelWrite = view.findViewById(R.id.panel_write)
+        fLyrics = view.findViewById(R.id.f_lyrics)
+        fTitle = view.findViewById(R.id.f_title)
+        fTopic = view.findViewById(R.id.f_topic)
+        btnPreview = view.findViewById(R.id.btn_preview)
+        fPreview = view.findViewById(R.id.f_preview)
+        btnDropPreview = view.findViewById(R.id.btn_drop_preview)
+        fStyle = view.findViewById(R.id.f_style)
+        styleHint = view.findViewById(R.id.style_hint)
+        btnReroll = view.findViewById(R.id.btn_reroll)
+        btnAsIs = view.findViewById(R.id.btn_asis)
+        btnAny = view.findViewById(R.id.btn_any)
+        btnMale = view.findViewById(R.id.btn_male)
+        btnFemale = view.findViewById(R.id.btn_female)
+        btnMake = view.findViewById(R.id.btn_make)
+        busy = view.findViewById(R.id.busy)
+        busyText = view.findViewById(R.id.busy_text)
+        msg = view.findViewById(R.id.msg)
+        done = view.findViewById(R.id.done)
 
-        btnChannel = findViewById(R.id.btn_channel)
-        btnMine = findViewById(R.id.btn_mine)
-        btnWrite = findViewById(R.id.btn_write)
-        panelMine = findViewById(R.id.panel_mine)
-        panelWrite = findViewById(R.id.panel_write)
-        fLyrics = findViewById(R.id.f_lyrics)
-        fTitle = findViewById(R.id.f_title)
-        fTopic = findViewById(R.id.f_topic)
-        btnPreview = findViewById(R.id.btn_preview)
-        fPreview = findViewById(R.id.f_preview)
-        btnDropPreview = findViewById(R.id.btn_drop_preview)
-        fStyle = findViewById(R.id.f_style)
-        styleHint = findViewById(R.id.style_hint)
-        btnReroll = findViewById(R.id.btn_reroll)
-        btnAsIs = findViewById(R.id.btn_asis)
-        btnAny = findViewById(R.id.btn_any)
-        btnMale = findViewById(R.id.btn_male)
-        btnFemale = findViewById(R.id.btn_female)
-        btnMake = findViewById(R.id.btn_make)
-        busy = findViewById(R.id.busy)
-        busyText = findViewById(R.id.busy_text)
-        msg = findViewById(R.id.msg)
-        done = findViewById(R.id.done)
+        wantId = Radio.stationId ?: Prefs.lastStation
 
-        wantId = savedInstanceState?.getString("channel") ?: intent.getStringExtra(EXTRA_STATION) ?: Radio.stationId ?: Prefs.lastStation
-        mine = savedInstanceState?.getBoolean("mine", true) ?: true
-        singer = savedInstanceState?.getString("singer")
-        assigned = savedInstanceState?.getString("assigned") ?: ""
-        previewTitle = savedInstanceState?.getString("preview_title") ?: ""
-
-        findViewById<View>(R.id.btn_close).setOnClickListener { finish() }
         btnChannel.setOnClickListener { pickChannel() }
-        btnMine.setOnClickListener { mine = true; drawMode() }
-        btnWrite.setOnClickListener { mine = false; drawMode() }
+        btnKind.setOnClickListener { pickKind() }
+        btnFind.setOnClickListener { findSong() }
         btnPreview.setOnClickListener { preview() }
         btnDropPreview.setOnClickListener {
             fPreview.setText("")
@@ -133,14 +127,14 @@ class MakeSongActivity : Activity() {
             if (assigned.isEmpty()) planSound()
             else {
                 setStyle(assigned)
-                Toast.makeText(this, "The channel's sound, as it gave it", Toast.LENGTH_SHORT).show()
+                Toast.makeText(a, "The channel's sound, as it gave it", Toast.LENGTH_SHORT).show()
             }
         }
         btnAny.setOnClickListener { pickSinger(null) }
         btnMale.setOnClickListener { pickSinger("male") }
         btnFemale.setOnClickListener { pickSinger("female") }
         btnMake.setOnClickListener { make() }
-        findViewById<View>(R.id.btn_see).setOnClickListener { QueueActivity.open(this) }
+        view.findViewById<View>(R.id.btn_see).setOnClickListener { QueueActivity.open(a) }
         fStyle.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
@@ -156,27 +150,53 @@ class MakeSongActivity : Activity() {
         loadChannels()
     }
 
-    override fun onSaveInstanceState(out: Bundle) {
-        super.onSaveInstanceState(out)
-        channel?.let { out.putString("channel", it.id) }
-        out.putBoolean("mine", mine)
-        singer?.let { out.putString("singer", it) }
-        out.putString("assigned", assigned)
-        out.putString("preview_title", previewTitle)
+    /** The channel list came in again. */
+    fun stations(list: List<Station>) = showChannels(list, planIfEmpty = channels.isEmpty())
+
+    /** Make a song for this channel: from press and hold on it. */
+    fun songFor(id: String) {
+        val st = channels.firstOrNull { it.id == id }
+        if (st == null) { wantId = id; channel = null; return }
+        if (st.id == channel?.id) return
+        channel = st
+        drawChannel()
+        planSound()
     }
 
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        Screen.keep(this, hasFocus)
+    fun save(out: Bundle) {
+        out.putString("song_channel", channel?.id ?: wantId)
+        out.putString("song_kind", kind.name)
+        singer?.let { out.putString("song_singer", it) }
+        out.putString("song_assigned", assigned)
+        out.putString("song_preview_title", previewTitle)
+        for ((k, f) in fields()) out.putString("song_$k", f.text.toString())
     }
 
-    override fun onDestroy() {
+    fun restore(b: Bundle) {
+        wantId = b.getString("song_channel") ?: wantId
+        channel = null
+        kind = Kind.values().firstOrNull { it.name == b.getString("song_kind") } ?: Kind.ORIGINAL
+        singer = b.getString("song_singer")
+        assigned = b.getString("song_assigned") ?: ""
+        previewTitle = b.getString("song_preview_title") ?: ""
+        settingStyle = true
+        for ((k, f) in fields()) b.getString("song_$k")?.let { f.setText(it) }
+        settingStyle = false
+        drawMode()
+        drawSinger()
+        drawPreview()
+        drawStyleHint()
+        showChannels(Keep.stations(), planIfEmpty = false)
+    }
+
+    private fun fields() = listOf("lyrics" to fLyrics, "title" to fTitle, "topic" to fTopic, "preview" to fPreview, "style" to fStyle, "real" to fReal)
+
+    fun close() {
         main.removeCallbacksAndMessages(null)
         io.shutdown()
-        super.onDestroy()
     }
 
-    private fun alive(): Boolean = !isFinishing && !isDestroyed
+    private fun alive(): Boolean = a.alive()
 
     private fun post(block: () -> Unit) {
         main.post { if (alive()) block() }
@@ -199,10 +219,12 @@ class MakeSongActivity : Activity() {
     }
 
     private fun showChannels(all: List<Station>, planIfEmpty: Boolean) {
-        val list = all.filter { canMake(it) }
+        val keep = channel?.id ?: wantId
+        val able = all.filter { canMake(it) }
+        val hidden = Prefs.hidden
+        val list = able.filter { it.id !in hidden || it.id == keep }.ifEmpty { able }
         if (list.isEmpty()) return
         channels = list
-        val keep = channel?.id ?: wantId
         val pick = list.firstOrNull { it.id == keep } ?: list.first()
         val changed = channel?.id != pick.id
         channel = pick
@@ -214,19 +236,19 @@ class MakeSongActivity : Activity() {
 
     private fun drawChannel() {
         val st = channel ?: return
-        btnChannel.text = st.name.uppercase()
-        btnChannel.setTextColor(Lcars.color(this, st.color))
+        btnChannel.text = st.name + if (st.second.isEmpty()) "" else " (${st.second})"
+        btnChannel.setTextColor(Lcars.color(a, st.color))
     }
 
     private fun pickChannel() {
         if (channels.isEmpty()) {
             loadChannels()
-            Toast.makeText(this, "Still asking for the channels", Toast.LENGTH_SHORT).show()
+            Toast.makeText(a, "Still asking for the channels", Toast.LENGTH_SHORT).show()
             return
         }
-        val names = channels.map { it.name }.toTypedArray()
+        val names = channels.map { it.name + if (it.second.isEmpty()) "" else " (${it.second})" }.toTypedArray()
         val at = channels.indexOfFirst { it.id == channel?.id }
-        AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+        AlertDialog.Builder(a, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle("Which channel?")
             .setSingleChoiceItems(names, at) { d, which ->
                 d.dismiss()
@@ -243,12 +265,60 @@ class MakeSongActivity : Activity() {
 
     // ------------------------------------------------------------------ words
     private fun drawMode() {
-        btnMine.alpha = if (mine) 1f else 0.45f
-        btnWrite.alpha = if (mine) 0.45f else 1f
-        btnMine.text = if (mine) "● MY LYRICS" else "MY LYRICS"
-        btnWrite.text = if (mine) "WRITE THEM FOR ME" else "● WRITE THEM FOR ME"
+        btnKind.text = kind.label
+        val covering = kind == Kind.COVER || kind == Kind.VERSES
         panelMine.visibility = if (mine) View.VISIBLE else View.GONE
-        panelWrite.visibility = if (mine) View.GONE else View.VISIBLE
+        panelWrite.visibility = if (kind == Kind.ORIGINAL) View.VISIBLE else View.GONE
+        panelReal.visibility = if (covering) View.VISIBLE else View.GONE
+        panelSound.visibility = if (covering) View.GONE else View.VISIBLE      // a cover is sung in one of the channel's own sounds
+        drawReal()
+    }
+
+    private fun drawReal() {
+        val r = real
+        realPick.text = if (r == null) "Look the song up, then pick it from the list." else "${r.track} by ${r.artist}" + (if (r.album.isNotEmpty()) "\n${r.album}" else "")
+        realPick.setTextColor(a.getColor(if (r == null) R.color.muted else R.color.orange))
+    }
+
+    private fun pickKind() {
+        AlertDialog.Builder(a, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle("Kind of song")
+            .setSingleChoiceItems(Kind.values().map { it.label }.toTypedArray(), kind.ordinal) { d, which ->
+                d.dismiss()
+                kind = Kind.values()[which]
+                msg.text = ""
+                drawMode()
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun findSong() {
+        val q = fReal.text.toString().trim()
+        if (q.length < 2) { msg.text = "Type the song or the artist first."; return }
+        if (working) return
+        a.hideKeyboard()
+        setBusy("Looking it up…")
+        io.execute {
+            try {
+                if (Api.base == null && Api.resolve(true) == null) throw Api.Unreachable()
+                val found = Api.findRealSongs(q)
+                post {
+                    setBusy(null)
+                    if (found.isEmpty()) { msg.text = "Nothing found for \"$q\"."; return@post }
+                    AlertDialog.Builder(a, android.R.style.Theme_Material_Dialog_Alert)
+                        .setTitle("Which one?")
+                        .setItems(found.map { "${it.track}\n${it.artist}" + (if (it.album.isNotEmpty()) " · ${it.album}" else "") }.toTypedArray()) { _, which ->
+                            real = found[which]
+                            drawReal()
+                        }
+                        .setNegativeButton("Cancel", null)
+                        .show()
+                }
+            } catch (e: Exception) {
+                post { setBusy(null); msg.text = why(e) }
+            }
+        }
     }
 
     private fun drawPreview() {
@@ -279,7 +349,7 @@ class MakeSongActivity : Activity() {
                         previewTitle = j.optString("title")
                         msg.text = (if (previewTitle.isNotEmpty()) "\"$previewTitle\" — " else "") +
                             (if (j.optBoolean("locked")) "this channel only sings its locked lyrics, put together a new way. " else "") +
-                            "Change anything you like, then MAKE IT."
+                            "Change anything you like, then MAKE THE SONG."
                         if (sound.isEmpty()) setStyle(j.optString("style"), assignedToo = true)
                     }
                     drawPreview()
@@ -354,12 +424,14 @@ class MakeSongActivity : Activity() {
     private fun make() {
         val st = channel ?: return noChannel()
         if (working) return
+        a.hideKeyboard()
+        if (kind == Kind.COVER || kind == Kind.VERSES) return makeCover(st)
         val body = JSONObject()
         val writing: Boolean
         if (mine) {
             val words = fLyrics.text.toString().trim()
             if (words.isEmpty()) {
-                msg.text = "Type or paste your lyrics first, or switch to WRITE THEM FOR ME."
+                msg.text = "Type or paste your lyrics first, or pick another kind of song."
                 fLyrics.requestFocus()
                 return
             }
@@ -391,7 +463,28 @@ class MakeSongActivity : Activity() {
                     setBusy(null)
                     msg.text = ""
                     showDone(st, j)
-                    Toast.makeText(this, "Queued on ${st.name}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(a, "Queued on ${st.name}", Toast.LENGTH_LONG).show()
+                }
+            } catch (e: Exception) {
+                post { setBusy(null); msg.text = why(e) }
+            }
+        }
+    }
+
+    private fun makeCover(st: Station) {
+        val r = real
+        if (r == null) { msg.text = "Look the song up first."; return }
+        val verses = kind == Kind.VERSES
+        done.visibility = View.GONE
+        setBusy(if (verses) "The writer is putting new verses around that chorus. A few minutes; leave the screen on." else "Sending it to the line…")
+        io.execute {
+            try {
+                if (Api.base == null && Api.resolve(true) == null) throw Api.Unreachable()
+                val j = Api.coverSong(st.id, r.id, verses)
+                post {
+                    setBusy(null)
+                    if (j.optString("title").isEmpty()) j.put("title", r.track)
+                    showDone(st, j)
                 }
             } catch (e: Exception) {
                 post { setBusy(null); msg.text = why(e) }
@@ -402,12 +495,12 @@ class MakeSongActivity : Activity() {
     private fun showDone(st: Station, j: JSONObject) {
         val title = j.optString("title").ifEmpty { "Your song" }
         val ahead = j.optJSONArray("jobs")?.length() ?: 1
-        findViewById<TextView>(R.id.done_head).text = if (ahead > 1) "QUEUED · $ahead SONGS" else "QUEUED"
-        findViewById<TextView>(R.id.done_title).text = title
-        findViewById<TextView>(R.id.done_sub).text =
-            "On ${st.name}. It is made next (a few minutes) and then plays on that channel.\nSound: " + j.optString("style")
+        view.findViewById<TextView>(R.id.done_head).text = if (ahead > 1) "QUEUED · $ahead SONGS" else "QUEUED"
+        view.findViewById<TextView>(R.id.done_title).text = title
+        view.findViewById<TextView>(R.id.done_sub).text =
+            "On ${st.name}. It is made next (a few minutes) and then plays on that channel." + j.optString("style").let { if (it.isEmpty()) "" else "\nSound: $it" }
         done.visibility = View.VISIBLE
-        val scroll = findViewById<android.widget.ScrollView>(R.id.scroll)
+        val scroll = view as android.widget.ScrollView
         scroll.post { scroll.smoothScrollTo(0, done.bottom) }
     }
 
@@ -416,7 +509,7 @@ class MakeSongActivity : Activity() {
         working = text != null
         busy.visibility = if (working) View.VISIBLE else View.GONE
         busyText.text = text ?: ""
-        for (b in listOf(btnMake, btnPreview, btnChannel, btnMine, btnWrite)) b.isEnabled = !working
+        for (b in listOf(btnMake, btnPreview, btnChannel, btnKind, btnFind)) b.isEnabled = !working
         btnMake.alpha = if (working) 0.4f else 1f
         btnPreview.alpha = if (working) 0.4f else 1f
         if (working) msg.text = ""
@@ -428,7 +521,7 @@ class MakeSongActivity : Activity() {
 
     private fun why(e: Exception): String = when (e) {
         is Api.Unreachable -> OFFLINE
-        is Api.AuthNeeded -> "Sign in first: open the gear on the first screen."
+        is Api.AuthNeeded -> "Sign in first: More, then Settings."
         is Api.TimedOut -> "10FWD took too long to answer. It may still finish: look in the LINE in a few minutes before trying again."
         else -> e.message?.takeIf { it.isNotBlank() } ?: "Something went wrong."
     }

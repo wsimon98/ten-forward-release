@@ -124,6 +124,7 @@ class DB:
         for col, ddl in (("topic", "TEXT"), ("theme", "TEXT"), ("singer", "TEXT"), ("banned", "INTEGER DEFAULT 0"), ("lyrics_hash", "TEXT"), ("saved_path", "TEXT"), ("liked_at", "REAL"),
                          ("album", "TEXT"), ("origin_path", "TEXT"), ("origin_hash", "TEXT"), ("cover_of", "TEXT"),
                          ("skips", "INTEGER DEFAULT 0"), ("last_skip", "REAL"),
+                         ("written_by", "TEXT"),  # which brain wrote the words: local, sonnet, sonnet-standin (radio._signed)
                          ("blend_side", "TEXT")):  # 1.13: on a mash channel, whose rulebook wrote this song
             if col not in cols:
                 self._conn.execute(f"ALTER TABLE songs ADD COLUMN {col} {ddl}")

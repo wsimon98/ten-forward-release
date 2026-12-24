@@ -63,6 +63,9 @@ KEEP_ALIVE = os.environ.get("TF_LLM_KEEP_ALIVE", "10m")  # shares the graphics c
 # Optional second brain on another box; empty by default because everything for this app stays on this computer.
 FALLBACK_URL = os.environ.get("TF_LLM_FALLBACK_URL", "")
 FALLBACK_MODEL = os.environ.get("TF_LLM_FALLBACK_MODEL", "")
+# A gateway in front of the model may route by caller; this names the app to it.
+HEADERS = {"Content-Type": "application/json", "X-Fleet-App": "ten-forward"}
+BUSY_POLL_S, BUSY_WAIT_S = 10, 300   # a song in progress waits this long for a card to come free
 _last_ok = 0.0
 _primary_down_until = 0.0  # set when both probes on the primary fail; _chat skips the primary until then
 
@@ -348,6 +351,23 @@ def _short_title(title: str) -> str:
     return " ".join(words)
 
 
+def _ask(req, timeout: float, wait: float = 0) -> dict[str, Any]:
+    """Send one request. 503 means the model is off its card for a render, not broken: ask again every few seconds for up to
+    `wait` seconds instead of losing the song. Anything else fails at once, as before."""
+    end, told = time.time() + wait, False
+    while True:
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            if e.code != 503 or time.time() + BUSY_POLL_S > end:
+                raise
+            if not told:
+                told = True
+                LOG.info("LLM: the model is off its card for a render; waiting up to %ds for it", int(wait))
+            time.sleep(BUSY_POLL_S)
+
+
 def _fallback_base() -> str:
     # the same /v1 trap the primary avoids: Ollama's native API is one level above the OpenAI-compatible root
     return re.sub(r"/v1/?$", "", (FALLBACK_URL or "").rstrip("/"))
@@ -405,20 +425,30 @@ _REFUSAL = re.compile(r"^\W*(?:i['\u2019]?m sorry,? |sorry,? )?(?:but )?(i (can[
                       r"(help (you )?(with|write|create)|write|create|generate|assist|provide|produce|fulfill|comply|engage))", re.I)
 
 
+class LocalWriterDown(RuntimeError):
+    """The local model could not write within the wait: its cards are taken, or it is not answering."""
+
+
 def writer_model_of(station: dict[str, Any] | None) -> str:
     m = str((station or {}).get("writer_model") or "").strip().lower()
     return m if m in WRITER_MODELS else "local"
 
 
 @contextmanager
-def writing_for(station: dict[str, Any] | None):
-    """Everything _chat writes inside this block uses the channel's writer model. The first failure sends the rest of the song local."""
-    before = getattr(_BRAIN, "model", "local"), getattr(_BRAIN, "sid", "")
-    _BRAIN.model, _BRAIN.sid = writer_model_of(station), (station or {}).get("id") or ""
+def writing_for(station: dict[str, Any] | None, model: str = "", standin: str = ""):
+    """Everything _chat writes inside this block uses the channel's writer model. The first failure sends the rest of the song local.
+    `model` = another writer for this one song. `standin` is what radio.plan_song_for_station knows about Claude standing in for the
+    local model: "offer" (it may, so a local model that is down raises LocalWriterDown instead of settling), "on" (it is), ""."""
+    before = getattr(_BRAIN, "model", "local"), getattr(_BRAIN, "sid", ""), getattr(_BRAIN, "standin", "")
+    _BRAIN.model, _BRAIN.sid, _BRAIN.standin = model or writer_model_of(station), (station or {}).get("id") or "", standin
     try:
         yield
     finally:
-        _BRAIN.model, _BRAIN.sid = before
+        _BRAIN.model, _BRAIN.sid, _BRAIN.standin = before
+
+
+def standin() -> str:
+    return getattr(_BRAIN, "standin", "")
 
 
 def current_model() -> str:
@@ -470,7 +500,13 @@ def _chat(messages: list[dict[str, str]], max_tokens: int = 1200, temperature: f
     """One question to the brain that writes this song: Claude when the channel asks for it (and it answers), else the local model."""
     if current_model() == "sonnet" and not model:
         try:
-            return _claude(messages, 130)
+            try:
+                return _claude(messages, 130)
+            except Exception as e:
+                if standin() != "on" or not bridge_ok():
+                    raise
+                LOG.warning("LLM: Claude, standing in for %s, did not answer (%s); asking once more", getattr(_BRAIN, "sid", "") or "a song", e)
+                return _claude(messages, 130)        # nobody is behind it: the local model is why it was asked
         except Exception as e:
             LOG.warning("LLM: Claude did not write for %s (%s); the local model writes the rest of this song", getattr(_BRAIN, "sid", "") or "a song", e)
             _BRAIN.model = "local"
@@ -511,24 +547,24 @@ def _is_llama_server(base: str) -> bool:
     return yes
 
 
-def _post_llama(base: str, body: dict[str, Any], timeout: float) -> dict[str, Any]:
+def _post_llama(base: str, body: dict[str, Any], timeout: float, wait: float = 0) -> dict[str, Any]:
     """The same request to llama-server's own address, in the shape /api/chat answers. Only there can its thinking be switched off:
     through /api/chat a full lyric prompt set it reasoning until the tokens or the time ran out (measured 2026-12-24: the same three
     prompts came back as lyrics here, and as a timeout or pages of reasoning there)."""
     o = body.get("options") or {}
     v1 = {"model": body["model"], "messages": body["messages"], "max_tokens": o.get("num_predict", 1200), "temperature": o.get("temperature", 0.9),
           "chat_template_kwargs": {"enable_thinking": False}}
-    req = urllib.request.Request(base + "/v1/chat/completions", data=json.dumps(v1).encode(), headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        c = (json.loads(r.read()).get("choices") or [{}])[0]
+    req = urllib.request.Request(base + "/v1/chat/completions", data=json.dumps(v1).encode(), headers=HEADERS, method="POST")
+    c = (_ask(req, timeout, wait).get("choices") or [{}])[0]
     return {"message": c.get("message") or {}, "done_reason": c.get("finish_reason")}
 
 
 def _chat_locked(models, messages, max_tokens, temperature, timeout) -> str:
     global _last_ok
     last_err: Exception | None = None
+    wait = BUSY_WAIT_S if (timeout or TIMEOUT) >= 60 else 0     # a song waits for a render to end; the small checks around it do not
     targets = [(_native_base(), m) for m in models]
-    if time.time() < _primary_down_until and FALLBACK_URL and FALLBACK_MODEL:
+    if time.time() < _primary_down_until and _fallback_resident() is not None:     # no working fallback: ask the primary anyway
         LOG.info("LLM: primary brain in cooldown for %ds more; using the fallback directly", int(_primary_down_until - time.time()))
         targets = []
     if FALLBACK_URL and FALLBACK_MODEL:
@@ -551,13 +587,12 @@ def _chat_locked(models, messages, max_tokens, temperature, timeout) -> str:
                         last_err, m, base, opts.get("num_ctx", "its own"))
         if "gpt-oss" in m.lower():
             body["think"] = "low"
-        req = urllib.request.Request(base + "/api/chat", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, method="POST")
+        req = urllib.request.Request(base + "/api/chat", data=json.dumps(body).encode(), headers=HEADERS, method="POST")
         try:
             if base == _native_base() and _is_llama_server(base):
-                data = _post_llama(base, body, timeout or TIMEOUT)
+                data = _post_llama(base, body, timeout or TIMEOUT, wait)
             else:
-                with urllib.request.urlopen(req, timeout=timeout or TIMEOUT) as r:
-                    data = json.loads(r.read())
+                data = _ask(req, timeout or TIMEOUT, wait)
             msg = data.get("message", {})
             content = (msg.get("content") or "").strip()
             if content:
@@ -567,7 +602,7 @@ def _chat_locked(models, messages, max_tokens, temperature, timeout) -> str:
                 # gpt-oss spent the whole budget thinking: try once more with room to answer
                 LOG.warning("LLM %s ran out of tokens while thinking (budget %d); retrying with %d", m, max_tokens, max_tokens * 3)
                 body["options"]["num_predict"] = max_tokens * 3
-                req = urllib.request.Request(base + "/api/chat", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, method="POST")
+                req = urllib.request.Request(base + "/api/chat", data=json.dumps(body).encode(), headers=HEADERS, method="POST")
                 with urllib.request.urlopen(req, timeout=(timeout or TIMEOUT) * 2) as r:
                     data = json.loads(r.read())
                 content = ((data.get("message") or {}).get("content") or "").strip()
@@ -578,7 +613,7 @@ def _chat_locked(models, messages, max_tokens, temperature, timeout) -> str:
         except Exception as e:  # try next model
             last_err = e
             LOG.warning("LLM %s failed: %s", m, e)
-    raise RuntimeError(f"all LLM models failed: {last_err}")
+    raise LocalWriterDown(f"all LLM models failed: {last_err}")
 
 
 def _strip_thinking(text: str) -> str:
@@ -1586,10 +1621,9 @@ def quick_ok(timeout: int = 15, cold_timeout: int = 150) -> bool:
         if time.time() - _last_ok < 180:
             return True
         for attempt, t in enumerate((timeout, cold_timeout)):
-            req = urllib.request.Request(_native_base() + "/api/generate", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, method="POST")
+            req = urllib.request.Request(_native_base() + "/api/generate", data=json.dumps(body).encode(), headers=HEADERS, method="POST")
             try:
-                with urllib.request.urlopen(req, timeout=t) as r:
-                    ok = bool(json.loads(r.read()).get("done"))
+                ok = bool(_ask(req, t, t if attempt else 0).get("done"))
                 if ok:
                     _last_ok = time.time()
                     return True
@@ -1598,9 +1632,10 @@ def quick_ok(timeout: int = 15, cold_timeout: int = 150) -> bool:
                     LOG.warning("LLM quick check slow (%s); the model is probably cold, waiting up to %ds for it to load", e, cold_timeout)
                 else:
                     LOG.warning("LLM quick check failed: %s", e)
-        _primary_down_until = time.time() + 600
-        LOG.warning("LLM: primary brain marked down for 10 min; songs will use the fallback brain")
-        return _fallback_ok(cold_timeout)
+        other = _fallback_ok(cold_timeout)
+        _primary_down_until = time.time() + (600 if other else 60)     # nobody to take over: look again in a minute
+        LOG.warning("LLM: primary brain marked down for %s", "10 min; songs will use the fallback brain" if other else "1 min; there is no other brain")
+        return other
 
 
 def _fallback_ok(timeout: int) -> bool:
@@ -1620,7 +1655,7 @@ def _fallback_ok(timeout: int) -> bool:
 def unload_model() -> bool:
     """Ask Ollama to drop the lyric model from VRAM now (power OFF, or before a tight render)."""
     body = {"model": MODELS[0], "keep_alive": 0}
-    req = urllib.request.Request(_native_base() + "/api/generate", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, method="POST")
+    req = urllib.request.Request(_native_base() + "/api/generate", data=json.dumps(body).encode(), headers=HEADERS, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=20):
             return True

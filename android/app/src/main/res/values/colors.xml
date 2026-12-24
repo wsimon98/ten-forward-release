@@ -2,20 +2,37 @@
 <resources>
     <!-- LCARS, the same palette as the web page -->
     <color name="bg">#FF000000</color>
-    <color name="panel">#FF12100D</color>
-    <color name="panel2">#FF1A1712</color>
-    <color name="ink">#FFFFD9A0</color>
-    <color name="muted">#FF9A8F7D</color>
-    <color name="dim">#FF665F52</color>
-    <color name="orange">#FFFF9C00</color>
+    <color name="panel">#FF141414</color>
+    <color name="panel2">#FF1C1C1C</color>
+    <color name="ink">#FFF2E6D0</color>
+    <color name="muted">#FFC9BDA8</color>
+    <color name="dim">#FF9A8F7D</color>
+    <color name="orange">#FFFF9900</color>
     <color name="peach">#FFFFCC99</color>
     <color name="gold">#FFFFCC66</color>
-    <color name="lav">#FF9999CC</color>
-    <color name="blue">#FF99CCFF</color>
+    <color name="lav">#FFCC99CC</color>
+    <color name="blue">#FF9999FF</color>
     <color name="teal">#FF66CCCC</color>
-    <color name="green">#FF66CC66</color>
-    <color name="salmon">#FFCC6666</color>
-    <color name="pink">#FFCC6699</color>
-    <color name="red">#FFCC4444</color>
+    <color name="green">#FF88CC88</color>
+    <color name="salmon">#FFFF8A8A</color>
+    <color name="pink">#FFE08AB0</color>
+    <color name="red">#FFCC6666</color>
     <color name="icon_bg">#FF000000</color>
+    <!-- the rest of the channel colours the server names; all of them carry black text -->
+    <color name="yellow">#FFFFDD55</color>
+    <color name="purple">#FFB58AE0</color>
+    <color name="amber">#FFFFB347</color>
+    <color name="white">#FFF2E6D0</color>
+    <color name="ivory">#FFE8DCC0</color>
+    <color name="black">#FF8E8E8E</color>
+    <color name="grey">#FFB0B0B8</color>
+    <color name="gray">#FFB0B0B8</color>
+    <color name="silver">#FFC8D0D8</color>
+    <color name="navy">#FF6F8FD0</color>
+    <color name="indigo">#FF8A84E8</color>
+    <color name="brown">#FFC08A5A</color>
+    <color name="copper">#FFD98850</color>
+    <color name="lavender">#FFCC99CC</color>
+    <color name="panel3">#FF2A2A2A</color>
+    <color name="on_air">#FF2B2416</color>
 </resources>

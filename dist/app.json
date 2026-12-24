@@ -1,7 +1,7 @@
 {
-    "version": "1.11.1",
-    "build": 30,
-    "size_mb": 5.2,
-    "built": 1797796130,
-    "notes": "New: Favorites can be a live channel, and its Live switch is in its editor (hold Favorites). From 1.11.0: the LIVE mark by the song title. Tap it to stop following the live channel on this phone and just play: pause carries on, you can wind back and go to the previous song, and Next is your own. Tap it again to rejoin the channel where it is. The phone remembers it. From 1.10: a new channel made on the phone starts Live, live channels play in step everywhere, and 10FWD shows up in Android Auto (not tried in a car yet)"
+    "version": "2.0.2",
+    "build": 42,
+    "size_mb": 5.29,
+    "built": 1798089147,
+    "notes": "The new look: five tabs, a player bar on every screen, a page for each channel, and the mix of covers and originals. Press and hold a channel to hide it from this phone. Say either name of a channel in the car. Settings now names this phone's own version first, and only offers an app that is really newer."
 }

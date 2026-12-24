@@ -4,10 +4,12 @@ plugins {
 }
 
 // keystore.properties is generated once by tools\make_keystore.ps1 and is not in git.
+// A second checkout can sign with the key where it already is: -PtfKeystoreDir=/path/to/android (nothing is copied).
 def ks = new Properties()
-def ksFile = rootProject.file('keystore.properties')
+def ksDir = file(findProperty('tfKeystoreDir') ?: rootProject.projectDir)
+def ksFile = new File(ksDir, 'keystore.properties')
 if (ksFile.exists()) ks.load(new FileInputStream(ksFile))
-def haveKeystore = ks['storeFile'] != null && rootProject.file(ks['storeFile']).exists()
+def haveKeystore = ks['storeFile'] != null && new File(ksDir, ks['storeFile']).exists()
 
 android {
     namespace 'org.tenforward.radio'
@@ -17,14 +19,14 @@ android {
         applicationId 'org.tenforward.radio'
         minSdk 26
         targetSdk 35
-        versionCode 30
-        versionName '1.11.1'
+        versionCode 42
+        versionName '2.0.2'
     }
 
     signingConfigs {
         release {
             if (haveKeystore) {
-                storeFile rootProject.file(ks['storeFile'])
+                storeFile new File(ksDir, ks['storeFile'])
                 storePassword ks['storePassword']
                 keyAlias ks['keyAlias']
                 keyPassword ks['keyPassword']
@@ -48,8 +50,21 @@ android {
     }
     kotlinOptions { jvmTarget = '17' }
     buildFeatures { buildConfig true }
-    sourceSets { main { java.srcDirs += 'src/main/kotlin' } }
+    sourceSets {
+        main { java.srcDirs += 'src/main/kotlin' }
+        test { java.srcDirs += 'src/test/kotlin' }
+    }
     lint { abortOnError false }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all {
+                maxParallelForks = 3        // workers wait for each other while they start, so more of them is slower
+                maxHeapSize = '1500m'
+                jvmArgs '-XX:+UseSerialGC', '-XX:TieredStopAtLevel=1'     // short lives: quick to start, and they do not fight over the processor
+            }
+        }
+    }
 }
 
 dependencies {
@@ -58,4 +73,8 @@ dependencies {
     implementation 'androidx.media3:media3-exoplayer:1.4.1'
     implementation 'androidx.media3:media3-session:1.4.1'
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+    testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
 }

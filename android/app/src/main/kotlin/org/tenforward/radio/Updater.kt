@@ -21,6 +21,25 @@ object Updater {
         fun label(): String = "$version (build $build)" + if (sizeMb > 0) " · ${sizeMb} MB" else ""
     }
 
+    /** How the app on the computer stands to this one. Only build numbers decide it, never the version text. */
+    enum class Standing { NEWER, SAME, OLDER }
+
+    fun standing(onServer: Int, mine: Int = BuildConfig.VERSION_CODE): Standing = when {
+        onServer > mine -> Standing.NEWER
+        onServer < mine -> Standing.OLDER
+        else -> Standing.SAME
+    }
+
+    /** This app, as installed. */
+    fun mine(): String = "${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})"
+
+    /** The answer in Settings. Always names this app first, so the computer's version is never taken for it. */
+    fun verdict(info: Info): String = "This app is ${mine()}. " + when (standing(info.build)) {
+        Standing.NEWER -> "${info.label()} is waiting."
+        Standing.SAME -> "That is the newest one."
+        Standing.OLDER -> "The computer only has the older ${info.version} (build ${info.build}), so there is nothing to install."
+    }
+
     private val client = OkHttpClient.Builder()
         .connectTimeout(8, TimeUnit.SECONDS)
         .readTimeout(120, TimeUnit.SECONDS)
@@ -48,7 +67,7 @@ object Updater {
     /** The newer app, or null when we are already running it (or the person said no to this build). */
     fun newer(): Info? {
         val info = onServer() ?: return null
-        if (info.build <= BuildConfig.VERSION_CODE) return null
+        if (standing(info.build) != Standing.NEWER) return null
         if (info.build == Prefs.skipBuild) return null
         return info
     }

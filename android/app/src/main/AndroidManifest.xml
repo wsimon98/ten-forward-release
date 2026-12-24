@@ -27,19 +27,33 @@
 
         <activity
             android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:exported="true"
-            android:launchMode="singleTop">
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- "play black channel on 10FWD" said to the phone; in the car the player service answers the same words -->
+            <intent-filter>
+                <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
+
+        <activity
+            android:name=".CarActivity"
+            android:exported="false"
+            android:label="Car mode"
+            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".SettingsActivity"
             android:exported="false"
             android:label="10FWD settings"
-            android:parentActivityName=".MainActivity" />
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".StationEditActivity"
@@ -53,28 +67,6 @@
             android:exported="false"
             android:label="Up next"
             android:parentActivityName=".MainActivity" />
-
-        <activity
-            android:name=".SongsActivity"
-            android:exported="false"
-            android:label="Songs"
-            android:parentActivityName=".MainActivity" />
-
-        <activity
-            android:name=".HumActivity"
-            android:exported="false"
-            android:label="Hum a request"
-            android:parentActivityName=".MainActivity" />
-
-        <!-- Make a song (app 1.8.0): kept through a turn of the phone, so a song being written is not lost -->
-        <activity
-            android:name=".MakeSongActivity"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
-            android:exported="false"
-            android:label="Make a song"
-            android:parentActivityName=".MainActivity"
-            android:windowSoftInputMode="adjustResize" />
-
         <activity
             android:name=".ProblemsActivity"
             android:exported="false"

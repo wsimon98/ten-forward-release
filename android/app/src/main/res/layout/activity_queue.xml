@@ -27,7 +27,7 @@
             android:text="UP NEXT"
             android:textColor="@color/peach"
             android:textSize="20sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/antonio_semi" />
 
         <TextView
             android:id="@+id/btn_close"
@@ -38,7 +38,7 @@
             android:text="✕"
             android:textColor="@color/salmon"
             android:textSize="20sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/antonio_semi" />
     </LinearLayout>
 
     <TextView
@@ -60,7 +60,7 @@
         android:text="BEING MADE FOR YOU"
         android:textColor="@color/lav"
         android:textSize="12sp"
-        android:textStyle="bold"
+        android:fontFamily="@font/antonio_semi"
         android:visibility="gone" />
 
     <LinearLayout

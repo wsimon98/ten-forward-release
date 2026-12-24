@@ -64,6 +64,16 @@ object Prefs {
         sp.edit().putStringSet("said_ready", keep).apply()
     }
 
+    /** Songs saved to the phone's Music folder from here: [{song, uri}] (Downloads). */
+    var downloadsJson: String
+        get() = get("downloads_json")
+        set(v) = put("downloads_json", v)
+
+    /** Songs known to have been asked for by hand (Library, Songs I made). */
+    var askedFor: Set<String>
+        get() = sp.getStringSet("asked_for", emptySet()) ?: emptySet()
+        set(v) = sp.edit().putStringSet("asked_for", HashSet(v)).apply()
+
     /** Tells this phone from another listener on a live channel. The computer only counts them. */
     /**
      * This phone's own switch (the LIVE mark by the title, app 1.11.0). On: a live channel plays in step with
@@ -83,6 +93,12 @@ object Prefs {
             }
             return v
         }
+
+    /** Channels hidden on this phone. Only this phone knows: the server's own switch takes a channel off everywhere
+     *  and stops it making songs, which is not what hiding means here. */
+    var hidden: Set<String>
+        get() = sp.getStringSet("hidden_channels", emptySet())?.toSet() ?: emptySet()
+        set(v) = sp.edit().putStringSet("hidden_channels", HashSet(v)).apply()
 
     /** A build the person said no to; the app stops asking about that one. */
     var skipBuild: Int

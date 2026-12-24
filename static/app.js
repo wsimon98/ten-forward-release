@@ -762,7 +762,7 @@
   }
 
   function songRow(s, cls = "") {
-    const tags = [coverTag(s), s.station_id ? `<span class="tag st">${esc(s.station_id)}</span>` : "", s.voice_id ? `<span class="tag v">voice</span>` : "", s.liked ? `<span class="tag lk">♥</span>` : "", s.source === "revoice" ? `<span class="tag">revoice</span>` : "", (s.tags || []).includes("clipped") ? `<span class="tag exp" title="YuE2 hit the duration cap before its ending; the last seconds are faded">clipped</span>` : "", !s.liked && s.expires_at ? `<span class="tag exp">${esc(keepLabel(s))}</span>` : ""].join("");
+    const tags = [coverTag(s), String(s.written_by || "").startsWith("sonnet") ? `<span class="tag" title="${esc(writerLine(s))}">Claude</span>` : "", s.station_id ? `<span class="tag st">${esc(s.station_id)}</span>` : "", s.voice_id ? `<span class="tag v">voice</span>` : "", s.liked ? `<span class="tag lk">♥</span>` : "", s.source === "revoice" ? `<span class="tag">revoice</span>` : "", (s.tags || []).includes("clipped") ? `<span class="tag exp" title="YuE2 hit the duration cap before its ending; the last seconds are faded">clipped</span>` : "", !s.liked && s.expires_at ? `<span class="tag exp">${esc(keepLabel(s))}</span>` : ""].join("");
     return `<div class="song ${cls} ${state.playing && state.playing.id === s.id ? "playing" : ""}" data-id="${s.id}">
       <button class="play" data-play="${s.id}">${state.playing && state.playing.id === s.id && !$("#audio").paused ? "❚❚" : "▶"}</button>
       <div><div class="t">${esc(s.title)}</div><div class="s">${esc(s.style)}</div><div class="tags">${tags}</div></div>
@@ -1455,9 +1455,10 @@
       if (r.power === false) toast("Power is OFF: the radio plays what exists, nothing new is being made", true);
     } catch (e) { toast(e.message, true); }
   }
+  function writerLine(s) { return { local: "words by the local writer", sonnet: "words by Claude Sonnet", "sonnet-standin": "words by Claude Sonnet, standing in for the local writer" }[s.written_by] || ""; }
   function renderNow(s) {
     const st = state.stations.find((x) => x.id === s.station_id);
-    const meta = [keepLabel(s), s.theme ? "theme: " + (state.themes.find((t) => t.id === s.theme) || {}).name || s.theme : "", s.singer ? s.singer + " singer" : "", s.topic && s.topic !== "from lyrics folder" && s.topic !== "instrumental" ? String(s.topic).slice(0, 140) : ""].filter(Boolean).join(" · ");
+    const meta = [keepLabel(s), s.theme ? "theme: " + (state.themes.find((t) => t.id === s.theme) || {}).name || s.theme : "", s.singer ? s.singer + " singer" : "", writerLine(s), s.topic && s.topic !== "from lyrics folder" && s.topic !== "instrumental" ? String(s.topic).slice(0, 140) : ""].filter(Boolean).join(" · ");
     $("#now").innerHTML = `<div class="nt">${esc(s.title)}${coverTag(s)}</div><div class="ns">${esc(s.style)}</div>${coverOf(s) ? `<div class="nowcover">${esc(coverLine(s))}</div>` : ""}<div class="nm">${st ? esc(st.name) + " · " : ""}${fmtTime(s.duration_s)}${s.voice_id ? " · voiced" : ""}</div>${meta ? `<div class="nmeta">${esc(meta)}</div>` : ""}${liveOn() ? `<div class="nlive" id="now-live">LIVE · everyone tuned in hears this now</div>` : state.liveOff && state.queueMode === "radio" && listedLive(state.radioStation) ? `<div class="nlive off" id="now-live">LIVE is off in this browser: you are playing on your own</div>` : ""}
       <div class="row wrap" style="margin-top:8px"><button class="mini" id="now-skip">${liveOn() ? "Skip for everyone" : "Skip"}</button><button class="mini ghost" id="now-like">${s.liked ? "♥ Liked" : "♡ Like"}</button>${s.station_id && s.source !== "import" ? `<button class="mini ghost" id="now-more" title="Another song with this theme, singer and sound, ahead of the auto stock">More like this</button>` : ""}<button class="mini ghost" id="now-cover">Cover this</button><button class="mini ghost danger" id="now-ban" title="Skip it and never play it on the radio again">Never again</button></div>`;
     if ($("#now-more")) $("#now-more").addEventListener("click", async () => { $("#now-more").disabled = true; try { const r = await api(`/api/songs/${s.id}/more`, { method: "POST", body: {} }); toast("Cooking another like it: " + (r.title || "")); loadJobs(); pollNextUp(); } catch (e) { toast(e.message, true); $("#now-more").disabled = false; } });
@@ -2328,6 +2329,7 @@
       <b>ComfyUI</b><span>${e.comfy_busy ? "rendering (we wait)" : "idle"}</span>
       <b>LM engine</b><span>${e.mode || "default (CUDA graphs)"}</span>
       <b>Queue</b><span>${(s.worker && s.worker.queued) || 0} waiting${s.worker && s.worker.current ? ", running: " + esc(s.worker.current.type) : ""}</span>
+      ${s.claude_standin ? `<b>Claude stood in today</b><span>${s.claude_standin.per_day ? `${s.claude_standin.today} of ${s.claude_standin.per_day} songs the local writer could not write` : "switched off"}</span>` : ""}
       <b>Hearted songs</b><span>${(s.counts && s.counts.liked) || 0}${s.songs_dir ? " saved as files in " + esc(s.songs_dir) : ""}</span>
       <b>Radio retention</b><span>unhearted radio songs are deleted after ${s.retention_days || 7} days, banned ones after ${s.banned_retention_h || 24} h</span>
       <b>Version</b><span>${esc(s.version || "")}</span>`;

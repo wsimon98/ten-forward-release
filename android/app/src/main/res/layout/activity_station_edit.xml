@@ -22,7 +22,7 @@
             android:text="CHANNEL"
             android:textColor="@color/gold"
             android:textSize="20sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/antonio_semi" />
 
         <TextView
             android:id="@+id/counts"
@@ -43,7 +43,7 @@
             android:text="QUICK CREATE — JUST DESCRIBE IT"
             android:textColor="@color/orange"
             android:textSize="13sp"
-            android:textStyle="bold"
+            android:fontFamily="@font/antonio_semi"
             android:visibility="gone" />
 
         <TextView
@@ -58,9 +58,28 @@
             android:id="@+id/f_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/panel2"
+            android:background="@drawable/bg_field"
             android:hint="Late Shift"
             android:inputType="text"
+            android:padding="10dp"
+            android:textColor="@color/peach"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Color name, for voice (&quot;play teal channel&quot;)"
+            android:textColor="@color/lav"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/f_second"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_field"
+            android:hint="Teal Hour"
+            android:inputType="textCapWords"
             android:padding="10dp"
             android:textColor="@color/peach"
             android:textSize="15sp" />
@@ -77,7 +96,7 @@
             android:id="@+id/f_desc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/panel2"
+            android:background="@drawable/bg_field"
             android:gravity="top"
             android:hint="Small-town late night: two lane roads, second jobs, headlights."
             android:inputType="textMultiLine|textCapSentences"
@@ -111,7 +130,7 @@
                 android:text="TEAL"
                 android:textColor="@color/teal"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
         </LinearLayout>
 
         <LinearLayout
@@ -140,14 +159,14 @@
                 android:text="PICK"
                 android:textColor="@color/gold"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
         </LinearLayout>
 
         <EditText
             android:id="@+id/f_themes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/panel2"
+            android:background="@drawable/bg_field"
             android:gravity="top"
             android:hint="night drive, hometown, breakup"
             android:inputType="textMultiLine"
@@ -169,7 +188,7 @@
             android:id="@+id/f_styles"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/panel2"
+            android:background="@drawable/bg_field"
             android:gravity="top"
             android:hint="English, country rock, warm male baritone, pedal steel, 88 BPM"
             android:inputType="textMultiLine"
@@ -191,7 +210,7 @@
             android:id="@+id/f_mood"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/panel2"
+            android:background="@drawable/bg_field"
             android:hint="weary but not hopeless"
             android:inputType="text"
             android:padding="10dp"
@@ -237,7 +256,7 @@
                 android:text="MOVE PARTS AROUND"
                 android:textColor="@color/gold"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
         </LinearLayout>
 
         <EditText
@@ -245,7 +264,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:background="@color/panel2"
+            android:background="@drawable/bg_field"
             android:gravity="top"
             android:hint="[Verse 1]\nfirst line\nsecond line\n\n[Chorus]\nthe hook\n(the answer)"
             android:inputType="textMultiLine|textNoSuggestions"
@@ -290,7 +309,7 @@
                     android:id="@+id/f_length"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/panel2"
+                    android:background="@drawable/bg_field"
                     android:inputType="number"
                     android:padding="10dp"
                     android:text="300"
@@ -316,7 +335,7 @@
                     android:id="@+id/f_ahead"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/panel2"
+                    android:background="@drawable/bg_field"
                     android:inputType="number"
                     android:padding="10dp"
                     android:text="4"
@@ -342,33 +361,7 @@
                     android:id="@+id/f_male"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@color/panel2"
-                    android:hint="—"
-                    android:inputType="number"
-                    android:padding="10dp"
-                    android:textColor="@color/peach"
-                    android:textSize="15sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Covers (%)"
-                    android:textColor="@color/lav"
-                    android:textSize="12sp" />
-
-                <EditText
-                    android:id="@+id/f_cover"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@color/panel2"
+                    android:background="@drawable/bg_field"
                     android:hint="—"
                     android:inputType="number"
                     android:padding="10dp"
@@ -411,7 +404,7 @@
                     android:text="MIXES"
                     android:textColor="@color/gold"
                     android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:fontFamily="@font/antonio_semi" />
             </LinearLayout>
 
             <LinearLayout
@@ -439,35 +432,122 @@
                 android:text="+ ADD LORA"
                 android:textColor="@color/orange"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
         </LinearLayout>
 
+        <!-- full covers / real chorus with new verses / original: always 100 together -->
         <LinearLayout
-            android:id="@+id/row_interp"
+            android:id="@+id/row_mix"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="vertical">
 
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Interpolations (%): a real chorus, new verses written to what that song is about. Blank = a third of the covers"
+                android:layout_marginTop="0dp"
+                android:text="The mix of its new songs (totals 100)"
+                android:textColor="@color/lav"
+                android:textSize="12sp" />
+
+            <org.tenforward.radio.MixView
+                android:id="@+id/mix"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- the owner's own keywords and the writer; hidden on a server that does not have them -->
+        <LinearLayout
+            android:id="@+id/row_keywords"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Your own topics, one a line"
                 android:textColor="@color/lav"
                 android:textSize="12sp" />
 
             <EditText
-                android:id="@+id/f_interp"
-                android:layout_width="90dp"
+                android:id="@+id/f_topics"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/panel2"
-                android:hint="—"
-                android:inputType="number"
+                android:background="@drawable/bg_field"
+                android:gravity="top"
+                android:hint="custody weekends"
+                android:inputType="textMultiLine"
+                android:minLines="2"
                 android:padding="10dp"
                 android:textColor="@color/peach"
-                android:textSize="15sp" />
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Words to work in, one a line"
+                android:textColor="@color/lav"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/f_words"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_field"
+                android:gravity="top"
+                android:hint="truck payment"
+                android:inputType="textMultiLine"
+                android:minLines="2"
+                android:padding="10dp"
+                android:textColor="@color/peach"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Your own themes, one a line"
+                android:textColor="@color/lav"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/f_kthemes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_field"
+                android:gravity="top"
+                android:hint="pretending not to care"
+                android:inputType="textMultiLine"
+                android:minLines="2"
+                android:padding="10dp"
+                android:textColor="@color/peach"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Who writes the words"
+                android:textColor="@color/lav"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/btn_writer"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_button"
+                android:gravity="center"
+                android:text="Local uncensored"
+                android:textColor="@color/gold"
+                android:textSize="15sp"
+                android:fontFamily="@font/antonio_semi" />
         </LinearLayout>
 
         <LinearLayout
@@ -498,14 +578,14 @@
                 android:text="ITS OWN ACTS"
                 android:textColor="@color/gold"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
         </LinearLayout>
 
         <EditText
             android:id="@+id/f_cover_pick"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/panel2"
+            android:background="@drawable/bg_field"
             android:hint="staind, seether, rise against"
             android:inputType="textMultiLine"
             android:minLines="2"
@@ -576,7 +656,7 @@
                 android:text="SAVE"
                 android:textColor="@color/green"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
 
             <TextView
                 android:id="@+id/btn_make"
@@ -589,7 +669,7 @@
                 android:text="MAKE ONE NOW"
                 android:textColor="@color/gold"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
         </LinearLayout>
 
         <LinearLayout
@@ -608,7 +688,7 @@
                 android:text="CLOSE"
                 android:textColor="@color/orange"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
 
             <TextView
                 android:id="@+id/btn_delete"
@@ -621,7 +701,7 @@
                 android:text="DELETE"
                 android:textColor="@color/salmon"
                 android:textSize="13sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
         </LinearLayout>
 
         <TextView

@@ -21,12 +21,11 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:fontFamily="sans-serif-condensed"
             android:letterSpacing="0.14"
-            android:text="10FWD"
+            android:text="CAR MODE"
             android:textColor="@color/gold"
             android:textSize="20sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/antonio_semi" />
 
         <TextView
             android:id="@+id/chip_conn"
@@ -40,43 +39,18 @@
             android:text="…"
             android:textColor="@color/bg"
             android:textSize="11sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/antonio_semi" />
 
         <TextView
-            android:id="@+id/btn_make"
-            android:layout_width="wrap_content"
+            android:id="@+id/btn_exit"
+            android:layout_width="88dp"
             android:layout_height="44dp"
             android:layout_marginStart="8dp"
             android:background="@drawable/bg_button"
             android:gravity="center"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            android:text="♪ SONG"
-            android:textColor="@color/gold"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/btn_add"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_button"
-            android:gravity="center"
-            android:text="+"
-            android:textColor="@color/green"
-            android:textSize="20sp" />
-
-        <TextView
-            android:id="@+id/btn_settings"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_button"
-            android:gravity="center"
-            android:text="⚙"
+            android:text="EXIT"
             android:textColor="@color/orange"
-            android:textSize="18sp" />
+            android:textSize="15sp" />
     </LinearLayout>
 
     <TextView
@@ -85,7 +59,7 @@
         android:paddingStart="14dp"
         android:paddingEnd="14dp"
         android:paddingBottom="4dp"
-        android:text="Tap a channel to listen · hold to change it · SONGS to pick one"
+        android:text="Tap a channel to listen · SONGS to pick one"
         android:textColor="@color/dim"
         android:textSize="11.5sp" />
 
@@ -167,7 +141,7 @@
                 android:text="Nothing playing"
                 android:textColor="@color/peach"
                 android:textSize="18sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
 
             <!-- this phone's own way in and out of a live channel (1.11.0); only shown on a live channel -->
             <TextView
@@ -187,7 +161,7 @@
                 android:text="● LIVE"
                 android:textColor="@color/bg"
                 android:textSize="12sp"
-                android:textStyle="bold"
+                android:fontFamily="@font/antonio_semi"
                 android:visibility="gone" />
         </LinearLayout>
 
@@ -310,20 +284,7 @@
                 android:text="♥ LIST"
                 android:textColor="@color/pink"
                 android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/btn_hum"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="6dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_button"
-                android:gravity="center"
-                android:text="HUM"
-                android:textColor="@color/gold"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:fontFamily="@font/antonio_semi" />
 
             <TextView
                 android:id="@+id/btn_queue"
@@ -336,19 +297,7 @@
                 android:text="LINE"
                 android:textColor="@color/teal"
                 android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/btn_down"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="6dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_button"
-                android:gravity="center"
-                android:text="⬇"
-                android:textColor="@color/teal"
-                android:textSize="18sp" />
+                android:fontFamily="@font/antonio_semi" />
 
             <TextView
                 android:id="@+id/btn_sleep"

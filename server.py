@@ -1185,7 +1185,7 @@ class Worker(threading.Thread):
             "steps": int(p.get("steps", 32)), "cfg": float(p.get("cfg", 1.0)), "voice_id": voice_id, "loras": loras_plan, "station_id": p.get("station_id"), "source": p.get("source") or "studio",
             "parent_id": p.get("parent_id"), "files": files, "abc": abc_text, "tags": list(p.get("tags") or []) + (["clipped"] if clipped else []) + [f"LoRA {pk['name']}" for pk in lora_picks] +([f"model {str(res.get('model_type'))[5:]}"] if str(res.get("model_type") or "").startswith("yue2_") and res.get("model_type") != "yue2_hum" else []) + ([f"{fx_info['beat_hz']:g} Hz {fx_info['band']} on {fx_info['carrier_hz']} Hz"] if fx_info else []), "created": now(), "status": "ready",
             "topic": p.get("topic"), "theme": p.get("theme"), "singer": p.get("singer"), "lyrics_hash": p.get("lyrics_hash"),
-            "cover_of": p.get("cover_of"), "blend_side": p.get("blend_side"),
+            "cover_of": p.get("cover_of"), "blend_side": p.get("blend_side"), "written_by": p.get("written_by"),
         }
         db.insert("songs", song)
         stuck = stuck_song(p, song)           # an instrumental that never left one note: dropped below, made again once
@@ -1440,6 +1440,7 @@ def api_status(request: Request):
         "queue_paused": queue_paused(),
         "gpu_used_mb": gpu_used_mb(),
         "llm_loaded": llm.loaded_models(),
+        "claude_standin": {"today": radio.standin_today(db), "per_day": int(cfg("claude_standin_per_day"))},
         "time": now(),
     }
 
@@ -1994,7 +1995,7 @@ def api_song_more(song_id: str, body: dict[str, Any] | None = None):
         raise HTTPException(409, "this song is not on a station; use Cover this in the Library instead")
     if not power_on():
         raise HTTPException(409, "power is off")
-    if not st.get("instrumental") and not llm.quick_ok():
+    if not st.get("instrumental") and not radio.claude_may_stand_in(db, st) and not llm.quick_ok():
         raise HTTPException(503, "the lyric writer is not answering")
     params = radio.plan_song_for_station(db, st, force_theme=s.get("theme"), force_singer=s.get("singer"), force_style=(body or {}).get("style") or s.get("style"))
     params["requested_by"] = "you"
