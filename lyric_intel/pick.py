@@ -455,7 +455,16 @@ def _not_junk_or_again(db, station: dict[str, Any], rows: list[dict[str, Any]]) 
 # --------------------------------------------------------------------------- only the typed acts (1.9.2)
 _LEAD_SPLIT = re.compile(r"\s*[,;&/]\s*|\s+(?:feat\.?|ft\.?|featuring|with|x)\s+|\s+-\s+", re.I)
 _REMIX = re.compile(r"\b(?:remix|rmx|mix)\b", re.I)
-MIN_CHARS_PER_S = 8          # below this the lrclib text is most likely only part of the record
+MIN_CHARS_PER_S = 8          # below this the lrclib text of a RAP song is most likely only part of the record
+RAP_DENSITY = 12             # a list whose middle song has this many characters a second is rap; rock, pop and worship sit at 5 to 9
+
+
+def _too_thin(rows: list[dict[str, Any]]) -> float:
+    """Characters a second below which a song's words are probably only part of it, for this list. The fixed 8 was measured on rap and
+    threw out three of four whole rock songs, every one by a slow band included; other lists go by half of their own middle song."""
+    d = sorted(len(r.get("plain") or "") / r["duration"] for r in rows if (r.get("duration") or 0) > 60)
+    mid = d[len(d) // 2] if d else 0
+    return MIN_CHARS_PER_S if mid >= RAP_DENSITY else min(MIN_CHARS_PER_S, mid / 2)
 
 
 def lead_artist(name: str) -> str:
@@ -467,13 +476,13 @@ def _only_the_acts(r: dict[str, Any], rows: list[dict[str, Any]]) -> list[dict[s
     """For a channel that sings whole songs of the acts typed (1.9.2). lrclib's search matches an act anywhere in the
     artist field, so a guest verse on somebody else's R&B or EDM record (and a namesake: a reggae singer called Foxy
     Brown) came in with the real songs. Kept: songs whose LEAD artist is one of the acts read, that are not a remix
-    by somebody else, and whose words are not obviously partial (under MIN_CHARS_PER_S per second of the track)."""
+    by somebody else, and whose words are not obviously partial (_too_thin)."""
     names: set[str] = set()
     if r.get("kind") == "artists":
         for it in r.get("items") or []:
             if isinstance(it, dict):
                 names |= {finder.name_key(it.get(k) or "") for k in ("typed", "read_as")} - {""}
-    out = []
+    out, thin = [], _too_thin(rows)
     for row in rows:
         if names:
             lead = finder.name_key(lead_artist(row.get("artist") or ""))
@@ -483,7 +492,7 @@ def _only_the_acts(r: dict[str, Any], rows: list[dict[str, Any]]) -> list[dict[s
                 continue
         dur, plain = row.get("duration") or 0, row.get("plain") or ""
         # (songs the owner named one by one, and a years list, are short classics with few words: no characters-a-second test)
-        if r.get("kind") not in ("songs", "years") and dur and dur > 60 and len(plain) / dur < MIN_CHARS_PER_S:
+        if r.get("kind") not in ("songs", "years") and dur and dur > 60 and len(plain) / dur < thin:
             continue
         out.append(row)
     return out
