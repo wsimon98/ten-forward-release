@@ -23,13 +23,13 @@ import re
 import threading
 from typing import Any
 
-from . import corpus, covers, features, finder, guidance, lrclib, memory, novelty, pick
+from . import corpus, covers, features, finder, guidance, lrclib, memory, mix, novelty, pick
 from .lexicon import BUCKET_LABELS
 
 LOG = logging.getLogger("tenforward.lyric_intel")
 
 __all__ = ["enabled", "level_name", "prepare", "review", "remember", "habits", "backfill_async",
-           "corpus_async", "cover_plan", "cover_chance", "status", "covers", "corpus", "finder", "lrclib",
+           "corpus_async", "cover_plan", "mix", "cover_chance", "status", "covers", "corpus", "finder", "lrclib",
            "features", "memory", "novelty", "guidance", "pick"]
 
 
@@ -126,7 +126,7 @@ def prepare(db, station: dict[str, Any], brief: dict[str, Any] | None = None, rn
         # words the brief itself asks for are never counted against the song, and that includes the one object
         # the mood just handed over: telling the writer to use a hoodie and to avoid hoodies at once is nonsense
         licence = features.licence_words(brief.get("idea_prompt", ""), brief.get("theme_name", ""),
-                                         station.get("name", ""), brief.get("place", ""), example or "")
+                                         station.get("real_name") or station.get("name") or "", brief.get("place", ""), example or "")
         # a worn-out word is never licensed, even when a theme or an idea asks for it by name
         licence = {w for w in licence if not worn_hits(w)}
 

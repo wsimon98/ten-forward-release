@@ -168,7 +168,7 @@
     const st = S.status || {};
     const km = c.keep_mode || (c.keep_generating ? "always" : "off"), keepLeft = km === "until" && c.keep_until * 1000 > Date.now();
     const chan = info.stations.find((x) => x.id === c.station), chan2 = c.station2 && c.station2 !== c.station ? info.stations.find((x) => x.id === c.station2) : null;
-    const chanOpts = (cur, none) => opt("", none, cur) + info.stations.map((x) => opt(x.id, `${x.name} · ${x.ready} songs${x.explicit ? " · explicit" : ""}${x.instrumental ? " · no words" : ""}`, cur)).join("");
+    const chanOpts = (cur, none) => opt("", none, cur) + info.stations.map((x) => opt(x.id, `${x.name}${x.real_name ? ` (${x.real_name})` : ""} · ${x.ready} songs${x.explicit ? " · explicit" : ""}${x.instrumental ? " · no words" : ""}`, cur)).join("");
     $("#sc-main").innerHTML = `
       <div class="block"><div class="block-head"><span class="lbl">${esc(c.title || S.cur)}</span><span class="hint">/screen/${esc(S.cur)}/</span>
           <div class="tools"><a class="mini ghost" href="/screen/${esc(S.cur)}/" target="_blank" rel="noopener">Open on this device</a><button class="mini ghost danger" data-act="delete">Delete</button><button class="go sc-save" data-act="save">Save</button></div></div>

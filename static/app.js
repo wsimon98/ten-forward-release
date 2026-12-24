@@ -1150,15 +1150,67 @@
     el.className = "buffer" + (b.parked || (thin && thin.minutes < 5) ? " dry" : (thin && thin.minutes < 15 ? " thin" : ""));
   }
 
+  // ------------------------------------------------ the mix: one three-way choice that always adds up to 100
+  const MIX = [["cover", "Full covers", "a real song's own words, sung in this channel's sound"], ["interp", "Real chorus, new verses", "the real chorus word for word, with verses written new"], ["original", "Original", "every line written new for this channel"]];
+  const mixBar = (m) => `<span class="mixbar">${MIX.map(([k]) => `<i class="m-${k}" style="width:${m[k]}%"></i>`).join("")}</span>`;
+  const mixLine = (m) => !m ? "" : `<div class="mixline" title="What this channel's songs are made of. Change it under Edit.">${mixBar(m)}<span>${MIX.filter(([k]) => m[k]).map(([k, label]) => `${label} ${m[k]}%`).join(" · ")}</span></div>`;
+  function mixer(el) {
+    el.innerHTML = `<div class="mix-top"><b>The mix</b> <span>what this channel's songs are made of, always 100 together</span></div>${mixBar({ cover: 0, interp: 0, original: 100 })}` +
+      MIX.map(([k, label]) => `<div class="mixrow m-${k}"><label for="${el.id}-${k}">${label}</label><input type="range" id="${el.id}-${k}" data-k="${k}" min="0" max="100" step="1" aria-label="${label}, slider"><span class="mixnum"><input type="number" data-k="${k}" min="0" max="100" step="1" aria-label="${label}, percent">%</span></div>`).join("") +
+      `<div class="hint">${MIX.map(([, label, what]) => `<b>${label}</b>: ${what}.`).join(" ")}</div><div class="hint mix-why hidden"></div>`;
+    let want = { cover: 0, interp: 0, original: 100 }, ok = true, touched = false;
+    const paint = () => {
+      const m = ok ? want : { cover: 0, interp: 0, original: 100 };
+      el.querySelectorAll("[data-k]").forEach((i) => { if (i !== document.activeElement || i.type === "range") i.value = m[i.dataset.k]; i.disabled = !ok; });
+      el.querySelectorAll(".mixbar i").forEach((b, n) => { b.style.width = m[MIX[n][0]] + "%"; });
+      el.classList.toggle("off", !ok);
+    };
+    const move = (k, v) => {
+      v = Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
+      const [a, b] = MIX.map((x) => x[0]).filter((x) => x !== k), rest = 100 - v, had = want[a] + want[b];
+      // the other two give way in the proportion they had; with nothing to go by, it all goes to Original (or to Full covers)
+      const x = had ? Math.round(rest * want[a] / had) : (k === "original" ? rest : 0);
+      want = { [k]: v, [a]: x, [b]: rest - x }; touched = true; paint();
+    };
+    el.querySelectorAll("[data-k]").forEach((i) => { i.addEventListener("input", () => move(i.dataset.k, i.value)); i.addEventListener("blur", () => paint()); });
+    paint();
+    return {
+      set(m) { want = { cover: (m && m.cover) || 0, interp: (m && m.interp) || 0 }; want.original = 100 - want.cover - want.interp; touched = false; paint(); },
+      allow(yes, why) { ok = yes; const w = el.querySelector(".mix-why"); w.textContent = why || ""; w.classList.toggle("hidden", !why); paint(); },
+      get: () => (ok ? { ...want } : { cover: 0, interp: 0, original: 100 }),
+      touched: () => touched && ok,
+    };
+  }
+  const chMix = mixer($("#se-mix")), qcMix = mixer($("#qc-mix"));
+  let mixAsk = null;
+  function mixSource() {     // is there anything to cover with what is typed right now?
+    clearTimeout(mixAsk);
+    mixAsk = setTimeout(async () => {
+      const id = $("#station-editor").dataset.id || "";
+      try {
+        const r = await api("/api/stations/cover-source", { method: "POST", body: { id, description: $("#se-desc").value, fusion_set: $("#se-fusion").value, cover_from: $("#se-cover-from").value, cover_pick: $("#se-cover-pick").value, instrumental: $("#se-instrumental").checked ? 1 : 0 } });
+        if (id === ($("#station-editor").dataset.id || "")) chMix.allow(r.ok, r.why);
+      } catch {}
+    }, 250);
+  }
+  ["#se-desc", "#se-cover-from", "#se-cover-pick", "#se-instrumental"].forEach((q) => { $(q).addEventListener("input", mixSource); $(q).addEventListener("change", mixSource); });
+
+  const dialSwitch = (id, on) => id === "all" ? "" : `<label class="check phoneswitch" title="On: the channel is on the dial, in the phone app and on this page, and makes its songs. Off: it is gone from the dial everywhere and makes nothing; its songs are kept."><input type="checkbox" role="switch" data-phone="${esc(id)}" ${on ? "checked" : ""}> Show in phone app</label>`;
+  function bindDialSwitches(root) {
+    $$(root + " [data-phone]").forEach((b) => b.addEventListener("change", async () => {
+      try { await api(`/api/stations/${encodeURIComponent(b.dataset.phone)}/dial`, { method: "POST", body: { enabled: b.checked } }); toast(b.checked ? "In the phone app and on the dial" : "Out of the phone app and off the dial. Its songs are kept"); loadStations(); } catch (e) { b.checked = !b.checked; toast(e.message, true); }
+    }));
+  }
   function renderStations() {
     const all = { id: "all", name: "All songs", color: "gold", description: "Everything in the library, unplayed first.", ready: state.status && state.status.counts ? state.status.counts.songs : "", unplayed: "", queued: "" };
     const cards = [all, ...state.stations].map((st) => `<div class="station ${state.radioStation === st.id ? "on" : ""}" style="border-top-color:var(--${esc(st.color || "teal")})" data-id="${st.id}">
         <h3>${esc(st.name)}${st.live ? ` <span class="livetag" title="Everyone tuned in hears the same song at the same moment">LIVE</span>` : ""}${st.real_name ? ` <small class="realname">${esc(st.real_name)}</small>` : ""}</h3><p>${esc(st.description || "")}</p>
-        ${st.id !== "all" ? themeChips(st) : ""}
+        ${st.id !== "all" ? cardChips(st) : ""}${mixLine(st.mix)}
         <div class="counts">${st.id === "all" ? `${st.ready} songs` : isFav(st) ? `${st.ready} hearted` : `${st.ready} ready · ${st.unplayed} unplayed · ${st.queued} cooking${st.more ? " · " + st.more + " more asked for" : ""}${st.lyrics_files ? " · " + st.lyrics_files + " lyric files" : ""}`}</div>
         ${st.next_up ? `<div class="cook">${st.next_up.status === "running" ? "Cooking" : "Next in line"}: ${esc(st.next_up.title || "untitled")}${st.next_up.status === "running" ? ` · ${Math.round((st.next_up.progress || 0) * 100)}%` : ""}<div class="bar"><i style="width:${Math.round((st.next_up.progress || 0) * 100)}%"></i></div></div>` : ""}
-        <div class="row wrap"><button class="mini" data-tune="${st.id}">Tune in</button><button class="mini ghost" data-songs="${st.id}">Songs</button>${st.id === "all" ? "" : `${isFav(st) ? "" : `<button class="mini ghost" data-make="${st.id}">Make one</button>`}<button class="mini ghost" data-edit="${st.id}">Edit</button>`}</div></div>`).join("");
+        <div class="row wrap"><button class="mini" data-tune="${st.id}">Tune in</button><button class="mini ghost" data-songs="${st.id}">Songs</button>${st.id === "all" ? "" : `${isFav(st) ? "" : `<button class="mini ghost" data-make="${st.id}">Make one</button>`}<button class="mini ghost" data-edit="${st.id}">Edit</button>`}</div>${dialSwitch(st.id, true)}</div>`).join("");
     $("#stations").innerHTML = cards;
+    bindDialSwitches("#stations");
     $$("#stations [data-tune]").forEach((b) => b.addEventListener("click", () => tuneIn(b.dataset.tune)));
     $$("#stations [data-songs]").forEach((b) => b.addEventListener("click", () => openSongs(b.dataset.songs)));
     $$("#stations [data-make]").forEach((b) => b.addEventListener("click", async () => { try { await api(`/api/radio/${b.dataset.make}/generate`, { method: "POST", body: { count: 1 } }); toast("Cooking one for " + b.dataset.make); loadJobs(); setTimeout(loadStations, 800); } catch (e) { toast(e.message, true); } }));
@@ -1174,13 +1226,11 @@
     let hidden = [];
     try { hidden = await api("/api/stations/hidden"); } catch { el.innerHTML = ""; return; }
     if (!hidden.length) { el.innerHTML = ""; return; }
-    el.innerHTML = "Off the dial: " + hidden.map((h) => `<span title="${esc(h.description || "")}">${esc(h.name)} (${h.songs} songs) <button class="mini ghost" data-show="${esc(h.id)}">Show</button></span>`).join(" · ");
-    $$("#hidden-stations [data-show]").forEach((b) => b.addEventListener("click", async () => {
-      try { await api(`/api/stations/${encodeURIComponent(b.dataset.show)}/dial`, { method: "POST", body: { enabled: true } }); toast("Back on the dial"); loadStations(); } catch (e) { toast(e.message, true); }
-    }));
+    el.innerHTML = "<b>Not in the phone app (off the dial):</b> " + hidden.map((h) => `<span title="${esc(h.description || "")}">${esc(h.name)}${h.real_name ? ` <small>${esc(h.real_name)}</small>` : ""} (${h.songs} songs) ${dialSwitch(h.id, false)}</span>`).join(" ");
+    bindDialSwitches("#hidden-stations");
   }
   const isFav = (st) => !!st && (st.kind === "favorites" || st.id === "favorites");
-  function themeChips(st) {
+  function cardChips(st) {
     if (isFav(st)) return `<div class="tchips"><span class="tchip">every song you hearted</span><span class="tchip">never makes songs</span></div>`;
     if (st.instrumental) return `<div class="tchips"><span class="tchip">instrumental</span><span class="tchip">${st.variation === 0 ? "fixed style" : "style mutates every song"}</span></div>`;
     const names = st.theme_names || [];
@@ -1470,13 +1520,15 @@
     $("#se-retention").value = st.retention_days === null || st.retention_days === undefined ? "" : st.retention_days; $("#se-instchance").value = Math.round((st.instrumental_chance || 0) * 100);
     $("#se-male").value = st.male_ratio === null || st.male_ratio === undefined ? "" : Math.round(st.male_ratio * 100);
     $("#se-place").value = st.place_chance === null || st.place_chance === undefined ? "" : Math.round(st.place_chance * 100);
-    $("#se-cover").value = st.cover_chance === null || st.cover_chance === undefined ? "" : Math.round(st.cover_chance * 100);
-    $("#se-interp").value = st.interp_chance === null || st.interp_chance === undefined ? "" : Math.round(st.interp_chance * 100);
+    chMix.set(st.mix || { cover: Math.round((st.cover_chance || 0) * 100), interp: Math.round((st.interp_chance || 0) * 100) });
+    chMix.allow(!st.mix || st.mix.covers_ok, (st.mix && st.mix.why) || "");
     $("#se-rewrite").value = st.rewrite_chance === null || st.rewrite_chance === undefined ? "" : Math.round(st.rewrite_chance * 100);
     $("#se-cover-from").value = st.cover_from || ""; $("#se-cover-pick").value = st.cover_pick || "";
     $("#se-cover-whole").checked = !!st.cover_whole;
     fillLoraMix(st.loras);
-    coverFromShown(); loadCoverReading(st.id || "");
+    coverFromShown(); loadCoverReading(st.id || ""); mixSource();
+    $("#se-my-topics").value = (st.custom_topics || []).join("\n"); $("#se-my-words").value = (st.custom_words || []).join("\n"); $("#se-my-themes").value = (st.custom_themes || []).join("\n");
+    $("#se-writer-model").value = st.writer_model || "local"; themeChips(); writerModelHint();
     $("#se-theme-hint").textContent = "Theme ids: " + state.themes.map((t) => t.id).join(", ");
     $("#se-mood").value = st.mood || ""; $("#se-explicit").checked = !!st.explicit; $("#se-writer").value = st.writer || "plain"; $("#se-own-lang").value = st.own_language || "";
     fillBlend(st);
@@ -1488,7 +1540,7 @@
     const fav = isFav(st);
     $("#se-fav-note").classList.toggle("hidden", !fav);
     $("#se-fav-live-box").classList.toggle("hidden", !fav); $("#se-fav-live").checked = !!st.live;
-    [$("#station-editor .grid2"), $("#station-editor .mobile-only"), $("#se-theme-panel"), $("#se-banned").closest("label"), $("#se-styles").closest("label"), $("#se-delete"), $("#se-lock-box")]
+    [$("#station-editor .grid2"), $("#station-editor .mobile-only"), $("#se-theme-panel"), $("#se-words-box"), $("#se-banned").closest("label"), $("#se-styles").closest("label"), $("#se-delete"), $("#se-lock-box")]
       .forEach((el) => el && el.classList.toggle("hidden", fav));
     $("#station-editor").scrollIntoView({ behavior: "smooth" });
   }
@@ -1626,8 +1678,8 @@
       const acts = (it.acts || []).slice(0, 6).join(", ") + ((it.acts || []).length > 6 ? "…" : "");
       return `<b>${esc(it.typed)}</b> → ${it.read_as ? esc(it.read_as) : "<i>not understood</i>"}${acts ? ` (${esc(acts)})` : ""}${it.songs !== undefined ? ` · ${it.songs} song${it.songs === 1 ? "" : "s"}` : ""}`;
     }).join("<br>");
-    const cover = $("#se-cover").value;
-    const off = cover === "" ? "" : Number(cover) <= 0 ? "<br>Covers % above is 0, so none of these will play until it is raised." : "";
+    const m = chMix.get();
+    const off = m.cover + m.interp ? "" : "<br>The mix above is all original, so none of these will play until a covers share is raised.";
     const head = r.status === "ready" ? `Read as:` : `<span class="err">${esc(r.note || "Could not read that.")}</span>`;
     const tail = r.status === "ready" ? `<br>${r.unsung || 0} song${r.unsung === 1 ? "" : "s"} waiting to be covered.` : "";
     return `${head}<br>${items}${tail}${off} <button class="mini ghost" id="se-cover-again" title="Look it all up again">Read it again</button>${r.working ? ` <span class="spinner"></span>` : ""}`;
@@ -1659,7 +1711,7 @@
     if (cur && (state.fusionSets || []).includes(cur)) sel.value = cur;
   }
   $("#btn-new-station").addEventListener("click", () => { $("#quick-create").classList.add("hidden"); editStation(null); });
-  function qcCoverVisible() { $("#qc-cover-wrap").classList.toggle("hidden", $("#qc-inst").checked); }
+  function qcCoverVisible() { qcMix.allow(!$("#qc-inst").checked, $("#qc-inst").checked ? "An instrumental channel has no words to sing." : "Name some acts or songs above, so there is something to cover."); }
   $("#btn-quick-station").addEventListener("click", () => {
     $("#station-editor").classList.add("hidden");
     $("#quick-create").classList.remove("hidden");
@@ -1674,7 +1726,7 @@
     askNotify();
     const mins = Number($("#qc-mins").value);
     const body = { text, instrumental: $("#qc-inst").checked ? 1 : 0, explicit: $("#qc-explicit").checked ? 1 : 0,
-      cover_chance: $("#qc-inst").checked ? 0 : Math.max(0, Math.min(100, Number($("#qc-cover").value) || 0)) / 100,
+      mix: qcMix.get(),
       minutes: mins > 0 ? mins : null };
     $("#qc-go").disabled = true; $("#qc-again").disabled = true;
     const started = Date.now();
@@ -1766,15 +1818,15 @@
     const body = { id: $("#station-editor").dataset.id || undefined, name: $("#se-name").value.trim(), real_name: ($("#se-real") ? $("#se-real").value.trim() : "") || null, lyrics_folder: $("#se-folder").value.trim() || undefined, duration_s: Number($("#se-duration").value), keep_ahead: Number($("#se-keep").value), lyric_policy: $("#se-policy").value, voice_id: $("#se-voice").value || null, mode: Number($("#se-mode").value), steps: $("#se-steps").value === "" ? null : Number($("#se-steps").value), instrumental: $("#se-instrumental").checked ? 1 : 0, auto_generate: $("#se-auto").checked ? 1 : 0, description: $("#se-desc").value, style_prompts: $("#se-styles").value.split("\n").map((s) => s.trim()).filter(Boolean), color: $("#station-editor").dataset.color || "teal",
       replay_policy: $("#se-replay").value, live: $("#se-live").checked ? 1 : 0, fusion_set: $("#se-fusion").value, fusion_set_cleared: !$("#se-fusion").value && !!$("#station-editor").dataset.fusion, variation: $("#se-variation").checked ? 1 : 0, themes: $("#se-themes").value, banned_topics: $("#se-banned").value,
       retention_days: $("#se-retention").value === "" ? null : Number($("#se-retention").value), instrumental_chance: Math.max(0, Math.min(100, Number($("#se-instchance").value) || 0)) / 100,
-      mood: $("#se-mood").value.trim(), explicit: $("#se-explicit").checked ? 1 : 0, writer: $("#se-writer").value, own_language: $("#se-own-lang").value,
+      mood: $("#se-mood").value.trim(), explicit: $("#se-explicit").checked ? 1 : 0, writer: $("#se-writer").value, writer_model: $("#se-writer-model").value,
+      custom_topics: myLines("#se-my-topics"), custom_words: myLines("#se-my-words"), custom_themes: myLines("#se-my-themes"), own_language: $("#se-own-lang").value,
       male_ratio: $("#se-male").value === "" ? null : Math.max(0, Math.min(100, Number($("#se-male").value))) / 100,
       place_chance: $("#se-place").value === "" ? null : Math.max(0, Math.min(100, Number($("#se-place").value))) / 100,
-      cover_chance: $("#se-cover").value === "" ? null : Math.max(0, Math.min(100, Number($("#se-cover").value))) / 100,
-      interp_chance: $("#se-interp").value === "" ? null : Math.max(0, Math.min(100, Number($("#se-interp").value))) / 100,
       rewrite_chance: $("#se-rewrite").value === "" ? null : Math.max(0, Math.min(100, Number($("#se-rewrite").value))) / 100,
       cover_whole: $("#se-cover-whole").checked ? 1 : 0,
       cover_from: $("#se-cover-from").value, cover_pick: $("#se-cover-pick").value.trim(), loras: loraBody(),
       lyrics_lock: $("#se-lock").checked ? 1 : 0, lock_text: $("#se-lock-text").value, lock_shape: $("#se-lock-shape").value, blend: blendBody() };
+    if (chMix.touched() || !state.stations.some((s) => s.id === body.id)) body.mix = chMix.get();   // an untouched mix is left exactly as it is stored
     if (!body.name) return toast("Name the station", true);
     if (body.lyrics_lock && !body.lock_text.trim()) return toast("Paste the lyrics for Only these lyrics, or untick it", true);
     if (body.cover_from && !body.cover_pick) return toast("Say which " + body.cover_from + " to cover, or set Covers come from back to the channel's own acts", true);
@@ -1811,7 +1863,23 @@
     return state.themesFull || [];
   }
   function selectedThemeIds() { return $("#se-themes").value.split(/[,\n]/).map((s) => s.trim()).filter(Boolean); }
-  function setSelectedThemes(ids) { $("#se-themes").value = ids.join(", "); }
+  function setSelectedThemes(ids) { $("#se-themes").value = ids.join(", "); themeChips(); }
+  // the channel's own keywords (channel_rules.py): one per line in the box, a list on the wire
+  function myLines(sel) { return $(sel).value.split("\n").map((s) => s.trim()).filter(Boolean); }
+  function themeChips() {
+    const box = $("#se-theme-chips"), ids = selectedThemeIds();
+    const name = (id) => (state.themes.find((t) => t.id === id) || {}).name || id;
+    box.innerHTML = ids.length ? ids.map((id) => `<button type="button" class="tchip" data-off="${esc(id)}" title="Take it off this channel">${esc(name(id))} ×</button>`).join("") : `<span class="hint">None picked: every theme in the catalog can come up.</span>`;
+    box.querySelectorAll("[data-off]").forEach((b) => b.addEventListener("click", () => { setSelectedThemes(selectedThemeIds().filter((x) => x !== b.dataset.off)); renderThemePanel(); }));
+  }
+  $("#se-themes").addEventListener("input", themeChips);
+  async function writerModelHint() {
+    const base = "Claude keeps it clean. If it says no, is slow or is out of usage, the local model writes that song.";
+    try {
+      const r = await api("/api/writer-models"), c = (r.models || []).find((m) => m.id === "sonnet");
+      $("#se-writer-model-hint").textContent = c && !c.ready ? "Claude is not answering on this computer right now, so the local model writes until it is back." : base;
+    } catch { $("#se-writer-model-hint").textContent = base; }
+  }
   async function renderThemePanel() {
     if (!isDesktop() || !$("#se-theme-list")) return;
     const cat = state.themesFull && state.themesFull.length ? state.themesFull : await loadThemeCatalog();
@@ -2023,7 +2091,7 @@
     r.max = Math.max(0, list.length - 1);
     const idx = Math.max(0, list.findIndex((s) => s.id === state.radioStation));
     r.value = idx;
-    $("#dial-ticks").innerHTML = list.map((s, i) => `<span class="${i === idx ? "on" : ""}" style="--c:var(--${esc(s.color || "teal")})" data-i="${i}" title="${esc(s.name)}">${esc(s.name)}</span>`).join("");
+    $("#dial-ticks").innerHTML = list.map((s, i) => `<span class="${i === idx ? "on" : ""}" style="--c:var(--${esc(s.color || "teal")})" data-i="${i}" title="${esc(s.real_name ? s.name + " · " + s.real_name : s.name)}">${esc(s.name)}</span>`).join("");
     $$("#dial-ticks span").forEach((t) => t.addEventListener("click", () => dialTo(Number(t.dataset.i))));
     dialPreview(idx, false);
     if (!state.radioStation) $("#dial-name").textContent = "Tune in";
@@ -2054,7 +2122,7 @@
     face.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) dialTo(Number($("#dial-range").value) + (dx < 0 ? 1 : -1)); }, { passive: true });
   })();
   function fillStationSelects() {
-    const opts = state.stations.filter((s) => !isFav(s)).map((s) => `<option value="${esc(s.id)}" ${s.id === "my-songs" ? "selected" : ""}>${esc(s.name)}</option>`).join("");
+    const opts = state.stations.filter((s) => !isFav(s)).map((s) => `<option value="${esc(s.id)}" ${s.id === "my-songs" ? "selected" : ""}>${esc(s.name)}${s.real_name ? ` (${esc(s.real_name)})` : ""}</option>`).join("");
     const sel = $("#imp-station"); const cur = sel.value; sel.innerHTML = opts; if (cur && state.stations.some((s) => s.id === cur)) sel.value = cur;
   }
 

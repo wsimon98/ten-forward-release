@@ -21,6 +21,7 @@ import re
 from typing import Any
 
 import llm
+import lyric_intel
 import themes
 
 try:
@@ -301,7 +302,7 @@ def _plain(text: str, instrumental: bool) -> dict[str, Any]:
 # --------------------------------------------------------------------------- the draft
 def draft(db, text: str, instrumental: bool = False, cover_chance: float | None = None, explicit: bool | None = None,
           minutes: float | None = None, keep_ahead: int | None = None, enabled: bool = True,
-          auto_generate: bool = True, duration_default: int = 180, keep_default: int = 2) -> dict[str, Any]:
+          auto_generate: bool = True, mix: tuple[int, int, int] | None = None, duration_default: int = 180, keep_default: int = 2) -> dict[str, Any]:
     """Plain English in, a channel out. Returns {station, notes, artists, source}; nothing is saved."""
     text = _clean(text, MAX_TEXT * 2)
     notes: list[str] = []
@@ -355,6 +356,7 @@ def draft(db, text: str, instrumental: bool = False, cover_chance: float | None 
         "banned_topics": "",
         "male_ratio": None,
         "cover_chance": None,
+        "interp_chance": None,
     }
     if not instrumental:
         try:
@@ -365,7 +367,12 @@ def draft(db, text: str, instrumental: bool = False, cover_chance: float | None 
             pass
         if cover_chance:
             station["cover_chance"] = max(0.0, min(1.0, float(cover_chance)))
-    elif cover_chance:
+        if mix:
+            station["cover_chance"], station["interp_chance"] = mix[0] / 100, mix[1] / 100
+        if (station["cover_chance"] or station["interp_chance"]) and not lyric_intel.mix.source(station)["ok"]:
+            station["cover_chance"] = station["interp_chance"] = 0.0
+            notes.append("No acts were named, so there is nothing to cover yet and every song is original. Name some under 'Covers come from' and set the mix again.")
+    elif cover_chance or (mix and mix[2] < 100):
         notes.append("An instrumental channel has nothing to sing, so the covers share was left off.")
 
     if artists:

@@ -488,3 +488,19 @@ body[data-personal=off] .personal-only{display:none!important}
 .pbtn.livebtn.off{background:var(--panel2);color:var(--lav);border:2px solid var(--lav)}
 body.live-on .p-seek input{opacity:.55;cursor:default}
 body.live-listener #p-next,body.live-listener #dial-skip,body.live-listener #now-skip{display:none}
+
+/* the mix: covers / real chorus with new verses / original, always 100 together */
+.mixer{grid-column:1/-1;border:1px solid var(--dim);border-radius:10px;padding:10px 12px}
+.mix-top{margin-bottom:6px}.mix-top span{color:var(--muted);font-size:12.5px}
+.mixbar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--panel2)}
+.mixbar i{display:block;height:100%}
+.mixbar .m-cover{background:var(--orange)}.mixbar .m-interp{background:var(--blue)}.mixbar .m-original{background:var(--green)}
+.mixrow{display:grid;grid-template-columns:minmax(110px,190px) 1fr 74px;gap:10px;align-items:center;margin-top:8px}
+.mixrow label{margin:0}.mixrow input[type=range]{width:100%;min-width:0;padding:0}
+.mixrow.m-cover input{accent-color:var(--orange)}.mixrow.m-interp input{accent-color:var(--blue)}.mixrow.m-original input{accent-color:var(--green)}
+.mixnum{display:flex;align-items:center;gap:4px}.mixnum input{width:56px}
+.mixer.off .mixrow{opacity:.45}.mixer .hint{margin-top:8px}
+.mixline{font-size:11.5px;color:var(--muted)}.mixline .mixbar{height:5px;margin:4px 0 3px}
+.phoneswitch{font-size:12.5px;margin-top:6px}
+#hidden-stations>span{display:inline-flex;gap:8px;align-items:center;margin:4px 14px 4px 0;flex-wrap:wrap}
+@media(max-width:560px){.mixrow{grid-template-columns:1fr 74px}.mixrow label{grid-column:1/-1}}

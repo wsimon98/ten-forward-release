@@ -43,11 +43,13 @@ except Exception as _voice_err:  # the release build ships without the voice cod
 import loras as loras_mod  # noqa: E402
 import listen  # noqa: E402
 import live  # noqa: E402
+import shrink  # noqa: E402  (keeps the library's WAVs as FLAC)
 import trainer  # noqa: E402  (the Train tab: teach YuE2 a style from your songs)
 import radio  # noqa: E402
 import importer  # noqa: E402
 import themes  # noqa: E402
 import wizard  # noqa: E402
+import channel_rules  # noqa: E402
 import lyric_intel  # noqa: E402
 import lyric_lock  # noqa: E402  ("Only these lyrics" channels, 1.9)
 import sleeptones  # noqa: E402
@@ -74,7 +76,7 @@ PORT = int(os.environ.get("TF_PORT", "8410"))   # a port change needs a restart,
 HOST = os.environ.get("TF_HOST", "0.0.0.0")     # phones have to reach it: LAN and tailnet only, never a public address
 NO_WORKER = os.environ.get("TF_NO_WORKER", "") not in ("", "0", "false")  # API only (used to check a second copy of the tree)
 API_VERSION = 2                                 # bump when a client-visible response shape changes (2: users, features, settings)
-VERSION = "1.13.1"
+VERSION = "1.14.0"
 
 
 def songs_dir() -> Path:
@@ -602,7 +604,7 @@ def export_song(song: dict[str, Any]) -> Path | None:
     if best is None:
         return None
     st = db.get("stations", song.get("station_id") or "") if song.get("station_id") else None
-    folder = songs_dir() / _safe_name(st["name"] if st else ("Created" if (song.get("source") or "") != "radio" else "Radio"))
+    folder = songs_dir() / _safe_name((st.get("export_folder") or st["name"]) if st else ("Created" if (song.get("source") or "") != "radio" else "Radio"))
     folder.mkdir(parents=True, exist_ok=True)
     base = _safe_name(song.get("title"), song["id"])
     dst = folder / f"{base}{best.suffix.lower()}"
@@ -1408,6 +1410,8 @@ class Scheduler(threading.Thread):
 
 worker = Worker()
 scheduler = Scheduler(worker)
+shrinker = shrink.Shrinker(db, LIBRARY, idle=lambda: worker.current is None and db.count("jobs", "status IN ('queued','running')") == 0,
+                           enabled=lambda: bool(cfg("flac_masters")))
 
 
 # --------------------------------------------------------------------------- API: status + presets
@@ -1893,6 +1897,7 @@ def api_songs(station: str | None = None, q: str | None = None, liked: int | Non
               brief: int = 0, order: str = "new"):
     """The songs you can pick from. brief=1 leaves the lyrics out - a phone asking for a whole
     channel does not want 300 sets of lyrics down a mobile connection to draw a list."""
+    station = _sid(station)
     where, params = "status='ready' AND COALESCE(banned,0)=0", []
     if station and station != "all":
         extra, ps = radio.station_songs_where(db, station)   # a mash channel lists every side's songs (1.13)
@@ -2798,6 +2803,7 @@ def api_station_cover(station_id: str, body: dict[str, Any]):
     """Sing this real song on this channel, now. `interpolate` keeps only its chorus and writes new verses; with
     `lyrics` (the words the preview wrote, read and maybe changed by the owner) those words are sung as they are,
     in `style` when it is one of the channel's own lines."""
+    station_id = _sid(station_id)
     st = db.get("stations", station_id)
     if not st:
         raise HTTPException(404, "there is no channel with that name")
@@ -2927,6 +2933,32 @@ def api_stations():
     return out
 
 
+@app.get("/api/stations/find")
+def api_station_find(q: str):
+    """Which channel somebody means: "play the blue channel", "Blue Hour", a main name, an id. For voice helpers and scripts.
+    `id` is what every other call takes; those that play or steer a channel also take either of its names."""
+    st = radio.find_station(db, q)
+    if not st:
+        raise HTTPException(404, f"No channel is called {q[:80]}.")
+    return {"id": st["id"], "name": st.get("name"), "second_name": st.get("real_name"), "color": st.get("color"),
+            "on_dial": bool(st.get("enabled", 1)), "live": live.is_live(st)}
+
+
+@app.post("/api/stations/cover-source", dependencies=[Depends(auth.admin_only)])
+def api_station_cover_source(body: dict[str, Any]):
+    """Would a channel with these settings have anything to cover? The editor asks while you type. Nothing is saved."""
+    st = {k: body.get(k) for k in ("id", "description", "fusion_set", "cover_from", "cover_pick", "instrumental")}
+    return lyric_intel.mix.source(st)
+
+
+def _sid(name: str) -> str:
+    """A channel's id from its id or either of its names; what was sent when nothing matches."""
+    if not name or name == "all" or db.get("stations", name):
+        return name
+    st = radio.find_station(db, name, loose=False)
+    return st["id"] if st else name
+
+
 @app.get("/api/stations/hidden", dependencies=[Depends(auth.admin_only)])
 def api_stations_hidden():
     """Channels taken off the dial, so the editor can bring them back (1.11.3)."""
@@ -2936,6 +2968,7 @@ def api_stations_hidden():
 @app.post("/api/stations/{sid}/dial", dependencies=[Depends(auth.admin_only)])
 def api_station_dial(sid: str, body: dict[str, Any]):
     """Show a channel on the dial again, or take it off: {"enabled": true|false}. Nothing else about it changes."""
+    sid = _sid(sid)
     st = db.get("stations", sid)
     if not st:
         raise HTTPException(404, "no such channel")
@@ -2954,6 +2987,8 @@ def api_station_save(body: dict[str, Any]):
         raise HTTPException(409, f"There is already a channel called {body.get('name') or sid}. Give this one another name.")
     existing = db.get("stations", sid) or {"id": sid, "created": now(), "enabled": 1, "sort": 100}
     is_new = db.get("stations", sid) is None
+    if "name" in body and not is_new and not existing.get("export_folder") and str(body["name"] or "") != str(existing.get("name") or ""):
+        existing["export_folder"] = _safe_name(existing.get("name"), sid)    # a renamed channel keeps the folder its hearted songs are in
     for k in ("name", "description", "style_prompts", "lyrics_folder", "voice_id", "loras", "mode", "duration_s", "auto_generate", "keep_ahead", "color", "lyric_policy", "instrumental", "enabled", "sort",
               "themes", "banned_topics", "variation", "fusions", "fusion_set", "replay_policy", "retention_days", "instrumental_chance", "mood", "explicit",
               "male_ratio", "place_chance", "steps", "real_name"):
@@ -3002,6 +3037,14 @@ def api_station_save(body: dict[str, Any]):
     if "writer" in body:  # which rulebook writes this channel's lyrics: plain (default), vivid or worship
         w = str(body.get("writer") or "").strip().lower()
         existing["writer"] = w if w in llm.WRITERS and w != "plain" else None
+    if "writer_model" in body:  # which brain writes this channel's words: blank / local, or sonnet (Claude through claude_bridge)
+        m = str(body.get("writer_model") or "").strip().lower()
+        if m and m not in llm.WRITER_MODELS:
+            raise HTTPException(400, "Writer model is one of: " + ", ".join(llm.WRITER_MODELS))
+        existing["writer_model"] = m if m and m != "local" else None
+    for k in channel_rules.FIELDS:  # the owner's own topics, words and themes for this channel (a list, or text with one a line)
+        if k in body:
+            existing[k] = channel_rules.clean_list(body[k]) or None
     covers_before = lyric_intel.pick.signature(db.get("stations", sid) or {})
     if "cover_from" in body:  # where its covers come from (1.7): blank = the acts its description names; artists / genre / years
         kind = str(body.get("cover_from") or "").strip().lower()
@@ -3012,6 +3055,15 @@ def api_station_save(body: dict[str, Any]):
         existing["color"] = (db.get("stations", sid) or {}).get("color")  # the editor used to send its default colour for every save
     if not is_new and "fusion_set" in body and not body.get("fusion_set") and (db.get("stations", sid) or {}).get("fusion_set") and not body.get("fusion_set_cleared"):
         existing["fusion_set"] = (db.get("stations", sid) or {}).get("fusion_set")  # a sound set the dropdown did not list must not be wiped by saving
+    if body.get("mix") is not None:  # the three-way choice (lyric_intel/mix.py): covers / real chorus with new verses / original, 100 together
+        try:
+            cover, interp, _ = lyric_intel.mix.read(body["mix"])
+        except ValueError as e:
+            raise HTTPException(400, str(e))
+        can = lyric_intel.mix.source(existing)
+        if cover + interp and not can["ok"]:
+            raise HTTPException(400, can["why"])
+        existing["cover_chance"], existing["interp_chance"] = cover / 100, interp / 100
     if "mood" in body:
         # 300 used to be the cap, and four channels' moods are longer: saving them from any editor cut them off mid-list
         existing["mood"] = (str(body["mood"] or "").strip()[:1000]) or None
@@ -3110,10 +3162,15 @@ def api_station_quick(body: dict[str, Any]):
         v = body.get(key)
         return None if v in (None, "") else float(v)
 
+    try:
+        mix = lyric_intel.mix.read(body["mix"]) if body.get("mix") is not None else None
+    except ValueError as e:
+        raise HTTPException(400, str(e))
     out = wizard.draft(
         db, text,
         instrumental=bool(body.get("instrumental")),
         cover_chance=num("cover_chance"),
+        mix=mix,
         explicit=None if body.get("explicit") is None else bool(body.get("explicit")),
         minutes=num("minutes"),
         keep_ahead=None if num("keep_ahead") is None else int(num("keep_ahead")),
@@ -3122,7 +3179,8 @@ def api_station_quick(body: dict[str, Any]):
         duration_default=int(cfg("default_duration_s")),
         keep_default=int(cfg("keep_ahead_default")),
     )
-    if out["station"].get("cover_chance") and not cfg("lrclib_enabled"):
+    out["mix"] = lyric_intel.mix.of(out["station"])
+    if (out["station"].get("cover_chance") or out["station"].get("interp_chance")) and not cfg("lrclib_enabled"):
         out["notes"].append("Covers need 'Learn from real songs' switched on in Settings, and it is off right now. "
                             "Until then this channel writes its own songs and the covers share waits.")
         out["needs"] = "lrclib_enabled"
@@ -3147,6 +3205,7 @@ def api_radio_next(station: str = "all", exclude: str = "", queue: int = 1):
     """The next song. Anything you lined up yourself comes first, whatever channel it is from -
     that is what makes a song you picked on the phone actually play next. queue=0 asks the
     radio for its own pick and leaves the line alone."""
+    station = _sid(station)
     if station and station != "all":
         db.set_setting(f"station_last_tuned:{station}", now())
     picked = queue_take() if queue else None
@@ -3167,6 +3226,7 @@ def api_radio_now(request: Request, station: str, c: str = ""):
     when `left` runs out; it never calls /api/radio/next or /played for a live channel (the play is counted here,
     once). `at` is negative in the second of quiet before a song starts. An ordinary channel answers
     {"live": false}. The owner's play queue is never used on a live channel."""
+    station = _sid(station)
     st = db.get("stations", station)
     if not st:
         raise HTTPException(404, "no such channel")
@@ -3182,6 +3242,7 @@ def api_radio_now(request: Request, station: str, c: str = ""):
 @app.post("/api/radio/{station_id}/live/skip", dependencies=[Depends(auth.admin_only)])
 def api_radio_live_skip(station_id: str):
     """The owner moves a live channel on: the song ends here for everyone who is tuned in."""
+    station_id = _sid(station_id)
     n = live.skip(station_id)
     if n is None:
         raise HTTPException(409, "this channel is not live")
@@ -3192,6 +3253,7 @@ def api_radio_live_skip(station_id: str):
 async def api_radio_live_stream(station_id: str):
     """A live channel as one endless MP3, for a radio app (VLC, a kitchen radio). The same song as everyone
     else hears, a few seconds behind because a radio app keeps a few seconds in hand."""
+    station_id = _sid(station_id)
     st = db.get("stations", station_id)
     if not live.is_live(st):
         raise HTTPException(404, "this channel is not live")
@@ -3230,6 +3292,7 @@ def api_radio_plan(station_id: str, body: dict[str, Any] | None = None):
     topic: "..." (with lyrics: what the song is about)}. Out: {station, name, style, singer, title, lyrics, topic, theme,
     locked, tags}. The sound is the one the radio would randomly pick for this channel; lyrics as its own writer writes
     them (a lyrics-locked channel: one arrangement of its locked words)."""
+    station_id = _sid(station_id)
     st = _song_channel(station_id)
     body = body or {}
     singer = body.get("singer") if body.get("singer") in ("male", "female") else None
@@ -3248,6 +3311,7 @@ def api_radio_more(station_id: str, body: dict[str, Any] | None = None):
     channel holds at most 100 asked for); {count: 0} drops the ones not yet started. Nothing is removed and the
     channel's own settings do not change. The worker plans them one at a time (Worker.plan_asked).
     Out: {station, more: still to make, power}."""
+    station_id = _sid(station_id)
     st = _song_channel(station_id)
     try:
         n = int((body or {}).get("count", 0))
@@ -3272,6 +3336,7 @@ def api_radio_generate(station_id: str, body: dict[str, Any] | None = None):
     usual way. 1.12 Make a song adds (all optional): lyrics (the owner's own words, sung as given; beats a lyrics-locked
     channel; one song), title (for those words), style (the owner's sound prompt, sung verbatim instead of a random one),
     write: true (the channel's writer writes new words, never a cover or an old lyric file), topic (what they are about)."""
+    station_id = _sid(station_id)
     st = _song_channel(station_id)
     body = body or {}
     n = max(1, min(int(body.get("count", 1)), 5))
@@ -3591,6 +3656,12 @@ def api_power_set(body: dict[str, Any]):
     return set_power(on, force=bool(body.get("force")))
 
 
+@app.get("/api/writer-models")
+def api_writer_models():
+    """The brains a channel can have its lyrics written by (stations.writer_model), and whether each one answers right now."""
+    return {"default": "local", "models": [{"id": k, "name": v, "ready": llm.bridge_ok() if k == "sonnet" else True} for k, v in llm.WRITER_MODELS.items()]}
+
+
 @app.get("/api/themes")
 def api_themes(full: int = 0):
     """The theme catalog. full=1 adds brief, weight and the edited/custom flags (desktop theme editor)."""
@@ -3719,6 +3790,7 @@ def startup():
     else:
         worker.start()
         scheduler.start()
+        shrinker.start()
     seeded = db.seed_play_scores()  # first run after 0.9.6: the dial starts from the plays already on the songs
     if seeded:
         LOG.info("dial: seeded the listening score of %d channel%s from songs already played", seeded, "" if seeded == 1 else "s")

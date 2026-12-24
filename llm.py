@@ -14,7 +14,9 @@ from pathlib import Path
 import random
 import threading
 import time
+import urllib.error
 import urllib.request
+from contextlib import contextmanager
 from typing import Any
 
 LOG = logging.getLogger("tenforward.llm")
@@ -25,12 +27,27 @@ except Exception:  # pragma: no cover
     craft = None
 
 
+try:
+    import guide  # the owner's own guide and verses (private files in craft/sources); optional
+except Exception:  # pragma: no cover
+    guide = None
+
+
+def _outside() -> bool:
+    """True while a writer outside the house writes this song: nothing private about the owner goes into its prompt."""
+    return current_model() != "local"
+
+
+def _guided() -> bool:
+    return bool(guide and guide.available())
+
+
 def craft_block(style: str = "", theme_text: str = "", station_text: str = "", instrumental: bool = False) -> str:
     """Core craft cards + a few matching topic cards, or '' when the notes are not installed."""
     if craft is None:
         return ""
     try:
-        return craft.notes(style=style, theme_text=theme_text, station_text=station_text, instrumental=instrumental)
+        return craft.notes(style=style, theme_text=theme_text, station_text=station_text, instrumental=instrumental, core=not _guided(), max_cards=5 if _outside() else 2)
     except Exception as e:
         LOG.warning("craft notes failed: %s", e)
         return ""
@@ -41,7 +58,7 @@ TIMEOUT = int(os.environ.get("TF_LLM_TIMEOUT", "180"))
 # One request at a time: Ollama serves a single 20B model, so parallel planners would only queue up behind each
 # other and trip the quick_ok probe. _last_ok lets quick_ok skip the probe when the model answered recently.
 _LOCK = threading.Lock()
-NUM_CTX = int(os.environ.get("TF_LLM_NUM_CTX", "4096"))  # Ollama defaults to 32k context (about 3 GB of KV cache); lyrics need 4k
+NUM_CTX = int(os.environ.get("TF_LLM_NUM_CTX", "12288"))  # with the owner's guide a full prompt is about 6k tokens and the song 1k
 KEEP_ALIVE = os.environ.get("TF_LLM_KEEP_ALIVE", "10m")  # shares the graphics card with YuE2: leave VRAM a few minutes after planning
 # Optional second brain on another box; empty by default because everything for this app stays on this computer.
 FALLBACK_URL = os.environ.get("TF_LLM_FALLBACK_URL", "")
@@ -77,7 +94,7 @@ LYRIC_RULES = """You write song lyrics for a lyrics-to-song AI (YuE2). Follow th
 - No poetic, abstract or metaphor-heavy lines. Say the plain thing: not "the silence screams your name" but "you never called me back".
 - Name real, particular things that belong to THIS song's world: the idea, the station's mood and the genre decide what that world is (a party, a van, a wedding, a night shift, a hospital hallway, a road trip, a dumb dare, a group chat, a school reunion, whatever the idea says). Do not fall back on a job, a truck, a bill, a bar or somebody's mother unless the idea has one. Not set dressing. People are you, she, he, or what they are to the singer; real songs rarely call anybody by name. Never give a street, a road or a town a name, real or made up: name a place only when the song is given one. Never describe light (streetlights, the fridge light, light through the blinds, lights that flicker), and do not lean on echoes, whispers, shadows, ghosts, the silence, the air, faded memories, empty rooms, a clock ticking, or a sky being painted. Those are how machine lyrics sound.
 - Never use these worn rhyme pairs: night/light, fire/desire, heart/apart, pain/rain, love/above, sky/high, forever/together, dreams/seems, true/you.
-- Every line is a whole sentence somebody could say, in normal word order. No lists of nouns, no line that is only a picture, and never twist the word order to land a rhyme.
+- Normal word order, the way it would be said. A thought may run on from one line into the next, and two lines that belong together are better than two short statements. No lists of nouns, no line that is only a picture, and never twist the word order to land a rhyme.
 - The difference, line by line:
   NOT "Morning light bleeds through the glass"     SAY "I left before you woke up"
   NOT "The store's lights glow, a quiet buzz"      SAY "The cashier already knew my order"
@@ -85,14 +102,26 @@ LYRIC_RULES = """You write song lyrics for a lyrics-to-song AI (YuE2). Follow th
   NOT "Every touch, every word, every sigh"        SAY "You laughed at every dumb thing I said"
   NOT "We splash in the water cool"                SAY "We jumped off the dock in our clothes"
   (These five lines only show the KIND of line. Never reuse them, and never reuse a line or image from the station mood or the idea word for word: say it your own way.)
-- 4 to 8 words per line, keep line length even inside a section. 4 to 8 lines per section.
-- Rhyme (AABB or ABAB) only when the whole line still reads as something a person would say. NEVER tack a word onto the end of a line to make a rhyme (no 'I wait, light' or 'the grind feels phone'); if the rhyme does not come naturally, do not rhyme that line.
-- Every line is one complete thought or image. Read each line alone: if it is not a sentence or a natural phrase, rewrite it.
+- Verse lines 6 to 10 words, chorus lines shorter (4 to 7). 4 to 8 lines per section, line length even inside a section.
+- Verses and choruses rhyme, mostly with near rhymes (stone/hope, home/alone, said/bed). Find the rhyme by rebuilding the whole line around a word that means something, so it still reads as something a person would say. NEVER tack a word onto the end of a line to make a rhyme (no 'I wait, light' or 'the grind feels phone').
 - Eighth-grade language, clear and direct. One tone per song. No ellipses, no dashes, no filler syllables.
 - Section tags on their own line, in square brackets, in this style: [Intro] [Verse 1] [Chorus] [Verse 2] [Bridge] [Chorus] [Outro]. Optional: [Pre-Chorus], [Verse 3].
 - Repeat the chorus words when the chorus returns. Leave one blank line between sections.
 - No production notes, no BPM, no key, no sound effect words, no instrument names inside the lyrics.
 - Capitalize the first word of each line. No stage directions.
+Output ONLY the lyrics with their section tags. No title line, no commentary, no code fences."""
+
+# with the owner's guide installed (guide.py) this short sheet replaces LYRIC_RULES: only what the guide cannot know about this app
+APP_RULES = """You write song lyrics for a lyrics-to-song AI (YuE2). The owner's songwriting guide below says how; this is what the radio needs:
+- First person. The singer is in the story, telling it.
+- Name real, particular things that belong to THIS song's world: its idea and its channel decide what that world is. Do not fall back on a truck, a bar, a bill or a coffee cup unless the idea has one. People are you, she, he; no first names. Never name a street, a road or a town unless the song is given one.
+- Never describe light (streetlights, light through the blinds) and never lean on whispers, silence, the air, memories, empty rooms or clocks ticking.
+- The difference, line by line:
+  NOT "Morning light bleeds through the glass"     SAY "I left before you woke up"
+  NOT "Every touch, every word, every sigh"        SAY "You laughed at every dumb thing I said"
+  (These only show the KIND of line. Never reuse them, and never copy a line from the channel, the idea or the guide's examples.)
+- Section tags on their own line in square brackets: [Intro] [Verse 1] [Chorus] [Verse 2] [Verse 3] [Bridge] [Outro], optional [Pre-Chorus]. Nothing else in square brackets: no cues, no instruments, no BPM. Parentheses are sung: only for a backing voice.
+- Every chorus written out in full, the same words each time. One blank line between sections. Capitalize the first word of each line. No ellipses, no dashes.
 Output ONLY the lyrics with their section tags. No title line, no commentary, no code fences."""
 
 RAP_RULES = """You write rap lyrics for a lyrics-to-song AI (YuE2). Follow these rules exactly:
@@ -223,6 +252,52 @@ def writer_of(station: dict[str, Any] | None) -> str:
     return w if w in WRITERS else "plain"
 
 
+# The guide's own rules for a VERSE (Dummy Guide ch. 3, 5-10, 13). The craft cards had a chorus card and no verse card, and the
+# last thing every prompt said was "do not rhyme", so choruses followed the guide and verses came out as unrhymed lists of props.
+# This block goes LAST in the prompt, after everything the channel has to say.
+_VERSE_STORY = (
+    "- Before writing, decide in one sentence what each verse does. If two of them do the same thing, one is not a verse yet. Verse 1: a real moment, who these two are "
+    "and what happened. Verse 2: time moves, the other side of it, or a price is paid. Verse 3: the stakes rise or it pays off; a twist belongs here. "
+    "The bridge says the one thing the verses did not.\n"
+    "- Every line does a job: somebody does something TO somebody, says something, decides, finds out or admits. Moving a prop is not a story: setting "
+    "down a glass, leaning on a wall, folding a coat, walking to a door, looking at the ground. If a line can be cut and nothing is lost, replace it.\n"
+    "- One physical detail per verse that only this singer would notice, and it matters to the story.\n"
+    "- Nobody is quoted: no quotation marks and no back-and-forth talk. Tell what was said the way you would tell a friend (You told me it was only dinner, then you wore the good shoes).\n"
+    "- The last line of a verse leans into the first line of the chorus.\n")
+VERSE_RULES = (
+    "HOW TO WRITE THE VERSES (from the owner's guide; verses matter as much as the chorus, and these beat any rule above that disagrees):\n" + _VERSE_STORY +
+    "- Rhyme: 4 or 8 lines a verse, in fours (or 6 as three pairs). Couplets (AABB) are the default; only lines 2 and 4 (ABCB) for a tender or plain-spoken song, or when the "
+    "chorus is in couplets: the verses never rhyme in the same pattern as the chorus. Slant rhymes are welcome. Never rhyme a word with itself. The meaning comes first: when a "
+    "rhyme bends the sentence or needs a word nobody would say there, rewrite both lines.\n"
+    "- Meter: about 8 syllables a line (7 to 9; 3 to 5 in a short-line song, 9 to 11 in a story song), the same feel in every verse, so one melody fits them all. "
+    "Say it out loud: it is somebody talking who happens to rhyme.")
+VERSE_RULES_RAP = ("HOW TO WRITE THE VERSES (from the owner's guide; these beat any rule above that disagrees):\n" + _VERSE_STORY +
+                   "- End rhymes in couplets or longer chains, near and multisyllable, with rhymes inside the line too; steady bars.")
+VERSE_RULES_VIVID = "HOW TO WRITE THE VERSES (from the owner's guide):\n" + _VERSE_STORY.replace("The bridge says the one thing the verses did not.", "").replace(
+    " Verse 3: the stakes rise or it pays off; a twist belongs here.", "")
+VERSE_RULES_WORSHIP = ("HOW TO WRITE THE VERSES (from the owner's guide): each verse goes one step further than the one before it (who He is, what He has done, "
+                       "how we answer) and leads into the chorus; lines 2 and 4 of every four rhyme, near rhymes welcome; every verse has the same shape, so it sings to the same tune.")
+KEEP_VERSES = ("When a line in a verse is rewritten it keeps its job: the same place in the rhyme (if the old line rhymed with a neighbour, so does the new one, near rhyme is fine), "
+               "about the same number of syllables, and it still moves the story.")
+
+
+# the local model reads a long guide and then forgets its rhymes; said once more as the very last thing, it keeps them
+RHYME_LAST = ("\n\nBEFORE YOU ANSWER: every verse rhymes. In each group of four lines, line 2 and line 4 end on words that rhyme by ear (or lines 1 and 2, then 3 and 4). "
+              "Pick those end words first, then write lines of about 8 syllables that get there in plain speech. A verse whose lines do not rhyme is wrong.")
+
+
+def verse_rules(style: str = "", writer: str = "plain") -> str:
+    if writer == "chant":
+        return ""
+    if writer == "worship":
+        return VERSE_RULES_WORSHIP
+    if style and RAP_GENRE.search(style):
+        return VERSE_RULES_RAP
+    if writer == "vivid":
+        return VERSE_RULES_VIVID
+    return VERSE_RULES + (RHYME_LAST if current_model() == "local" else "")
+
+
 def lyric_system_for(style: str, writer: str = "plain") -> str:
     """Worship has its own rulebook whatever the sound; rap gets its own (bars, hooks, punchlines); a vivid station gets the
     storyteller's rules; everything else uses the plainspoken sung-lyric rules."""
@@ -231,8 +306,22 @@ def lyric_system_for(style: str, writer: str = "plain") -> str:
     if writer == "chant":
         return CHANT_RULES
     if style and RAP_GENRE.search(style):
-        return RAP_RULES
-    return VIVID_RULES if writer == "vivid" else LYRIC_RULES
+        return RAP_RULES + ("\n\n" + guide.short(style) if _guided() else "")
+    if writer == "vivid":
+        return VIVID_RULES
+    if not _guided():
+        return LYRIC_RULES
+    # sized for who writes: the whole guide for Claude, the short form for the local model
+    return APP_RULES + "\n\n" + (guide.rules(style, private=True) if _outside() else guide.rules_short(style))
+
+
+def song_shape(style: str = "", writer: str = "plain", seconds: int | None = None) -> str:
+    """The sections asked for. Three verses is the owner's rule for a sung song; a channel of short songs has room for two."""
+    if style and RAP_GENRE.search(style) and writer not in ("worship", "chant"):
+        return "[Intro] [Verse 1] [Hook] [Verse 2] [Hook] [Bridge] [Hook] [Outro], about 3 minutes; verses 10 to 12 bars"
+    if writer == "plain" and int(seconds or 300) >= 240:
+        return "[Intro] [Verse 1] [Chorus] [Verse 2] [Chorus] [Verse 3] [Bridge] [Chorus] [Outro], about 3 to 4 minutes"
+    return "[Intro] [Verse 1] [Chorus] [Verse 2] [Chorus] [Bridge] [Chorus] [Outro], about 3 minutes"
 
 
 STYLE_RULES = """You write the style prompt for a lyrics-to-song AI (YuE2). One line, comma separated tags in this order:
@@ -305,14 +394,134 @@ def _native_base() -> str:
     return re.sub(r"/v1/?$", "", BASE_URL.rstrip("/"))
 
 
+# --------------------------------------------------------------------------- which brain writes a channel's lyrics
+# stations.writer_model: None / "local" = the model above; "sonnet" = Claude Sonnet 5.6 (medium) through claude_bridge.py, a small
+# service on this machine's own loopback address that runs the owner's Claude Code CLI. The choice holds for one song (one thread).
+WRITER_MODELS = {"local": "Local uncensored", "sonnet": "Claude Sonnet 5.6, medium"}
+BRIDGE_URL = os.environ.get("TF_CLAUDE_BRIDGE_URL", "http://127.0.0.1:8461")
+BRIDGE_TOKEN_FILE = os.environ.get("TF_CLAUDE_BRIDGE_TOKEN_FILE", "/etc/ten-forward/claude-bridge.token")
+_BRAIN = threading.local()
+_REFUSAL = re.compile(r"^\W*(?:i['\u2019]?m sorry,? |sorry,? )?(?:but )?(i (can['\u2019]?t|cannot|won['\u2019]?t|am unable to|['\u2019]?m not able to|['\u2019]?m unable to) "
+                      r"(help (you )?(with|write|create)|write|create|generate|assist|provide|produce|fulfill|comply|engage))", re.I)
+
+
+def writer_model_of(station: dict[str, Any] | None) -> str:
+    m = str((station or {}).get("writer_model") or "").strip().lower()
+    return m if m in WRITER_MODELS else "local"
+
+
+@contextmanager
+def writing_for(station: dict[str, Any] | None):
+    """Everything _chat writes inside this block uses the channel's writer model. The first failure sends the rest of the song local."""
+    before = getattr(_BRAIN, "model", "local"), getattr(_BRAIN, "sid", "")
+    _BRAIN.model, _BRAIN.sid = writer_model_of(station), (station or {}).get("id") or ""
+    try:
+        yield
+    finally:
+        _BRAIN.model, _BRAIN.sid = before
+
+
+def current_model() -> str:
+    return getattr(_BRAIN, "model", "local")
+
+
+def is_refusal(text: str) -> bool:
+    return bool(_REFUSAL.match((text or "").strip()))
+
+
+def bridge_ok() -> bool:
+    try:
+        with urllib.request.urlopen(BRIDGE_URL + "/health", timeout=3) as r:
+            return bool(json.loads(r.read()).get("ok"))
+    except Exception:
+        return False
+
+
+def _claude(messages: list[dict[str, str]], timeout: int) -> str:
+    token = Path(BRIDGE_TOKEN_FILE).read_text(encoding="utf-8").strip()
+    body = {"system": "\n\n".join(m["content"] for m in messages if m["role"] == "system"),
+            "prompt": "\n\n".join(m["content"] for m in messages if m["role"] != "system")}
+    req = urllib.request.Request(BRIDGE_URL + "/write", data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json", "X-Bridge-Token": token}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError((e.read() or b"").decode("utf-8", "replace")[:200] or str(e)) from None
+    text = _strip_thinking(str(data.get("text") or ""))
+    if not text:
+        raise RuntimeError("empty answer")
+    if is_refusal(text):
+        raise RuntimeError("it declined to write this")
+    return text
+
+
+def helper_chat(messages: list[dict[str, str]], **kw) -> str:
+    """The small jobs around a song (reading what a real song is about, a yes/no check): always the local model."""
+    before = current_model()
+    _BRAIN.model = "local"
+    try:
+        return _chat(messages, **kw)
+    finally:
+        _BRAIN.model = before
+
+
 def _chat(messages: list[dict[str, str]], max_tokens: int = 1200, temperature: float = 0.9, model: str | None = None, timeout: int | None = None, max_models: int | None = None) -> str:
+    """One question to the brain that writes this song: Claude when the channel asks for it (and it answers), else the local model."""
+    if current_model() == "sonnet" and not model:
+        try:
+            return _claude(messages, 130)
+        except Exception as e:
+            LOG.warning("LLM: Claude did not write for %s (%s); the local model writes the rest of this song", getattr(_BRAIN, "sid", "") or "a song", e)
+            _BRAIN.model = "local"
+    return _chat_local(messages, max_tokens, temperature, model, timeout, max_models)
+
+
+# the model now served on the AI box sometimes prints its own reasoning as the answer ("We need answer user's request. Need produce ...")
+_LEAKED_THOUGHT = re.compile(r"^\W*(we (need|have|must|should) (to )?(answer|produce|write|output|respond|create|craft|rewrite|give|follow|generate|analy[sz]e)\b|need (to )?(answer|produce|write|output|rewrite)\b|"
+                             r"(okay|ok|alright),? (so )?(the user|let me|i need)\b|the user (asks|wants|is asking|says|provided)\b|user (asks|wants)\b|let me (think|analy[sz]e)\b|here'?s a thinking process\b)", re.I)
+
+
+def _chat_local(messages: list[dict[str, str]], max_tokens: int = 1200, temperature: float = 0.9, model: str | None = None, timeout: int | None = None, max_models: int | None = None) -> str:
     """Ollama native /api/chat. gpt-oss models get think="low" so the answer lands in content
     (the OpenAI-compatible endpoint leaks their reasoning into the reply)."""
-    global _last_ok
-    last_err: Exception | None = None
     models = [model] if model else MODELS[: max_models or len(MODELS)]
-    with _LOCK:
-        return _chat_locked(models, messages, max_tokens, temperature, timeout)
+    for attempt in range(3):
+        with _LOCK:
+            text = _chat_locked(models, messages, max_tokens, temperature, timeout)
+        if not _LEAKED_THOUGHT.match(text):
+            return text
+        LOG.warning("LLM: the local model answered with its own reasoning; asking again (%d)", attempt + 1)
+    raise RuntimeError("the local model kept answering with its reasoning instead of the text")
+
+
+_LLAMA: dict[str, tuple[float, bool]] = {}
+
+
+def _is_llama_server(base: str) -> bool:
+    """The AI box answers Ollama's addresses but serves the writer with llama.cpp's llama-server. Asked once every ten minutes."""
+    at, yes = _LLAMA.get(base, (0.0, False))
+    if time.time() - at > 600:
+        try:
+            with urllib.request.urlopen(base + "/api/ps", timeout=4) as r:
+                yes = any("llama-server" in str(m.get("engine")) for m in json.loads(r.read()).get("models") or [])
+            _LLAMA[base] = (time.time(), yes)
+        except Exception:
+            pass                    # not reachable right now: keep what was known, ask again next time
+    return yes
+
+
+def _post_llama(base: str, body: dict[str, Any], timeout: float) -> dict[str, Any]:
+    """The same request to llama-server's own address, in the shape /api/chat answers. Only there can its thinking be switched off:
+    through /api/chat a full lyric prompt set it reasoning until the tokens or the time ran out (measured 2026-12-24: the same three
+    prompts came back as lyrics here, and as a timeout or pages of reasoning there)."""
+    o = body.get("options") or {}
+    v1 = {"model": body["model"], "messages": body["messages"], "max_tokens": o.get("num_predict", 1200), "temperature": o.get("temperature", 0.9),
+          "chat_template_kwargs": {"enable_thinking": False}}
+    req = urllib.request.Request(base + "/v1/chat/completions", data=json.dumps(v1).encode(), headers={"Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        c = (json.loads(r.read()).get("choices") or [{}])[0]
+    return {"message": c.get("message") or {}, "done_reason": c.get("finish_reason")}
 
 
 def _chat_locked(models, messages, max_tokens, temperature, timeout) -> str:
@@ -344,8 +553,11 @@ def _chat_locked(models, messages, max_tokens, temperature, timeout) -> str:
             body["think"] = "low"
         req = urllib.request.Request(base + "/api/chat", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=timeout or TIMEOUT) as r:
-                data = json.loads(r.read())
+            if base == _native_base() and _is_llama_server(base):
+                data = _post_llama(base, body, timeout or TIMEOUT)
+            else:
+                with urllib.request.urlopen(req, timeout=timeout or TIMEOUT) as r:
+                    data = json.loads(r.read())
             msg = data.get("message", {})
             content = (msg.get("content") or "").strip()
             if content:
@@ -501,7 +713,7 @@ def write_lyrics(topic: str, mood: str = "", style: str = "", length: str = "sta
         return "[Intro]\n[Verse]\n[Chorus]\n[Verse]\n[Chorus]\n[Bridge]\n[Chorus]\n[Outro]"
     structure = {
         "short": "[Verse 1] [Chorus] [Verse 2] [Chorus], about 90 seconds of singing",
-        "standard": "[Intro] [Verse 1] [Chorus] [Verse 2] [Chorus] [Bridge] [Chorus] [Outro], about 3 minutes",
+        "standard": song_shape(style),
         "long": "[Intro] [Verse 1] [Pre-Chorus] [Chorus] [Verse 2] [Pre-Chorus] [Chorus] [Bridge] [Chorus] [Outro], about 4 minutes (needs a 300 s duration)",
     }.get(length, "[Intro] [Verse 1] [Chorus] [Verse 2] [Chorus] [Bridge] [Chorus] [Outro]")
     user = f"Topic or idea: {topic.strip() or 'a night that felt like it mattered'}\n"
@@ -512,17 +724,19 @@ def write_lyrics(topic: str, mood: str = "", style: str = "", length: str = "sta
     user += f"Structure: {structure}\n"
     if extra_rules:
         user += f"Extra instructions: {extra_rules}\n"
+    user += "\n" + verse_rules(style)
     system = lyric_system_for(style)
     notes = craft_block(style, f"{topic} {mood}")
     if notes:
         system += "\n\n" + notes
     text = _chat([{"role": "system", "content": system}, {"role": "user", "content": user}], max_tokens=2500)
-    return clean_lyrics(text)
+    return fix_verses(clean_lyrics(text), style)
 
 
 def improve_lyrics(lyrics: str, instruction: str) -> str:
     user = f"Rewrite these lyrics. Instruction: {instruction}\nKeep the section tags. Keep what works.\n\n{lyrics}"
-    text = _chat([{"role": "system", "content": LYRIC_RULES}, {"role": "user", "content": user}], max_tokens=2500, temperature=0.7)
+    notes = craft_block("", instruction)
+    text = _chat([{"role": "system", "content": lyric_system_for("") + ("\n\n" + notes if notes else "") + "\n\n" + VERSE_RULES}, {"role": "user", "content": user}], max_tokens=2500, temperature=0.7)
     return clean_lyrics(text)
 
 
@@ -653,13 +867,14 @@ def invent_song(station: dict[str, Any], recent_titles: list[str] | None = None,
     elif writer == "chant":
         system_idea = CHANT_IDEA_RULES + nl + rules
     genre = (style.split(",")[1].strip() if style and "," in style else style) or "pop"
-    user_idea = f"Radio station mood: {desc}{nl}Genre it will be sung in (for tone only, do not mention it): {genre}{nl}"
+    channel = brief.get("channel") or ""       # the channel's own rules as one binding block (channel_rules.block)
+    user_idea = (channel + nl if channel else f"Radio station mood: {desc}{nl}") + f"Genre it will be sung in (for tone only, do not mention it): {genre}{nl}"
     if RAP_GENRE.search(style or ""):
         user_idea += RAP_PERSONA + (" The idea is a street story or a flex scene with names, streets, cars and amounts." if classic else
                                     " The idea is a street story or a flex scene with cars, amounts and who did what, and something that happens in it, on the theme given (a shootout is a shootout, opps are beef: not a family or a romance scene).") + nl
         if explicit:
             user_idea += "The idea itself has no swear words in it; the swearing belongs to the lyrics." + nl
-    if mood:
+    if mood and not channel:
         user_idea += mood + nl
     if brief.get("lane"):
         user_idea += brief["lane"] + nl
@@ -675,7 +890,7 @@ def invent_song(station: dict[str, Any], recent_titles: list[str] | None = None,
     if idea_block:
         user_idea += nl + idea_block
     topic_text = _chat([{"role": "system", "content": system_idea}, {"role": "user", "content": user_idea}],
-                       max_tokens=500, temperature=1.0, timeout=60, max_models=2)
+                       max_tokens=500, temperature=1.0, timeout=150, max_models=2)
     if idea_check:
         # the scene is compared with the ones this channel has already written; at most one more try, or two when
         # the caller can score ideas (idea_score: lower is better) - a retry can come back worse than the first,
@@ -687,7 +902,7 @@ def invent_song(station: dict[str, Any], recent_titles: list[str] | None = None,
             tries -= 1
             cand = _chat([{"role": "system", "content": system_idea},
                           {"role": "user", "content": user_idea + nl + again}],
-                         max_tokens=500, temperature=1.05, timeout=60, max_models=2)
+                         max_tokens=500, temperature=1.05, timeout=150, max_models=2)
             if idea_score is None:
                 best = cand
                 break
@@ -696,6 +911,8 @@ def invent_song(station: dict[str, Any], recent_titles: list[str] | None = None,
                 best, best_s = cand, s
             again = idea_check(cand)
         topic_text = best
+    if is_refusal(topic_text):
+        raise RuntimeError("the writer declined the idea")
     hook = ""
     if writer == "vivid":
         topic_text, hook = split_hook(topic_text)
@@ -710,7 +927,7 @@ def invent_song(station: dict[str, Any], recent_titles: list[str] | None = None,
             user += RAP_PERSONA + nl
             if explicit:
                 user += RAP_EXPLICIT + nl
-        if mood:
+        if mood and not channel:
             user += mood + nl
         if brief.get("lane"):
             user += brief["lane"] + nl
@@ -718,8 +935,8 @@ def invent_song(station: dict[str, Any], recent_titles: list[str] | None = None,
             user += perspective + nl
         if brief.get("place"):
             user += f"Place for this song (the one real place allowed; name it once or twice at most, in a verse, never in the title, the chorus, the intro or the outro): {brief['place']}{nl}"
-        user += (f"Sound of the station (do not use these words literally): {desc}{nl}Genre it will be sung in: {genre}{nl}"
-                 f"Structure: [Intro] [Verse 1] [Chorus] [Verse 2] [Chorus] [Bridge] [Chorus] [Outro], about 3 minutes{nl}{rules}{nl}")
+        user += ((channel + nl if channel else f"Sound of the station (do not use these words literally): {desc}{nl}") + f"Genre it will be sung in: {genre}{nl}"
+                 f"Structure: {song_shape(style, writer, station.get('duration_s'))}{nl}{rules}{nl}")
         if writer == "worship":
             user += ("The chorus is 2 to 4 lines and returns word for word. Sing to God and about God the whole way through; "
                      "vary the verses, each one says something new about Him.")
@@ -742,25 +959,25 @@ def invent_song(station: dict[str, Any], recent_titles: list[str] | None = None,
                      "image more than twice. The first line of Verse 1 drops us into the action, never the sun, the sky or the weather. "
                      "Read every line back: if it only exists to rhyme, or you would never say it to a friend, say it plainly instead.")
         else:
-            user += ("The chorus is 4 to 6 lines. Every line is a complete natural phrase a person would say out loud. Never end a line on a word just to rhyme; "
-                     "if the rhyme does not come naturally, do not rhyme. The singer lives the scene: never mention the song, the beat, "
+            user += ("The chorus is 4 short lines, or 8 built as 4 and 4. Every line is something a person would say out loud. The singer lives the scene: never mention the song, the beat, "
                      "writing lyrics, the studio, instruments or tempo. Vary the lines; do not reuse the same image more than twice. "
                      "The first line of Verse 1 is an action or an object, never the sun, the sky, the weather or the time of day. "
                      "Stay inside the one scene of the idea; do not add a lake, a truck, a beach or a bonfire unless the idea has one.")
             if not classic:
-                user += (" The singer is in the middle of what happens, doing things and saying things, never watching it from across "
+                user += (" The singer is in the middle of what happens, doing things, never watching it from across "
                          "a street or a room; tell what happened, not what the place looked like.")
         if lyric_block:
             user += nl + lyric_block
+        if verse_rules(style, writer):
+            user += nl + nl + verse_rules(style, writer)
         rap = bool(RAP_GENRE.search(style or "")) and writer not in ("worship", "chant")
         # the craft cards are the owner's plainspoken guides; a worship song gets only its own rulebook
-        notes = "" if writer in ("worship", "chant") else craft_block(style, f"{brief.get('theme_name', '')} {brief.get('theme_id', '')} {idea_seed} {topic_text[:300]}", desc)
-        if rap:
-            user = user.replace("Structure: [Intro] [Verse 1] [Chorus] [Verse 2] [Chorus] [Bridge] [Chorus] [Outro], about 3 minutes",
-                                "Structure: [Intro] [Verse 1] [Hook] [Verse 2] [Hook] [Bridge] [Hook] [Outro], about 3 minutes; verses 10 to 12 bars")
+        notes = "" if writer in ("worship", "chant") else craft_block(style, f"{brief.get('theme_name', '')} {brief.get('theme_id', '')} {idea_seed}", desc)
         system = lyric_system_for(style, writer) + ("\n\n" + notes if notes else "")
-        if not rap and writer == "plain":
-            voice = voice_block()
+        if brief.get("voice") and writer != "chant":
+            system += "\n\n" + brief["voice"]        # the channel's own songs, as examples of its voice
+        elif not rap and writer == "plain":
+            voice = "" if _outside() else voice_block()      # those verses have real names in them
             if voice:
                 system += "\n\n" + voice
         lyrics = clean_lyrics(_chat([{"role": "system", "content": system}, {"role": "user", "content": user}], max_tokens=2500, temperature=0.7 if not rap else 0.8, timeout=150, max_models=2))
@@ -923,6 +1140,125 @@ def _restore_chorus(lyrics: str) -> str:
 RHYME_FLOOR = 0.3
 
 
+def syllables(line: str) -> int:
+    n = 0
+    for w in re.findall(r"[a-z']+", re.sub(r"\([^)]*\)", "", (line or "").lower())):
+        ph = _cmu().get(w.strip("'")) or _cmu().get(re.sub(r"in'$", "ing", w))
+        if ph:
+            n += sum(1 for p in ph if re.sub(r"\d", "", p) in _CMU_VOWELS)
+        else:
+            core = re.sub(r"[^a-z]", "", w)
+            n += max(1, len(re.findall(r"[aeiouy]+", re.sub(r"e$", "", core) or core)))
+    return n
+
+
+_QUOTED = re.compile(r"[\"\u201c\u201d]|(?:^|[\s,])['\u2018](?=[A-Z])")
+_STOCK = re.compile(r"\b(ghosts?|shadows?|storms?|fate|echo(?:es)?|tapestry|symphony|journey|beacon|solace|realm|yearning|the scene)\b", re.I)
+
+
+def _slant(a: str, b: str) -> bool:
+    """rhymes(), plus the looser pairs the guide counts as normal (home/drove, stuck/up, clothes/stove): same vowel, soft or plural endings."""
+    if rhymes(a, b):
+        return True
+    if not a or not b or a.lower() == b.lower():
+        return False
+    ra, rb = _rhyme_part(a), _rhyme_part(b)
+    if not ra or not rb or ra[0] != rb[0]:
+        return False
+    soft = {"S", "Z", "F", "V", "TH", "DH", "SH", "ZH", "M", "N", "NG", "L", "R"}
+    ca, cb = ra[1:], rb[1:]
+    if ca and cb and ca[-1] in soft and cb[-1] in soft:
+        return True
+    strip = lambda c: c[:-1] if len(c) > 1 and c[-1] in ("S", "Z") else c
+    ca, cb = strip(ca), strip(cb)
+    return bool(ca and cb) and (ca[-1] == cb[-1] or (ca[-1] in _STOPS and cb[-1] in _STOPS))
+
+
+def rhyme_scheme(lines: list[str]) -> str:
+    """AABB, ABAB, ABCB or '' for four lines."""
+    e = [(re.findall(r"[A-Za-z']+", re.sub(r"\([^)]*\)", "", l)) or [""])[-1] for l in lines[:4]]
+    if len(e) < 4:
+        return ""
+    if _slant(e[0], e[1]) and _slant(e[2], e[3]):
+        return "AABB"
+    if _slant(e[1], e[3]):
+        return "ABAB" if _slant(e[0], e[2]) else "ABCB"
+    return ""
+
+
+def verse_faults(lyrics: str) -> list[dict[str, Any]]:
+    """The guide's measurable verse rules, checked: 4 to 8 lines, a rhyme in every four, not the chorus's pattern, no word rhymed with
+    itself, lines that sing to one tune, nobody quoted, no stock imagery. [{name, body, why: [..]}] for the verses that miss."""
+    out = []
+    secs = re.findall(r"\[([^\]]+)\][ \t]*\n(.*?)(?=\n\s*\[|\Z)", lyrics or "", re.S)
+    chorus = next((rhyme_scheme([l for l in b.splitlines() if l.strip()]) for n, b in secs if re.match(r"(chorus|hook)", n.strip(), re.I)), "")
+    for name, body in secs:
+        if not name.strip().lower().startswith("verse"):
+            continue
+        lines = [l.strip() for l in body.splitlines() if l.strip()]
+        words = [re.findall(r"[A-Za-z']+", re.sub(r"\([^)]*\)", "", l)) for l in lines]
+        ends = [w[-1] if w else "" for w in words]
+        why = []
+        if not 4 <= len(lines) <= 8:
+            why.append(f"it has {len(lines)} lines (4 or 8 wanted)")
+        pairs = len(lines) == 6 and all(_slant(ends[i], ends[i + 1]) for i in (0, 2, 4))
+        for i in range(0, 0 if pairs else len(ends) - 3, 4):
+            got = rhyme_scheme(lines[i:i + 4])
+            if not got:
+                why.append(f"lines {i + 1} to {i + 4} do not rhyme ({' / '.join(ends[i:i + 4])}): rhyme line {i + 2} with line {i + 4}, or write two pairs")
+            elif got == "AABB" == chorus:
+                why.append(f"lines {i + 1} to {i + 4} rhyme in pairs like the chorus: rhyme only line {i + 2} with line {i + 4}")
+        for i in range(len(ends)):
+            if any(ends[i].lower() == ends[k].lower() for k in (i + 1, i + 2) if k < len(ends)) and ends[i]:
+                why.append(f"two lines close together end on the same word ({ends[i]})")
+                break
+        n = [syllables(l) for l in lines]
+        if n and (max(n) - min(n) > 5 or sum(n) / len(n) > 11.5):
+            why.append(f"the lines are uneven or too long ({', '.join(map(str, n))} syllables; about 8 each wanted)")
+        if _QUOTED.search(body):
+            why.append("somebody is quoted: tell what was said without quotation marks")
+        stock = _STOCK.findall(body)
+        if stock:
+            why.append("it uses stock imagery the owner never wants (" + ", ".join(sorted({w.lower() for w in stock})) + ")")
+        if why:
+            out.append({"name": name.strip(), "body": body.strip(), "why": why})
+    return out
+
+
+def fix_verses(lyrics: str, style: str = "", writer: str = "plain", ok=None, tries: int = 2) -> str:
+    """Send back only the verses that break the guide's measurable rules, one at a time and with the reason; the new verse is
+    kept only when it breaks fewer. `ok(new, old)` lets the caller refuse a verse (a banned word that came back). Plain sung
+    lyrics only: rap has bars, a vivid channel's own polish found that asking for rhyme brought filler back."""
+    if writer != "plain" or (style and RAP_GENRE.search(style)) or not lyrics:
+        return lyrics
+    try:
+        ends = [l.split()[-1] for l in lyrics.splitlines() if l.strip() and not l.strip().startswith(("[", "("))]
+        if sum(1 for w in ends if _rhyme_part(w) is not None) < 0.7 * max(1, len(ends)):
+            return lyrics                      # not English (Spanish, Hebrew): these ears cannot judge its rhymes
+        for v in verse_faults(lyrics):
+            best, faults = v["body"], len(v["why"])
+            why = v["why"]
+            for _ in range(tries):
+                user = (f"Here is a song. Only [{v['name']}] needs work: " + "; ".join(why) + ".\n\n" + lyrics +
+                        f"\n\nWrite [{v['name']}] again: the same story and the same details, told better. Change whole lines, not just the last word. "
+                        "4 lines or 8 lines. Answer with the verse lines only: no tag, no notes.\n\n" + VERSE_RULES)
+                out = clean_lyrics(_chat([{"role": "system", "content": lyric_system_for(style)}, {"role": "user", "content": user}],
+                                         max_tokens=500, temperature=0.7, timeout=90, max_models=2))
+                body = "\n".join(l for l in out.splitlines() if l.strip() and not l.strip().startswith("["))
+                left = verse_faults(f"[{v['name']}]\n{body}")
+                n = len(left[0]["why"]) if left else 0
+                if body and n < faults and (ok is None or ok(body, best)):
+                    best, faults, why = body, n, (left[0]["why"] if left else [])
+                if not faults:
+                    break
+            if best != v["body"]:
+                lyrics = lyrics.replace(v["body"], best, 1)
+                LOG.info("llm: rewrote [%s] (%s)%s", v["name"], "; ".join(v["why"]), f", still: {'; '.join(why)}" if why else "")
+    except Exception as e:
+        LOG.info("llm: the verse check was skipped (%s)", e)
+    return lyrics
+
+
 def vivid_polish(lyrics: str, style: str = "", hook: str = "") -> str:
     """The summer pop writer's own clean-up. Free fixes first (an ALL CAPS hook, a chorus missing after Verse 2), then
     at most one LLM call for the lines that only exist to rhyme (vivid_weak_lines), a chorus that lost its hook, or a
@@ -992,8 +1328,9 @@ def _worship_idea(topic_text: str, system_idea: str, user_idea: str) -> str:
 
 def one_more_verse(lyrics: str, style: str = "", writer: str = "plain") -> str:
     """For 'Extend this song': one more verse that carries the story on, in the song's own voice. Lines only."""
-    system = lyric_system_for(style, writer)
-    user = ("Here is a finished song. Write ONE more verse (4 to 6 lines) that carries the same story one step further, in the "
+    notes = "" if writer in ("worship", "chant") else craft_block(style)
+    system = lyric_system_for(style, writer) + ("\n\n" + notes if notes else "") + "\n\n" + verse_rules(style, writer)
+    user = ("Here is a finished song. Write ONE more verse (4 lines, or 8) that carries the same story one step further, in the "
             "same voice, the same person and the same line length; it goes after the last chorus. Output only the verse lines, "
             "no tag, no commentary.\n\n" + lyrics)
     text = clean_lyrics(_chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -1014,7 +1351,7 @@ def song_subject(original: list[str], chorus: list[str], track: str = "", artist
               "no phrases from the song, and do not name the song or who sang it. Output only the four sentences.")
     user = f"The lyrics:\n{words}\n\nThe chorus:\n{hook}"
     try:
-        return _chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
+        return helper_chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
                      max_tokens=300, temperature=0.3, timeout=90, max_models=2).strip()
     except Exception as e:
         LOG.warning("could not read what '%s' is about (%s)", track or "a song", e)
@@ -1030,7 +1367,7 @@ def verses_fit(about: str, chorus: list[str], verses: str) -> str:
               'with JSON only: {"fits": true} or {"fits": false, "fix": "one sentence: what the verses should be about instead"}.')
     user = f"What the song is about:\n{about}\n\nThe chorus:\n" + "\n".join(chorus) + f"\n\nThe new verses:\n{verses}"
     try:
-        raw = _chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
+        raw = helper_chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
                     max_tokens=120, temperature=0.1, timeout=60, max_models=2)
         m = re.search(r"\{.*\}", raw or "", re.S)
         data = json.loads(m.group(0)) if m else {}
@@ -1075,13 +1412,13 @@ def write_around_chorus(chorus: list[str], style: str = "", brief: dict[str, Any
         user += brief["lane"] + nl     # a heavy sound writes like its bands (lanes.py), in the verses too (1.11.3)
     if brief.get("perspective"):
         user += brief["perspective"] + nl
-    if station_desc:
+    if brief.get("channel"):
+        user += brief["channel"] + nl
+    elif station_desc:
         user += f"Sound of the station (do not use these words literally): {station_desc}{nl}"
     if genre:
         user += f"Genre it will be sung in: {genre}{nl}"
-    structure = ("[Intro] [Verse 1] [Hook] [Verse 2] [Hook] [Bridge] [Hook] [Outro]; verses 10 to 12 bars" if rap else
-                 "[Intro] [Verse 1] [Chorus] [Verse 2] [Chorus] [Bridge] [Chorus] [Outro]")
-    user += f"Structure: {structure}, about 3 minutes. Write the {tag.lower()} out in full every time it comes back.{nl}"
+    user += f"Structure: {song_shape(style, str(brief.get('writer') or 'plain'), brief.get('seconds'))}. Write the {tag.lower()} out in full every time it comes back.{nl}"
     if brief.get("rules"):
         user += brief["rules"] + nl
     writer = str(brief.get("writer") or "plain")
@@ -1090,16 +1427,18 @@ def write_around_chorus(chorus: list[str], style: str = "", brief: dict[str, Any
         user += ("Every line is sung to God or about Him, short and strong, in words a room could sing back after one listen. "
                  "Never end a line on a word just to rhyme. Never mention the song, the beat, writing lyrics, the studio or tempo.")
     else:
-        user += ("Every line is a complete natural phrase a person would say out loud. Never end a line on a word just to rhyme; "
-                 "if the rhyme does not come naturally, do not rhyme. The singer lives the story: never mention the song, the beat, "
+        user += ("Every line is something a person would say out loud. The singer lives the story: never mention the song, the beat, "
                  "writing lyrics, the studio, instruments or tempo. The first line of Verse 1 is an action or an object, never the "
                  "sun, the sky, the weather or the time of day.")
     if lyric_block:
         user += nl + lyric_block
+    user += nl + nl + verse_rules(style, writer)
     notes = "" if writer == "worship" else craft_block(style, " ".join(chorus), station_desc)
     system = lyric_system_for(style, writer) + ("\n\n" + notes if notes else "")
-    if not rap and writer != "worship":
-        voice = voice_block()
+    if brief.get("voice"):
+        system += "\n\n" + brief["voice"]
+    elif not rap and writer != "worship":
+        voice = "" if _outside() else voice_block()
         if voice:
             system += "\n\n" + voice
     text = clean_lyrics(_chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -1148,7 +1487,9 @@ def write_to_sheet(budget_text: str, style: str = "", brief: dict[str, Any] | No
         user += brief["mood"] + nl
     if brief.get("perspective"):
         user += brief["perspective"] + nl
-    if station_desc:
+    if brief.get("channel"):
+        user += brief["channel"] + nl
+    elif station_desc:
         user += f"Sound of the station (do not use these words literally): {station_desc}{nl}"
     if genre:
         user += f"Genre it will be sung in: {genre}{nl}"
@@ -1159,15 +1500,19 @@ def write_to_sheet(budget_text: str, style: str = "", brief: dict[str, Any] | No
         user += ("Every line is sung to God or about Him, short and strong. Never end a line on a word just to rhyme; never mention "
                  "the song, the tune, the melody, writing lyrics, the studio or tempo. Output only the tagged lyrics.")
     else:
-        user += ("Every line is a complete natural phrase a person would say out loud. Never end a line on a word just to rhyme; "
-                 "if the rhyme does not come naturally, do not rhyme. The singer lives the story: never mention the song, the tune, "
+        user += ("Every line is something a person would say out loud. The singer lives the story: never mention the song, the tune, "
                  "the melody, writing lyrics, the studio, instruments or tempo. Output only the tagged lyrics.")
     if lyric_block:
         user += nl + lyric_block
+    if writer != "chant":
+        user += (nl + nl + "HOW TO WRITE THE VERSES (the owner's lyric guide; the line and syllable counts above still come first):" + nl + _VERSE_STORY +
+                 "- In every four lines, line 2 and line 4 rhyme; near rhymes are the default.")
     notes = "" if writer == "worship" else craft_block(style, topic or budget_text[:200], station_desc)
     system = lyric_system_for(style, writer) + ("\n\n" + notes if notes else "")
-    if not rap and writer != "worship":
-        voice = voice_block()
+    if brief.get("voice"):
+        system += "\n\n" + brief["voice"]
+    elif not rap and writer != "worship":
+        voice = "" if _outside() else voice_block()
         if voice:
             system += "\n\n" + voice
     return clean_lyrics(_chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -1180,7 +1525,7 @@ def rewrite_lines(lyrics: str, instruction: str, style: str = "", writer: str = 
     is kept. Called at most once per song, and never when the channel is running low."""
     if not (instruction or "").strip() or not (lyrics or "").strip():
         return lyrics
-    system = lyric_system_for(style, writer)
+    system = lyric_system_for(style, writer) + ("" if writer == "chant" else "\n\n" + KEEP_VERSES)
     user = (f"{instruction}\n\nHere are the lyrics. Return the WHOLE song with the same section tags and the same "
             f"number of lines, changing only what was asked for.\n\n{lyrics}")
     try:
@@ -1203,7 +1548,7 @@ def rewrite_section(name: str, body: str, instruction: str, style: str = "", tri
     want = [l for l in (body or "").splitlines() if l.strip()]
     if not want or not (instruction or "").strip():
         return ""
-    system = lyric_system_for(style, writer)
+    system = lyric_system_for(style, writer) + ("" if writer == "chant" else "\n\n" + KEEP_VERSES)
     user = (f"{instruction}\n\nThe section is [{name}], {len(want)} lines. Answer with exactly {len(want)} lines of lyrics "
             f"and nothing else: no section tag, no notes, no quotes, no markdown.\n\n" + "\n".join(want))
     for _ in range(max(1, tries)):
@@ -1228,6 +1573,8 @@ def quick_ok(timeout: int = 15, cold_timeout: int = 150) -> bool:
     """True if the preferred model answers a one-token prompt quickly (used before unattended radio planning).
     Skips the probe when the model answered within the last 3 minutes; waits for any in-flight request first."""
     global _last_ok, _primary_down_until
+    if current_model() == "sonnet" and bridge_ok():
+        return True                    # Claude writes this one: a local model paused for a render does not matter
     if time.time() - _last_ok < 180:
         return True
     body = {"model": MODELS[0], "prompt": "Say OK", "stream": False, "keep_alive": KEEP_ALIVE, "options": {"num_predict": 4, "num_ctx": NUM_CTX}}

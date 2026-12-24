@@ -51,7 +51,7 @@ def _db():
 def public_station(st: dict[str, Any]) -> dict[str, Any]:
     nu = st.get("next_up") or None
     # the name only: a channel's description is its sound prompt, the owner's own writing, not a listener's business
-    return {"id": st["id"], "name": st.get("name"), "color": st.get("color"), "live": live.is_live(st),
+    return {"id": st["id"], "name": st.get("name"), "second_name": st.get("real_name"), "color": st.get("color"), "live": live.is_live(st),
             "instrumental": bool(st.get("instrumental")), "ready": int(st.get("ready") or 0),
             "cooking": {"title": nu.get("title"), "status": nu.get("status"), "progress": nu.get("progress") or 0} if nu else None}
 

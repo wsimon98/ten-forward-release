@@ -1,16 +1,24 @@
 # CRAFT — songwriting cards for the Ten Forward lyric writer
 
-Compact, prompt-ready craft notes for the local lyric model (qwen2.5:14b, 4k context).
+Compact, prompt-ready craft notes for the local lyric model (first written for qwen2.5:14b with a 4k context).
 Everything here is meant to be pasted verbatim into a prompt; nothing is prose for humans except this file.
 
 The source texts are not distributed with Ten Forward: only these distilled cards, which are written
 for the model to read.
 
+## The owner's own guide comes first (2026-12-23)
+
+The cards were cut to fit a 14B model with a 4k context. The writer is bigger now, so on the owner's machine it gets the real guide:
+`craft/sources/*SONGWRITING-SKILL.md` (sections 1 to 4 and 9 in full, plus the genre notes that match) and verses from the owner's own
+songs (`craft/sources/voice-songs.txt`). Both are private, not in git and not in a release, and are read fresh for every song: edit the
+file and the next song follows. guide.py does this. The core cards below are then left out and up to 5 topic cards ride along as extra detail.
+Without those files (a release) the core cards and the built-in rules in llm.py do the work, as described here.
+
 ## What was distilled from which source
 
 | Source (craft/sources/) | Went into |
 |---|---|
-| Dummy Guide to Lyricism and Rhymes (27 chapters) | craft_notes.json: all 7 core cards; the structure, hook, rhyme, imagery, storytelling, vocal-layering, genre (hip-hop, pop, country, rock, post-hardcore, folk, blues, EDM, jazz) and process cards |
+| Dummy Guide to Lyricism and Rhymes (27 chapters) | craft_notes.json: the core cards; the structure, hook, rhyme, imagery, storytelling, vocal-layering, genre (hip-hop, pop, country, rock, post-hardcore, folk, blues, EDM, jazz) and process cards |
 | suno-genres (853 styles + co-existing styles) | genres.json: 137 radio-usable genres, 12 families, up to 6 pairings each |
 | riffusion prompt | sound-prompt, sound-design, instrumental, tempo cards; the recipe below |
 | Music-Writing-Project-Orientation | core-format and core-voice cards (labels, [cues], (backing vocals), ad-libs only when natural, places spelled the way they are said), exclude-prompt card, the seven-part sound prompt |
@@ -20,7 +28,7 @@ Skipped from suno-genres: non-music entries (gong, hypnosis, language, sound, ra
 
 ## Counts
 
-- craft_notes.json: 7 core cards (227 words total, always injected) + 68 topic cards (each 80 words or fewer; longest is 64).
+- craft_notes.json: 8 core cards (always injected when the owner's guide is not installed) + 68 topic cards (each 80 words or fewer; longest is 64).
 - genres.json: 137 genres in 12 families: pop 13, rock 17, hip-hop 12, country 9, electronic 15, rnb-soul 12, jazz-blues 12, folk-world 15, classical 7, metal-punk 12, ambient-chill 8, other 5.
 - pairs_with is ranked by co-occurrence count weighted by family closeness (same family x3, neighbouring family x2, other x1, instrument x0.6); low-count pairings outside the genre's own family (honky tonk + grindcore, mariachi + emo) are dropped, and sub-genres that merely contain the name (deep house under house) are demoted. Thin genres list fewer than 6 (outlaw country and contemporary country only pair with country; broadway has no usable data and lists none); the app should fall back to the family list in that case.
 
@@ -35,7 +43,7 @@ structure, hook, chorus, verse, bridge, prechorus, intro, outro, rhyme, slant-rh
 3. Add 1 topic card matching the genre. Map the genres.json family to a tag: country -> country; hip-hop -> hip-hop (or rap-flow for a second verse pass); rock -> rock; metal-punk -> metal or punk or emo-hardcore; rnb-soul -> rnb-soul or gospel-worship; jazz-blues -> jazz or blues; electronic -> edm; folk-world -> folk; pop -> pop; classical and ambient-chill -> instrumental.
 4. Instrumental briefs: skip theme cards, inject instrumental + sound-design instead.
 5. Sound prompt generation: inject sound-prompt, tempo and mood-words, plus the chosen genre's pairs_with list from genres.json.
-Budget: core + 3 cards is roughly 500 words / 700 tokens, leaving the 4k window for the brief and the lyric itself.
+Budget: core + 3 cards is roughly 500 words / 700 tokens, well inside the 12k window (config llm_num_ctx).
 
 ## Ten rules from the guide (one line each, paraphrased, chapter noted)
 

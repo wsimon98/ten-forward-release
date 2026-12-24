@@ -95,9 +95,10 @@ def tags_for(style: str = "", theme_text: str = "", station_text: str = "") -> l
     return seen
 
 
-def notes(style: str = "", theme_text: str = "", station_text: str = "", max_cards: int = 3, rng: random.Random | None = None, instrumental: bool = False) -> str:
+def notes(style: str = "", theme_text: str = "", station_text: str = "", max_cards: int = 3, rng: random.Random | None = None, instrumental: bool = False, core: bool = True) -> str:
     """The craft block for a lyric prompt: every core card + up to `max_cards` topic cards matching the song (genre first,
-    then theme), each as one line. Empty string when no notes are installed. About 350 to 480 tokens."""
+    then theme), each as one line. Empty string when no notes are installed. About 350 to 480 tokens.
+    `core=False`: the owner's full guide is in the prompt already (guide.py), so only the topic cards."""
     _load()
     if instrumental or not _NOTES or not _NOTES.get("core"):
         return ""
@@ -121,7 +122,9 @@ def notes(style: str = "", theme_text: str = "", station_text: str = "", max_car
         rng.shuffle(pool)
         picked += pool[: max_cards - len(picked)]
     lines = ["Songwriting craft (follow these; they come from the owner's own writing guides):"]
-    for c in _NOTES["core"]:
+    if not core:
+        lines = ["More craft for this kind of song (the guide above wins where they disagree):"]
+    for c in _NOTES["core"] if core else []:
         lines.append(f"- {c['title']}: {c['text']}")
     for c in picked:
         lines.append(f"- {c['title']}: {c['text']}")

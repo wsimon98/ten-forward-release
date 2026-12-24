@@ -845,7 +845,7 @@ def api_list():
     stations = []
     for st in db.query("stations", "enabled=1", order="sort ASC, created ASC"):
         where, params = radio.station_songs_where(db, st["id"])
-        stations.append({"id": st["id"], "name": st.get("name"), "explicit": bool(st.get("explicit")), "instrumental": bool(st.get("instrumental")),
+        stations.append({"id": st["id"], "name": st.get("name"), "real_name": st.get("real_name"), "explicit": bool(st.get("explicit")), "instrumental": bool(st.get("instrumental")),
                          "ready": db.count("songs", (f"({where}) AND " if where else "") + "status='ready' AND COALESCE(banned,0)=0", params)})
     return {"screens": [_summary(n) for n in list_screens()], "themes": themes(), "effects": list(EFFECTS), "pack": pack_videos(),
             "stations": stations, "min_songs_default": MIN_SONGS_DEFAULT}

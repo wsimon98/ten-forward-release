@@ -66,7 +66,8 @@ CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 CREATE INDEX IF NOT EXISTS idx_play_queue_sort ON play_queue(sort, created);
 """
 
-JSON_FIELDS = {"songs": ("loras", "files", "tags", "cover_of"), "stations": ("style_prompts", "loras", "themes", "banned_topics", "fusions", "post_fx", "blend"), "jobs": ("params",),
+JSON_FIELDS = {"songs": ("loras", "files", "tags", "cover_of"), "stations": ("style_prompts", "loras", "themes", "banned_topics", "fusions", "post_fx", "blend",
+                            "custom_topics", "custom_words", "custom_themes"), "jobs": ("params",),
                "lyric_features": ("features", "guidance"), "lrclib_cache": ("features",), "corpus_profile": ("profile",), "arrangements": ("info",)}
 KEY_COLUMNS = {"lyrics_used": "hash", "settings": "key", "sessions": "token", "lyric_features": "song_id", "corpus_profile": "lane",
                "station_plays": "station_id"}
@@ -106,8 +107,10 @@ class DB:
                          ("cover_chance", "REAL"), ("steps", "INTEGER"), ("rewrite_chance", "REAL"),
                          ("cover_from", "TEXT"), ("cover_pick", "TEXT"), ("interp_chance", "REAL"), ("writer", "TEXT"),
                          ("lyrics_lock", "INTEGER DEFAULT 0"), ("lock_text", "TEXT"), ("lock_shape", "TEXT"), ("cover_whole", "INTEGER DEFAULT 0"), ("own_language", "TEXT"),
-                         ("blend", "TEXT"), ("real_name", "TEXT"),
-                         ("live", "INTEGER DEFAULT 0")):  # live: everyone tuned in hears the same song at the same moment (live.py)  # 1.13.1: real_name = the name behind the colour name  # 1.13 mash: [{"id": channel, "weight": n}, ...] (radio.blend_of)
+                         ("blend", "TEXT"), ("real_name", "TEXT"), ("export_folder", "TEXT"),   # export_folder: where its hearted songs are saved; stays put when the channel is renamed
+                         ("custom_topics", "TEXT"), ("custom_words", "TEXT"), ("custom_themes", "TEXT"),   # the owner's own keywords (channel_rules.py)
+                         ("writer_model", "TEXT"),   # which brain writes the lyrics: NULL/local or sonnet (llm.WRITER_MODELS)
+                         ("live", "INTEGER DEFAULT 0")):  # live: everyone tuned in hears the same song at the same moment (live.py)  # 1.13.1: real_name = the second name (the colour name), still answered to  # 1.13 mash: [{"id": channel, "weight": n}, ...] (radio.blend_of)
             if col not in cols:
                 self._conn.execute(f"ALTER TABLE stations ADD COLUMN {col} {ddl}")
         cols = {r[1] for r in self._conn.execute("PRAGMA table_info(voices)")}

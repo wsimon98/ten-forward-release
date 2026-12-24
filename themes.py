@@ -346,6 +346,19 @@ def adhoc_theme(text: str) -> dict[str, Any]:
 
 
 def allowed_themes(station: dict[str, Any]) -> list[dict[str, Any]]:
+    """The channel's pool: its ticked themes (none ticked = the whole catalog) plus the owner's custom topics for this channel.
+    Custom topics share about half the turns however long the built-in list is, so one that was just typed in is heard soon."""
+    pool = _ticked_themes(station)
+    import channel_rules
+    mine = [adhoc_theme(t) for t in channel_rules.topics(station)]
+    mine = [t for t in {t["id"]: t for t in mine}.values() if t["id"] not in {p["id"] for p in pool}]
+    if mine:
+        each = max(1.0, sum(t.get("weight", 5) for t in pool) / len(mine))
+        pool = pool + [{**t, "weight": each} for t in mine]
+    return pool
+
+
+def _ticked_themes(station: dict[str, Any]) -> list[dict[str, Any]]:
     wanted = station.get("themes") or []
     if not wanted or "*" in wanted:
         return list(THEMES)
@@ -426,7 +439,7 @@ def language_rule(station: dict[str, Any], style: str = "") -> str:
     nothing told the writer, and the style lines said 'English'. Read from the style line's language tags (the words
     before the genre) and the channel's name and description."""
     head = ", ".join((style or "").split(",")[:2])
-    about = f"{station.get('name') or ''} {station.get('description') or ''}"
+    about = f"{station.get('name') or ''} {station.get('real_name') or ''} {station.get('description') or ''}"
     spanish = bool(_SPANISH.search(head))
     english = "english" in head.lower()
     if _SPANGLISH.search(about) or _SPANGLISH.search(style or "") or (spanish and english):
@@ -722,7 +735,7 @@ def _fusion_set(station: dict[str, Any]) -> dict[str, Any]:
     key = (station.get("fusion_set") or "").lower()
     if key in FUSION_SETS:
         return FUSION_SETS[key]
-    text = " ".join([station.get("id", ""), station.get("name", ""), station.get("description", ""), " ".join(station.get("style_prompts") or [])]).lower()
+    text = " ".join([station.get("id", ""), station.get("name") or "", station.get("real_name") or "", station.get("description") or "", " ".join(station.get("style_prompts") or [])]).lower()
     if "sleep" in text or "lullab" in text or "meditat" in text:
         return FUSION_SETS["sleep"]
     if "bedroom pop" in text or "bieber" in text or "eilish" in text or "joji" in text or "blue hour" in text:

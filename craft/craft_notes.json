@@ -6,6 +6,11 @@
    "text": "Verse 4-8 lines, each adding new information. Pre-chorus 2-4. Chorus 4-8; four is often perfect. Bridge 4-8, one new angle. Over the limit? Cut or merge, never add."
   },
   {
+   "id": "core-verse",
+   "title": "The verse tells the story",
+   "text": "4-8 lines of plain talk, 7-12 syllables each. Every verse adds something new and leads toward the chorus: verse 1 the situation, verse 2 a consequence or a later moment. ABCB or ABAB with near rhymes. Cut any line that moves nothing."
+  },
+  {
    "id": "core-hook",
    "title": "The chorus is the hook",
    "text": "The chorus carries the title, sung at least twice, in the simplest words and shortest lines. It states the plain truth the verses circle. Repeat it word for word."
@@ -13,7 +18,7 @@
   {
    "id": "core-show",
    "title": "Show, do not tell",
-   "text": "Name the truck, the town, the year, the smell of the kitchen. Give evidence of the feeling and let the listener name it; never write the emotion word."
+   "text": "Give evidence of the feeling and let the listener name it; never write the emotion word. The evidence is what somebody did or said, and one particular thing only this singer would mention. Never a list of objects."
   },
   {
    "id": "core-rhyme",

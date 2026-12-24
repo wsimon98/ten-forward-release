@@ -23,7 +23,7 @@
   // needle. The channel under the needle after the strip settles is the one tuned in; scrolling past three
   // channels on the way to a fourth tunes only the fourth.
   function renderStrip() {
-    const items = state.stations.map((s) => `<button class="ch ${s.id === state.station ? "on" : ""}" data-id="${esc(s.id)}" style="--c:var(--${esc(s.color || "dim")})"><i></i>${esc(s.name)}<small>${chipNote(s)}</small></button>`).join("");
+    const items = state.stations.map((s) => `<button class="ch ${s.id === state.station ? "on" : ""}" data-id="${esc(s.id)}" style="--c:var(--${esc(s.color || "dim")})"><i></i>${esc(s.name)}${s.second_name ? `<em>${esc(s.second_name)}</em>` : ""}<small>${chipNote(s)}</small></button>`).join("");
     strip.innerHTML = `<div class="pad"></div>${items || '<div class="hint">No channels are open right now.</div>'}<div class="pad"></div>`;
     strip.querySelectorAll(".ch").forEach((b) => b.addEventListener("click", () => { scrollToId(b.dataset.id, true); tuneIn(b.dataset.id); }));
     markCentred();
@@ -39,7 +39,9 @@
     const b = centred();
     state.centred = b ? b.dataset.id : null;
     chips().forEach((x) => x.classList.toggle("on", x === b));
-    $("#dial-name").textContent = b ? (byId(b.dataset.id) || {}).name || "" : "";
+    const at = b ? byId(b.dataset.id) || {} : {};
+    $("#dial-name").textContent = at.name || "";
+    if (at.second_name) { const em = document.createElement("em"); em.textContent = at.second_name; $("#dial-name").append(" ", em); }
   }
   function scrollToId(id, smooth) {
     const b = chips().find((x) => x.dataset.id === id);

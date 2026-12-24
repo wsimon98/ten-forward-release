@@ -65,6 +65,9 @@ DEFAULTS: dict[str, tuple[str, Any, str, str, str, str]] = {
                        "0 = never delete anything. A channel can override this in its own settings.", "songs"),
     "banned_retention_h": ("TF_BANNED_RETENTION_H", 24.0, "float", "Keep 'never again' songs for (hours)",
                            "A banned song is held this long so it is not planned again straight away.", "songs"),
+    "flac_masters": ("TF_FLAC_MASTERS", True, "bool", "Store full-quality audio as FLAC",
+                     "The same sound in a little over half the space. Done while no song is being made; each file is compared "
+                     "with its original before the original goes.", "songs"),
     # ---- radio
     "yield_to_asks": ("TF_YIELD_TO_ASKS", True, "bool", "Let what you ask for interrupt a background song",
                       "When another app sharing the card (through the GPU butler) asks for it, the card is handed over straight away "
@@ -144,7 +147,7 @@ DEFAULTS: dict[str, tuple[str, Any, str, str, str, str]] = {
                 "An Ollama (or any OpenAI-compatible) server. Ollama's own address is http://127.0.0.1:11434/v1.", "llm"),
     "llm_models": ("TF_LLM_MODELS", "qwen2.5:14b", "str", "Lyric writer model(s)",
                    "Comma separated, first one wins. qwen2.5:14b on a 24 GB card, qwen2.5:7b on a smaller one.", "llm"),
-    "llm_num_ctx": ("TF_LLM_NUM_CTX", 4096, "int", "Context size", "", "llm"),
+    "llm_num_ctx": ("TF_LLM_NUM_CTX", 12288, "int", "Context size", "", "llm"),
     "llm_keep_alive": ("TF_LLM_KEEP_ALIVE", "10m", "str", "Keep the model loaded for",
                        "The writer shares the GPU with the music model, so it lets go after a while.", "llm"),
     "llm_timeout_s": ("TF_LLM_TIMEOUT", 180, "int", "Timeout (seconds)", "", "llm"),

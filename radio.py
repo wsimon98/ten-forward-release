@@ -25,6 +25,7 @@ from typing import Any
 
 import lanes
 import lyric_lock
+import channel_rules
 import themes
 from db import DB, new_id
 
@@ -761,6 +762,8 @@ def _cover_for(db: DB, station: dict[str, Any], style: str) -> dict[str, Any] | 
     outside lyric source AND gives the channel (or the dial) a covers share."""
     try:
         import lyric_intel
+        if not lyric_intel.mix.source(station)["ok"]:
+            return None                                  # nothing to cover: this channel is all original
         chance = lyric_intel.cover_chance(station)
         interp = station.get("interp_chance")
         if interp is None:
@@ -828,6 +831,12 @@ def interpolation_writer(db: DB, station: dict[str, Any], style: str):
             brief["lane"] = lane["text"].split(" The chorus has at least")[0]
         prep = _prepare_guidance(db, station, brief)
         prep.update(budget, place="")
+        chant = llm.writer_of(station) == "chant"
+        picks = {} if chant else channel_rules.pick(db, station)
+        voices = [] if chant else channel_rules.examples(db, station, style, " ".join(hook) if hook else track)
+        if not chant:
+            brief["channel"] = channel_rules.block(station, brief.get("mood", ""), picks, real_chorus=True)
+            brief["voice"] = channel_rules.voice(voices)
         topic = f"built around the chorus of '{track}' by {artist}"
 
         def draft() -> tuple[str | None, int]:
@@ -840,6 +849,7 @@ def interpolation_writer(db: DB, station: dict[str, Any], style: str):
             reviewed, _ = _review_lyrics(db, station, verses, topic, prep, style)
             if scene:
                 reviewed = _temper_lines(reviewed, temper, style)   # only the new lines: the real chorus is never touched
+            reviewed = _finish_verses(station, reviewed, style, prep, picks, voices, verses_only=True)
             if reviewed.strip() != verses.strip():
                 text = covers.with_chorus(text, reviewed, hook) or text
             return text, _dirt(covers.without_chorus(text), prep)
@@ -928,6 +938,9 @@ def write_words(db: DB, station: dict[str, Any] | None, style: str, arrangement:
                  "theme_name": arrangement.get("name") or "", "writer": llm.writer_of(station)}
         prep = _prepare_guidance(db, station, brief)
         prep.update(pp, place="")
+        if llm.writer_of(station) != "chant":
+            brief["channel"] = channel_rules.block(station, brief.get("mood", ""), channel_rules.pick(db, station), about=topic)
+            brief["voice"] = channel_rules.voice(channel_rules.examples(db, station, style, topic))
         desc = station.get("description") or station.get("name") or ""
         lyric_block = prep.get("lyric_block", "")
     else:
@@ -1423,6 +1436,37 @@ def _scene_check(db: DB, station: dict[str, Any], prep: dict[str, Any], classic:
     return check
 
 
+def _channel_check(station: dict[str, Any], check, block: str):
+    """The scene check, then once per song: does this story belong on this channel at all? (channel_rules.off_channel)"""
+    asked = []
+
+    def both(topic: str) -> str:
+        again = check(topic)
+        if again or asked:
+            return again
+        asked.append(1)
+        fix = channel_rules.off_channel(station, topic, block)
+        if fix:
+            LOG.info("radio: %s idea did not belong on the channel; asking for another (%s)", station["id"], fix)
+            return "That idea does not belong on this channel. " + fix
+        return ""
+    return both
+
+
+def _finish_verses(station: dict[str, Any], lyrics: str, style: str, prep: dict[str, Any], picks: dict[str, Any], voices: list[str], verses_only: bool = False) -> str:
+    """Last, after every rewrite that could have broken a rhyme: the custom words, then the guide's verse rules."""
+    import llm
+    try:
+        writer = llm.writer_of(station)
+        lyrics = channel_rules.settle(lyrics, station, picks or {}, voices or [], style, writer, verses_only)
+        want = [w for w in (picks or {}).get("words") or [] if not channel_rules.missing(lyrics, [w])]
+        return llm.fix_verses(lyrics, style, writer, ok=lambda new, old: _dirt(new, prep) <= _dirt(old, prep)
+                              and not [w for w in want if not channel_rules.missing(old, [w]) and channel_rules.missing(new, [w])])
+    except Exception:
+        LOG.warning("radio: could not finish the verses for %s", station.get("id"), exc_info=True)
+        return lyrics
+
+
 def _is_picture_idea(topic: str) -> bool:
     try:
         from lyric_intel import novelty
@@ -1671,7 +1715,20 @@ def title_from_lyrics(lyrics: str) -> str:
     return lyric_lock._title_case(" ".join(words[:7])) if words else "My Song"
 
 
-def plan_song_for_station(db: DB, station: dict[str, Any], *, force_theme: str | None = None, force_singer: str | None = None,
+def plan_song_for_station(db: DB, station: dict[str, Any], **kw) -> dict[str, Any]:
+    """The next song for a channel, written by the channel's own writer model (llm.writing_for). See _plan_song."""
+    import llm
+    if blend_of(station) and station["id"] not in kw.get("_blend_chain", ()):
+        return _plan_song(db, station, **kw)      # a mash: the side that writes the song brings its own model
+    with llm.writing_for(station):
+        params = _plan_song(db, station, **kw)
+        if llm.writer_model_of(station) != "local" and params.get("theme"):
+            params["written_by"] = llm.current_model()
+            LOG.info("radio: '%s' on %s was written by %s", params.get("title"), station["id"], llm.WRITER_MODELS[llm.current_model()])
+        return params
+
+
+def _plan_song(db: DB, station: dict[str, Any], *, force_theme: str | None = None, force_singer: str | None = None,
                           force_style: str | None = None, lyrics_file: str | None = None, own_lyrics: str | None = None,
                           own_title: str | None = None, write: bool = False, topic_hint: str = "", words: bool = True,
                           dry_run: bool = False, style_verbatim: bool = False, _blend_chain: tuple = ()) -> dict[str, Any]:
@@ -1848,15 +1905,18 @@ def plan_song_for_station(db: DB, station: dict[str, Any], *, force_theme: str |
                 if lane:
                     brief["lane"] = lane["text"]
                     tags.append(lane["id"].replace("-", " "))
-                if not force_theme and not worship and not chant:
+                if not force_theme and not worship and not chant and llm.current_model() == "local":     # the owner's own places never leave the house
                     place = themes.pick_place(station, style)
                     if place:
                         brief["place"] = place["prompt"]
                         tags.append(place["name"])
+                picks = {} if chant else channel_rules.pick(db, station)
+                voices = [] if chant else channel_rules.examples(db, station, style, f"{theme['name']} {theme.get('idea') or ''}")
                 recent = [p.get("title") for p in pending if p.get("title")] + [s["title"] for s in db.query("songs", "station_id=? OR blend_side=?", (station["id"], station["id"]), limit=12) if s.get("title")]
                 recent_ideas = [p.get("topic") for p in pending] + db.recent_values("topic", station["id"], 10)
                 recent_ideas = [re.sub(r"\s*\(more like '.*?'\)\s*$", "", str(t)).strip() for t in recent_ideas
-                                if t and str(t) not in ("from lyrics folder", "fallback lyrics file", "instrumental") and len(str(t)) > 40]
+                                if t and str(t) not in ("from lyrics folder", "fallback lyrics file", "instrumental") and len(str(t)) > 40
+                                and not re.match(r"(a cover of|built around the (hook|chorus) of) ", str(t))]     # a real song is not a scene this channel invented
                 # a past idea that is a still picture is only ever copied: a channel shown eight "At 11:30 PM, a man stands
                 # in ..., gripping a jagged piece of metal" wrote a ninth, however hard it was told not to reuse them
                 recent_ideas = [t for t in recent_ideas if not _is_picture_idea(t)][:8]
@@ -1881,6 +1941,12 @@ def plan_song_for_station(db: DB, station: dict[str, Any], *, force_theme: str |
                     brief.pop("lane", None)
                     brief.pop("place", None)
                     prep, turn, check, scorer = {}, "", None, None
+                if not chant:
+                    # the channel's rules, the owner's custom words and theme, and its own songs as examples (channel_rules)
+                    brief["channel"] = channel_rules.block(station, brief.get("mood", ""), picks, about=safe_text(topic_hint).strip()[:300] or theme["name"])
+                    brief["voice"] = channel_rules.voice(voices)
+                    if check and brief["channel"] and not topic_hint:
+                        check = _channel_check(station, check, brief["channel"])
                 try:
                     if not llm.quick_ok():
                         raise RuntimeError("LLM not answering within 15 s")
@@ -1907,6 +1973,7 @@ def plan_song_for_station(db: DB, station: dict[str, Any], *, force_theme: str |
                         lyrics = _worship_gate(station, lyrics, style)
                     else:
                         lyrics = _temper_lines(lyrics, temper, style)
+                    lyrics = _finish_verses(station, lyrics, style, prep, picks, voices)
                     left = _dirt(lyrics, prep)
                     if left:
                         # still carrying banned words or a cliche rhyme after its rewrites: this draft is machine
@@ -1916,6 +1983,7 @@ def plan_song_for_station(db: DB, station: dict[str, Any], *, force_theme: str |
                                                     idea_block=prep.get("idea_block", ""), lyric_block=prep.get("lyric_block", ""),
                                                     idea_check=check, classic=classic, story_turn=turn, idea_score=scorer)
                             l2, n2 = _review_lyrics(db, station, again["lyrics"], again["topic"], prep, style)
+                            l2 = _finish_verses(station, l2, style, prep, picks, voices)
                             if _dirt(l2, prep) < left:
                                 LOG.info("radio: %s wrote a fresh draft (the first still had %d banned things; this one %d)",
                                          station["id"], left, _dirt(l2, prep))
@@ -2359,18 +2427,62 @@ def priming(db: DB) -> dict[str, list[dict[str, Any]]]:
     return {"stations": building, "ready": ready}
 
 
+# ------------------------------------------------------------------ calling a channel by name
+# A channel has a main name and a second one (its colour name). Whoever asks for it - a voice, the API, a favourite - may use
+# either, or its id: "play the blue channel", "Blue Hour", "blue" and "blue-hour" are all the same channel.
+_CALL = re.compile(r"\b(?:please|play|put on|turn on|switch to|tune in(?: to)?|tune to|go to|the|my|a|some|channel|station|radio|hour|on|10fwd|ten forward)\b")
+_NUM = {"one": "1", "two": "2", "three": "3", "four": "4", "gray": "grey"}
+
+
+def _said(text: Any) -> str:
+    t = str(text or "").lower().replace("&", " and ").replace("'", "").replace("\u2019", "")
+    return " ".join(_NUM.get(w, w) for w in re.sub(r"[^\w]+", " ", t).split())
+
+
+def _called(text: Any) -> str:
+    """What is left of a request once the words around the name are gone; the whole of it when nothing is."""
+    t = _said(text)
+    return " ".join(_CALL.sub(" ", t).split()) or t
+
+
+def find_station(db: DB, text: Any, loose: bool = True) -> dict[str, Any] | None:
+    """The channel somebody means by `text`: its id, its main name or its second name, with or without 'play', 'channel',
+    'hour'. With `loose`, part of a name will do when only one channel has it. A channel on the dial wins over a hidden one."""
+    if not str(text or "").strip():
+        return None
+    st = db.get("stations", str(text).strip())
+    if st:
+        return st
+    rows = db.query("stations", "1=1", order="COALESCE(enabled,1) DESC, sort ASC, created ASC")
+    want, bare = _said(text), _called(text)
+    for test in (lambda n: _said(n) == want, lambda n: _called(n) == bare):
+        for key in ("name", "real_name", "id"):
+            hit = next((r for r in rows if r.get(key) and test(r[key])), None)
+            if hit:
+                return hit
+    if not loose or len(bare) < 3:
+        return None
+    for pool in ([r for r in rows if r.get("enabled", 1)], rows):
+        for inside in (lambda n: f" {bare} " in f" {_said(n)} ", lambda n: bool(_called(n)) and f" {_called(n)} " in f" {want} "):
+            hits = [r for r in pool if any(r.get(k) and inside(r[k]) for k in ("name", "real_name"))]
+            if len(hits) == 1:
+                return hits[0]
+    return None
+
+
 def hidden_stations(db: DB) -> list[dict[str, Any]]:
     """Channels taken off the dial (enabled = 0). The station list only ever held the enabled ones, so a hidden channel
     could not be found from either editor again (1.11.3)."""
     out = []
     for st in db.query("stations", "COALESCE(enabled,1)=0", order="sort ASC, created ASC"):
-        out.append({"id": st["id"], "name": st.get("name") or st["id"], "color": st.get("color") or "teal",
+        out.append({"id": st["id"], "name": st.get("name") or st["id"], "real_name": st.get("real_name"), "color": st.get("color") or "teal",
                     "description": st.get("description") or "",
                     "songs": db.count("songs", "station_id=? AND status='ready'", (st["id"],))})
     return out
 
 
 def stations_status(db: DB) -> list[dict[str, Any]]:
+    import lyric_intel
     out = []
     for st in db.query("stations", "enabled=1", order="sort ASC, created ASC"):
         if is_favorites(st):
@@ -2381,6 +2493,7 @@ def stations_status(db: DB) -> list[dict[str, Any]]:
             st["next_up"] = None
             st["theme_names"] = []
             st["banned"] = []
+            st["mix"] = None
             out.append(st)
             continue
         st["ready"] = db.count("songs", "station_id=? AND status='ready' AND COALESCE(banned,0)=0", (st["id"],))
@@ -2390,5 +2503,6 @@ def stations_status(db: DB) -> list[dict[str, Any]]:
         st["next_up"] = station_next_up(db, st["id"])
         st["theme_names"] = [t["name"] for t in themes.allowed_themes(st)] if not st.get("instrumental") else []
         st["banned"] = themes.banned_list(st)
+        st["mix"] = lyric_intel.mix.of(st)
         out.append(st)
     return dial_sort(db, out)

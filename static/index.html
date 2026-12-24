@@ -268,7 +268,7 @@
           <div class="grid2">
             <label class="check"><input type="checkbox" id="qc-inst"> Instrumental channel: no singing at all</label>
             <label class="check"><input type="checkbox" id="qc-explicit"> Swearing allowed in the lyrics</label>
-            <label id="qc-cover-wrap">Covers (% of songs that sing a real song instead of writing one)<input type="number" id="qc-cover" min="0" max="100" step="5" value="0"></label>
+            <div class="mixer" id="qc-mix"></div>
             <label>Song length (minutes, blank = the usual)<input type="number" id="qc-mins" min="1" max="10" step="0.5" placeholder="default"></label>
           </div>
           <div class="tools"><button class="mini" id="qc-go">Build it</button><button class="mini ghost hidden" id="qc-again">Try again</button><span class="hint" id="qc-out"></span></div>
@@ -280,8 +280,8 @@
           <div class="hint hidden" id="se-fav-note">Favorites holds every song you put a heart on, wherever it lives. It never writes songs of its own, so it has no sound, no themes and no stock to keep ahead — heart a song on any channel and it turns up here, take the heart off and it leaves. The song keeps playing on its own channel either way.</div>
           <label class="check hidden" id="se-fav-live-box" title="One station for everyone in the house: whoever tunes in to Favorites hears the same hearted song at the same moment. The public dial never shows Favorites, live or not. Anyone can step out of live for themselves with the LIVE button by the song."><input type="checkbox" id="se-fav-live"> Live: everyone tuned in hears the same hearted song at the same moment</label>
           <div class="grid2">
-            <label>Name<input id="se-name"></label>
-            <label>Second name (optional, shown small under the name)<input id="se-real" placeholder="what it is, when the name is a short one"></label>
+            <label>Main name (what everything shows)<input id="se-name"></label>
+            <label>Second name (shown small beside it; asking for either name finds the channel)<input id="se-real" placeholder="a colour name, like Blue Hour"></label>
             <label>Lyrics folder<input id="se-folder" placeholder="folder name under lyrics/"></label>
             <label>Duration (s)<input type="number" id="se-duration" value="180" min="30" max="600"></label>
             <label>Keep ahead<input type="number" id="se-keep" value="2" min="0" max="6"></label>
@@ -300,9 +300,8 @@
             <label>Instrumental tracks (% of songs, for stations with lyrics)<input type="number" id="se-instchance" min="0" max="100" step="5" value="0"></label>
             <label>Male voices (% of sung songs; blank = whatever the style lines say)<input type="number" id="se-male" min="0" max="100" step="5" placeholder="from the style lines"></label>
             <label>Local place names (% of songs that name one of your places from personal.json; blank = 12)<input type="number" id="se-place" min="0" max="100" step="1" placeholder="12"></label>
-            <label>Covers (% of songs that sing a real song instead of writing one; blank = whatever Settings says)<input type="number" id="se-cover" min="0" max="100" step="5" placeholder="off"></label>
-            <label title="The real chorus word for word, new verses written to what that song is about">Interpolations (% of songs that keep a real song's chorus and write new verses; blank = about a third of the covers)<input type="number" id="se-interp" min="0" max="100" step="5" placeholder="⅓ of covers"></label>
-            <label title="Only sheets ticked 'channels may sing this tune' in Studio are used">Rewrites (% of songs that sing this channel's own words to a saved tune; blank = never)<input type="number" id="se-rewrite" min="0" max="100" step="5" placeholder="off"></label>
+            <div class="mixer" id="se-mix"></div>
+            <label title="Only sheets ticked 'channels may sing this tune' in Studio are used">Own words to a saved tune (% of songs, taken out before the mix; blank = never)<input type="number" id="se-rewrite" min="0" max="100" step="5" placeholder="off"></label>
             <label>Covers come from<select id="se-cover-from"><option value="">The acts its description names</option><option value="artists">Artists I name</option><option value="genre">A genre</option><option value="years">Years</option><option value="songs">Songs I name (Artist - Title; Artist - Title)</option></select></label>
             <label class="check" title="A cover keeps every verse of the real song in its own order, instead of the radio-length cut (two verses and a hook). Long songs need a long take."><input type="checkbox" id="se-cover-whole"> Sing the whole song (covers keep every verse, not just the radio-length cut)</label>
             <label id="se-cover-pick-wrap" class="hidden"><span id="se-cover-pick-lbl">Artists, separated by commas</span><textarea id="se-cover-pick" rows="2" maxlength="1000"></textarea></label>
@@ -353,6 +352,17 @@
               </div>
               <label>What songs on this theme are about. Write {Singer} {partner} {they} {them} {their} and the writer fits the words to the singer<textarea id="te-brief" rows="3" placeholder="{Singer} ... a specific scene, a person, a place, a small event, a detail or two."></textarea></label>
               <div class="row wrap"><button class="go small" id="te-save">Save theme</button><button class="mini ghost danger" id="te-delete">Delete</button><button class="mini ghost" id="te-hide" title="Take a built-in theme out of every station's pool until you reset it">Hide everywhere</button></div>
+            </div>
+          </div>
+          <div id="se-words-box">
+            <div class="block-head" style="margin-top:10px"><span class="lbl">Keywords and writer</span><span class="hint">What this channel writes about and the words it uses. These are for this channel only.</span></div>
+            <div class="hint">Themes switched on now (tap one to take it off):</div>
+            <div id="se-theme-chips" class="row wrap" style="margin:4px 0 8px"></div>
+            <div class="grid2">
+              <label>My topics: what a song can be about, one per line<textarea id="se-my-topics" rows="4" placeholder="e.g. running into her at the gas station&#10;the friend who always leaves early"></textarea></label>
+              <label>My words: words or phrases to sing, one per line (each song gets two, in turn)<textarea id="se-my-words" rows="4" placeholder="e.g. voicemail&#10;cooler than you"></textarea></label>
+              <label>My themes: a thread that runs through the writing, one per line (each song gets one, in turn)<textarea id="se-my-themes" rows="4" placeholder="e.g. acting like you don't care when you do"></textarea></label>
+              <label>Writer model: who writes the words<select id="se-writer-model"><option value="local">Local uncensored</option><option value="sonnet">Claude Sonnet 5.6, medium</option></select><small class="hint" id="se-writer-model-hint">Claude keeps it clean. If it says no, is slow or is out of usage, the local model writes that song.</small></label>
             </div>
           </div>
           <label>Extra banned topics (politics and sports are always banned; add religion, drugs, alcohol, profanity, death)<input id="se-banned" placeholder="e.g. alcohol, death"></label>

@@ -54,7 +54,12 @@ a stage name finds the songs filed under the other one. Tick *keep only the chor
 chorus stays word for word while new verses are written around it: under the channel's own rules when you pick a
 channel, the writer's own when you just put it in the box.
 
-**What a channel covers.** A channel with a covers share covers the acts its own description names. **Covers
+**The mix.** Every channel has one choice with three shares that always make 100. *Full covers*: a real song's own words, sung in this
+channel's sound. *Real chorus, new verses*: the real chorus word for word, with verses written new. *Original*: every line written new.
+It is in the channel's settings and in **Quick create**, and each channel's card shows its mix. A channel with nothing to cover (no
+cover list, and no acts named in its description) is all original, and the two cover kinds are greyed out until you name some.
+
+**What a channel covers.** A channel with a share of covers covers the acts its own description names. **Covers
 come from** in the channel editor (web page and phone app) points them somewhere else: *Artists I name*
 (`staind, seether, rise against`: misspellings and other names an act goes by are forgiven), *A genre*
 (`country, southern rock, gangster rap`: about fifty genres and their nicknames are known, and the lyric writer
@@ -62,7 +67,23 @@ guesses the rest), or *Years* (`1930-1940`, `1999`, `the 90s`: the writer names 
 After you save, the editor shows what it was read as, with a *Read it again* button, so a wrong guess is seen and
 can be typed differently. Needs *Learn from real songs* and *Keep the real words too* in Settings.
 
-**Interpolations.** A channel can also say how often it keeps only a real song's chorus and writes new verses around it (*Interpolations %*). The new verses are written to what that song is about, read from its own words, and checked once against the chorus, so they lead into it instead of wandering off.
+**New verses around a real chorus.** The new verses are written to what that song is about, read from its own words, and checked once against the chorus, so they lead into it instead of wandering off.
+
+**Verses that do a job.** The writer works to a short set of rules: every verse has its own job (the start, the turn, what it cost), one thing
+you could see or touch, a steady line length, and a rhyme pattern that is not the chorus's. What can be measured is measured before the song
+is sung (a word rhymed with itself, no rhymes at all, two verses saying the same thing, a line far too long), and only the weak verse is
+sent back to be rewritten.
+
+**Write in your own voice.** Put your own rules in `craft/sources/SONGWRITING-SKILL.md` (headings `## 1. Main rules`, `## 2. Voice`,
+`## 3. Song shape`, `## 4. Verses`, `## 5. Genres`, `## 9. Last check`; 1 and 4 are needed) and a few of your own verses in `craft/sources/voice-songs.txt` (a line `# kinds: sad country`,
+then the verses, blocks divided by `---`). They replace the built-in rules from the next song. Both stay on your computer: git ignores that folder.
+
+**Your own keywords.** In a channel's settings, **Keywords and writer** takes topics it can sing about, words or phrases to use (two a song, in
+turn) and themes to thread through (one a song), one per line. Its description, mood and banned topics go to the writer as binding rules.
+
+**Claude as the writer (Linux, optional).** A channel can have its words written by Claude Sonnet through the Claude Code command line tool, if you
+have it installed and signed in. `sudo tools/install_claude_bridge.sh <group ten forward runs in>` sets up a small service on this computer
+only; then choose it under **Writer model**. If it is missing, busy or says no, your local writer writes the song. Everything else about the radio works without it.
 
 **Heavy sounds write like their bands.** A style line in post-grunge or hard rock, nu metal, melodic hardcore
 punk, metalcore or death metal brings the way those words are written: bitter and pointed, divorced dad rock, a
@@ -97,8 +118,11 @@ channel** to leave the open channel alone and get a new one. Every new song on a
 one side's own rules (its sound, themes, mood, writer and covers), so nothing is averaged, and the dial
 takes turns between the sides' songs. The channels it is made of stay exactly as they are.
 
-A channel can also carry a **Second name**, shown small under its name: handy when the name itself is a
-short one you call it by.
+## Two names, and the phone switch
+
+A channel can carry a **Second name**, shown small beside the main one: a short one you call it by, like a colour. Asking for either finds the
+channel: `GET /api/stations/find?q=play the blue channel` is there for voice helpers and scripts. **Show in phone app** on each channel's card takes a channel off
+the dial everywhere, or puts it back; its songs are kept.
 
 ## New words on a real tune
 
@@ -312,7 +336,8 @@ radio.py           channels, planning the next song, picking lyrics
 sheet.py           lead sheets: reading one, its sections and syllables, words that fit it
 listen.py          the public dial at /listen/
 themes.py          what a song may be about, and the sound of each channel
-llm.py             talking to your lyric writer
+llm.py             talking to your lyric writer, and checking its verses
+guide.py           your own songwriting guide, if you wrote one; channel_rules.py is what a channel asks for
 engine.py          the music model (YuE2 through Wan2GP)
 loras.py           LoRAs on the model; lora_convert.py turns downloaded ones into the layout it reads
 trainer.py         the Train tab (the trainer itself installs into trainer/ from trainer_setup/)
